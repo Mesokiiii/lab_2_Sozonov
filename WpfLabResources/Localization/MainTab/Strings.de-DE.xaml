@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Main_SectionBadge">ABSCHNITT 1.1</sys:String>
+    <sys:String x:Key="Main_HeaderTitle">Grundkonfiguration und Darstellung</sys:String>
+    <sys:String x:Key="Main_HeaderSubtitle">Anpassung von visuellem Stil, regionalen Einstellungen und Typografie der Oberfläche</sys:String>
+    <sys:String x:Key="Main_StatusBadge">WPF Data Binding aktiv</sys:String>
+
+    <sys:String x:Key="Main_GroupPersonalization">Personalisierung / Erscheinungsbild</sys:String>
+    <sys:String x:Key="Main_ThemeLabel">Anwendungsthema</sys:String>
+    <sys:String x:Key="Main_ThemeDescription">Wählen Sie eine Farbpalette für die visuellen Oberflächenelemente</sys:String>
+    <sys:String x:Key="Main_ThemeDark">Dunkel (Dark Slate)</sys:String>
+    <sys:String x:Key="Main_ThemeLight">Hell (Modern Light)</sys:String>
+    <sys:String x:Key="Main_ThemeCyberpunk">Cyberpunk (Neon)</sys:String>
+    <sys:String x:Key="Main_ThemeSystem">System</sys:String>
+
+    <sys:String x:Key="Main_LanguageLabel">Oberflächensprache (Localization)</sys:String>
+    <sys:String x:Key="Main_LanguageDescription">Wählen Sie ein regionales Sprachpaket zur Lokalisierung der Beschriftungen</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">Die Themenauswahl demonstriert die Funktionsweise von WPF ComboBox, während der Sprachwechsel die gesamte Benutzeroberfläche dynamisch über ResourceDictionaries übersetzt.</sys:String>
+
+    <sys:String x:Key="Main_GroupFonts">Schrifteinstellungen</sys:String>
+    <sys:String x:Key="Main_FontFamilyLabel">Schriftfamilie (Font Family)</sys:String>
+    <sys:String x:Key="Main_FontFamilyDescription">Wählen Sie eine Schriftart aus der Liste der Standard-Systemschriften</sys:String>
+    <sys:String x:Key="Main_FontSizeLabel">Schriftgröße der Anwendung</sys:String>
+    <sys:String x:Key="Main_FontSizeDescription">Bereich von 10 bis 28 pt, Schritt 1, Teilstriche alle 2 pt</sys:String>
+    <sys:String x:Key="Main_QuickSelectLabel">Schnellauswahl:</sys:String>
+    <sys:String x:Key="Main_PresetDefaultSize">14 pt (Standard)</sys:String>
+    <sys:String x:Key="Main_BoldCheckBox">Fett (Bold)</sys:String>
+    <sys:String x:Key="Main_ItalicCheckBox">Kursiv (Italic)</sys:String>
+
+    <sys:String x:Key="Main_LiveBadge">LIVE</sys:String>
+    <sys:String x:Key="Main_LivePreviewHeader">Interaktive Typografie-Vorschau</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedFont">Gewählte Schriftart (1.1.2.1):</sys:String>
+    <sys:String x:Key="Main_PreviewCurrentSize">Aktuelle Schriftgröße (1.1.2.2):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedTheme">Anwendungsthema (1.1.1.1):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedLanguage">Oberflächensprache (1.1.1.2):</sys:String>
+    <sys:String x:Key="Main_PreviewHeading">WPF-Schriftarten-Demonstration</sys:String>
+    <sys:String x:Key="Main_PreviewRussianPangramLabel">Russisches Pangramm:</sys:String>
+    <sys:String x:Key="Main_PreviewEnglishPangramLabel">Englisches Pangramm:</sys:String>
+    <sys:String x:Key="Main_PreviewNumeralsLabel">Ziffern und Sonderzeichen:</sys:String>
+    <sys:String x:Key="Main_PreviewCustomTextLabel">Eigenen Text testen:</sys:String>
+    <sys:String x:Key="Main_CustomPreviewDefault">Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich. 1234567890!@#$%^&amp;*()</sys:String>
+    <sys:String x:Key="Main_PreviewControlsLabel">Darstellung in Schaltflächen und Steuerelementen:</sys:String>
+    <sys:String x:Key="Main_PreviewPrimaryButton">Test-Schaltfläche</sys:String>
+    <sys:String x:Key="Main_PreviewSecondaryButton">Sekundäre Aktion</sys:String>
+</ResourceDictionary>

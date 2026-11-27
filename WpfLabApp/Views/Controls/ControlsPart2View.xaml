@@ -73,9 +73,9 @@
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Background="#1E1B4B" CornerRadius="6" Padding="6,4" Margin="0,0,10,0">
-                        <TextBlock Text="⚡ СОБЫТИЯ" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_EventsBadge}" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" FontSize="11"/>
                     </Border>
-                    <TextBlock Text="Журнал взаимодействий: " Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="12"/>
+                    <TextBlock Text="{DynamicResource Controls_P2_EventLogLabel}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="12"/>
                 </StackPanel>
 
                 <TextBlock Grid.Column="1" Text="{Binding EventLog}" Foreground="{StaticResource TextPrimaryBrush}" 
@@ -84,7 +84,7 @@
                 <Border Grid.Column="2" Background="#064E3B" CornerRadius="6" Padding="8,4" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="7" Height="7" Fill="{StaticResource SuccessBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="Часть 2 активна" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Part2Active}" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -105,25 +105,25 @@
                         <TextBlock Text="🗂️" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.4. Иерархическое дерево данных (TreeView)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Многоуровневая структура проекта, HierarchicalDataTemplate, бейджи типов и выбор узлов" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Tree_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Tree_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#1E1B4B" CornerRadius="12" Padding="8,3" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" VerticalAlignment="Center">
-                        <TextBlock Text="Каталог файлов" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Tree_Badge}" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Text="Иерархическое дерево структуры проекта: Корневой проект, исходный код (.cs), разметка интерфейса (.xaml), стили и темы, ресурсы и ассеты (.png, .ico), конфигурация (.csproj, .json). Поддерживаются иконки, типизированные бейджи, сворачивание/разворачивание веток, выбор узлов и контекстное меню по правому клику."
+                <TextBlock Text="{DynamicResource Controls_P2_Tree_Desc}"
                            TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,12"/>
 
                 <!-- Панель управления деревом -->
                 <Grid Margin="0,0,0,10">
                     <StackPanel Orientation="Horizontal">
-                        <Button Content="📂 Развернуть все" Command="{Binding ExpandAllTreeCommand}" Padding="12,6" Margin="0,0,8,0"
+                        <Button Content="{DynamicResource Controls_P2_Tree_ExpandAll}" Command="{Binding ExpandAllTreeCommand}" Padding="12,6" Margin="0,0,8,0"
                                 Style="{StaticResource SecondaryButton}"/>
-                        <Button Content="📁 Свернуть все" Command="{Binding CollapseAllTreeCommand}" Padding="12,6" Margin="0,0,8,0"
+                        <Button Content="{DynamicResource Controls_P2_Tree_CollapseAll}" Command="{Binding CollapseAllTreeCommand}" Padding="12,6" Margin="0,0,8,0"
                                 Style="{StaticResource SecondaryButton}"/>
                     </StackPanel>
 
@@ -145,10 +145,10 @@
                                   ScrollViewer.VerticalScrollBarVisibility="Auto">
                             <TreeView.ContextMenu>
                                 <ContextMenu>
-                                    <MenuItem Header="📂 Развернуть ветку" Command="{Binding ExpandSelectedNodeCommand}"/>
-                                    <MenuItem Header="📁 Свернуть ветку" Command="{Binding CollapseSelectedNodeCommand}"/>
+                                    <MenuItem Header="{DynamicResource Controls_P2_Tree_CtxExpand}" Command="{Binding ExpandSelectedNodeCommand}"/>
+                                    <MenuItem Header="{DynamicResource Controls_P2_Tree_CtxCollapse}" Command="{Binding CollapseSelectedNodeCommand}"/>
                                     <Separator />
-                                    <MenuItem Header="📋 Копировать имя узла" Command="{Binding CopyNodeNameCommand}"/>
+                                    <MenuItem Header="{DynamicResource Controls_P2_Tree_CtxCopyName}" Command="{Binding CopyNodeNameCommand}"/>
                                 </ContextMenu>
                             </TreeView.ContextMenu>
                         </TreeView>
@@ -157,20 +157,20 @@
                     <!-- Панель свойств и описания TreeView -->
                     <Border Grid.Column="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                         <StackPanel>
-                            <TextBlock Text="Свойства выбранного узла" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_PropsTitle}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
                             
                             <Border Background="#1E293B" CornerRadius="6" Padding="10" Margin="0,0,0,8" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                                 <StackPanel>
-                                    <TextBlock Text="Текущий элемент:" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                    <TextBlock Text="{DynamicResource Controls_P2_Tree_CurrentItem}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                     <TextBlock Text="{Binding SelectedTreeItemText}" Foreground="{StaticResource PrimaryBrush}" FontWeight="Bold" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
 
-                            <TextBlock Text="Особенности реализации TreeView в WPF:" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12" Margin="0,6,0,6"/>
-                            <TextBlock Text="• HierarchicalDataTemplate: обеспечивает привязку дочерних коллекций (Children) любого уровня вложенности." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Рекурсивное связывание: узлы поддерживают двустороннюю привязку IsExpanded и IsSelected." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Контекстное меню (ПКМ): разворачивание, сворачивание ветки и копирование имени узла в буфер обмена." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Стилизованные контейнеры: кастомные бейджи для каждого типа ресурса (C#, XAML, медиа, конфигурация)." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_FeaturesTitle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12" Margin="0,6,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_Feature1}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_Feature2}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_Feature3}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Tree_Feature4}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -192,33 +192,33 @@
                         <TextBlock Text="📊" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.5. Таблица данных (DataGrid)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Колонки (ID, имя, категория, статус, дата, чекбокс), сортировка, стили строк и палитра бейджей" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Grid_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Grid_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#083344" CornerRadius="12" Padding="8,3" BorderBrush="{StaticResource InfoBrush}" BorderThickness="1" VerticalAlignment="Center">
-                        <TextBlock Text="Таблица данных" Foreground="{StaticResource InfoBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Grid_Badge}" Foreground="{StaticResource InfoBrush}" FontSize="11" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Text="Полноценная таблица данных со стилизованными заголовками, чередующимися строками (AlternatingRowBackground), сортировкой по колонкам, выделением активной строки, цветными индикаторными бейджами статуса (Primary, Accent, Success, Error, Info, Warning), интерактивным чекбоксом активности и контекстным меню на каждой строке."
+                <TextBlock Text="{DynamicResource Controls_P2_Grid_Desc}"
                            TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,12"/>
 
                 <!-- Панель инструментов (ToolBar): Копировать и Вставить между таблицами -->
                 <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="6,4" Margin="0,0,0,10">
                     <Grid>
                         <ToolBar Background="Transparent" BorderThickness="0" ToolBarTray.IsLocked="True">
-                            <Button Content="📋 Копировать" Command="{Binding CopyRowCommand}" Style="{StaticResource SecondaryButton}" Padding="12,5" Margin="0,0,6,0"/>
-                            <Button Content="📥 Вставить" Command="{Binding PasteRowCommand}" Style="{StaticResource SuccessButton}" Padding="12,5" Margin="0,0,6,0"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnCopy}" Command="{Binding CopyRowCommand}" Style="{StaticResource SecondaryButton}" Padding="12,5" Margin="0,0,6,0"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnPaste}" Command="{Binding PasteRowCommand}" Style="{StaticResource SuccessButton}" Padding="12,5" Margin="0,0,6,0"/>
                             <Separator/>
-                            <Button Content="🔄 Сбросить" Command="{Binding ResetRowsCommand}" Style="{StaticResource OutlineButton}" Padding="12,5"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnReset}" Command="{Binding ResetRowsCommand}" Style="{StaticResource OutlineButton}" Padding="12,5"/>
                         </ToolBar>
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
-                            <TextBlock Text="Основная: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_CountMain}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,4,0"/>
                             <TextBlock Text="{Binding DataItems.Count}" Foreground="{StaticResource PrimaryBrush}" FontWeight="Bold" FontSize="12" Margin="2,0,12,0"/>
-                            <TextBlock Text="Целевая: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_CountTarget}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,4,0"/>
                             <TextBlock Text="{Binding TargetDataItems.Count}" Foreground="{StaticResource SuccessBrush}" FontWeight="Bold" FontSize="12" Margin="2,0,0,0"/>
                         </StackPanel>
                     </Grid>
@@ -240,39 +240,39 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
-                            <TextBlock Text="Наименование" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_FieldName}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
 
                         <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,8,8">
-                            <TextBlock Text="Категория" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_FieldCategory}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <TextBox Text="{Binding EditCategory, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
 
                         <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,8,8">
-                            <TextBlock Text="Статус" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_FieldStatus}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <ComboBox ItemsSource="{Binding AvailableStatuses}" SelectedItem="{Binding EditStatus, Mode=TwoWay}"/>
                         </StackPanel>
 
                         <StackPanel Grid.Row="0" Grid.Column="3" Margin="0,0,8,8">
-                            <TextBlock Text="Тип бейджа" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_FieldBadgeType}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <ComboBox ItemsSource="{Binding AvailableStatusTypes}" SelectedItem="{Binding EditStatusType, Mode=TwoWay}"/>
                         </StackPanel>
 
-                        <CheckBox Grid.Row="0" Grid.Column="4" Content="Активен" IsChecked="{Binding EditIsActive, Mode=TwoWay}"
+                        <CheckBox Grid.Row="0" Grid.Column="4" Content="{DynamicResource Controls_P2_Grid_FieldActive}" IsChecked="{Binding EditIsActive, Mode=TwoWay}"
                                   VerticalAlignment="Bottom" Margin="4,0,0,14"/>
 
                         <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="5" Orientation="Horizontal" Margin="0,4,0,0">
-                            <Button Content="➕ Добавить" Command="{Binding AddRowCommand}" Padding="14,6" Margin="0,0,8,0"/>
-                            <Button Content="✏️ Изменить" Command="{Binding UpdateRowCommand}" Style="{StaticResource AccentButton}" Padding="14,6" Margin="0,0,8,0"/>
-                            <Button Content="🗑️ Удалить" Command="{Binding DeleteRowCommand}" Style="{StaticResource ErrorButton}" Padding="14,6" Margin="0,0,8,0"/>
-                            <Button Content="🔄 Сбросить" Command="{Binding ResetRowsCommand}" Style="{StaticResource SecondaryButton}" Padding="14,6"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnAdd}" Command="{Binding AddRowCommand}" Padding="14,6" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnUpdate}" Command="{Binding UpdateRowCommand}" Style="{StaticResource AccentButton}" Padding="14,6" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnDelete}" Command="{Binding DeleteRowCommand}" Style="{StaticResource ErrorButton}" Padding="14,6" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource Controls_P2_Grid_BtnReset}" Command="{Binding ResetRowsCommand}" Style="{StaticResource SecondaryButton}" Padding="14,6"/>
                         </StackPanel>
                     </Grid>
                 </Border>
 
                 <!-- Таблица 1: Основная таблица -->
-                <TextBlock Text="Основная таблица" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,6"/>
+                <TextBlock Text="{DynamicResource Controls_P2_Grid_MainTableTitle}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,6"/>
                 <Border Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
                     <DataGrid x:Name="DemoDataGrid"
                               ItemsSource="{Binding DataItems}"
@@ -293,15 +293,18 @@
                               ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <DataGrid.ContextMenu>
                             <ContextMenu>
-                                <MenuItem Header="📋 Копировать строку" Command="{Binding CopyRowCommand}"/>
-                                <MenuItem Header="🔄 Переключить активность" Command="{Binding ToggleActiveCommand}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Grid_CtxCopyRow}" Command="{Binding CopyRowCommand}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Grid_CtxToggleActive}" Command="{Binding ToggleActiveCommand}"/>
                                 <Separator />
-                                <MenuItem Header="🗑️ Удалить запись" Command="{Binding DeleteRowCommand}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Grid_CtxDeleteRow}" Command="{Binding DeleteRowCommand}"/>
                             </ContextMenu>
                         </DataGrid.ContextMenu>
                         <DataGrid.Columns>
                             <!-- 1. ID -->
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="75" IsReadOnly="True">
+                            <DataGridTextColumn Binding="{Binding Id}" Width="75" IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Id}"/>
+                                </DataGridTextColumn.Header>
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -312,7 +315,10 @@
                             </DataGridTextColumn>
 
                             <!-- 2. Наименование -->
-                            <DataGridTemplateColumn Header="Наименование компонента" Width="2.5*" MinWidth="240" IsReadOnly="True" SortMemberPath="Name">
+                            <DataGridTemplateColumn Width="2.5*" MinWidth="240" IsReadOnly="True" SortMemberPath="Name">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Name}"/>
+                                </DataGridTemplateColumn.Header>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -324,7 +330,10 @@
                             </DataGridTemplateColumn>
 
                             <!-- 3. Категория -->
-                            <DataGridTemplateColumn Header="Категория" Width="1.4*" MinWidth="140" IsReadOnly="True" SortMemberPath="Category">
+                            <DataGridTemplateColumn Width="1.4*" MinWidth="140" IsReadOnly="True" SortMemberPath="Category">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Category}"/>
+                                </DataGridTemplateColumn.Header>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -335,7 +344,10 @@
                             </DataGridTemplateColumn>
 
                             <!-- 4. Статус с цветным бейджем (все 5 цветов палитры + Warning) -->
-                            <DataGridTemplateColumn Header="Статус выполнения" Width="200" IsReadOnly="True" SortMemberPath="Status">
+                            <DataGridTemplateColumn Width="200" IsReadOnly="True" SortMemberPath="Status">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Status}"/>
+                                </DataGridTemplateColumn.Header>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding BadgeBackground}" BorderBrush="{Binding BadgeBorder}" BorderThickness="1" CornerRadius="12" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -349,7 +361,10 @@
                             </DataGridTemplateColumn>
 
                             <!-- 5. Дата -->
-                            <DataGridTextColumn Header="Дата и время" Binding="{Binding FormattedDate}" Width="150" IsReadOnly="True" SortMemberPath="Date">
+                            <DataGridTextColumn Binding="{Binding FormattedDate}" Width="150" IsReadOnly="True" SortMemberPath="Date">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Date}"/>
+                                </DataGridTextColumn.Header>
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
@@ -360,7 +375,10 @@
                             </DataGridTextColumn>
 
                             <!-- 6. Чекбокс активности -->
-                            <DataGridTemplateColumn Header="Активен" Width="85" SortMemberPath="IsActive">
+                            <DataGridTemplateColumn Width="85" SortMemberPath="IsActive">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Active}"/>
+                                </DataGridTemplateColumn.Header>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox IsChecked="{Binding IsActive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
@@ -376,7 +394,7 @@
                 <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,10,0,14">
                     <Grid>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="Инспектор строки: " Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Grid_InspectorLabel}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
                             <TextBlock Text="{Binding SelectedDataGridItemText}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="12" Margin="6,0,0,0"/>
                         </StackPanel>
                     </Grid>
@@ -384,8 +402,8 @@
 
                 <!-- Таблица 2: Целевая таблица (вставка скопированных строк) -->
                 <Grid Margin="0,0,0,6">
-                    <TextBlock Text="Целевая таблица (буфер вставки)" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
-                    <Button Content="🗑️ Удалить из целевой" Command="{Binding DeleteTargetRowCommand}" Style="{StaticResource ErrorButton}" HorizontalAlignment="Right" Padding="10,4" FontSize="12"/>
+                    <TextBlock Text="{DynamicResource Controls_P2_Grid_TargetTableTitle}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                    <Button Content="{DynamicResource Controls_P2_Grid_BtnDeleteTarget}" Command="{Binding DeleteTargetRowCommand}" Style="{StaticResource ErrorButton}" HorizontalAlignment="Right" Padding="10,4" FontSize="12"/>
                 </Grid>
                 <Border Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
                     <DataGrid ItemsSource="{Binding TargetDataItems}"
@@ -406,10 +424,25 @@
                               MaxHeight="220"
                               ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="75" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Наименование компонента" Binding="{Binding Name}" Width="2.5*" MinWidth="240" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="1.4*" MinWidth="140" IsReadOnly="True"/>
-                            <DataGridTemplateColumn Header="Статус выполнения" Width="200" IsReadOnly="True" SortMemberPath="Status">
+                            <DataGridTextColumn Binding="{Binding Id}" Width="75" IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Id}"/>
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Name}" Width="2.5*" MinWidth="240" IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Name}"/>
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Category}" Width="1.4*" MinWidth="140" IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Category}"/>
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTemplateColumn Width="200" IsReadOnly="True" SortMemberPath="Status">
+                                <DataGridTemplateColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Status}"/>
+                                </DataGridTemplateColumn.Header>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding BadgeBackground}" BorderBrush="{Binding BadgeBorder}" BorderThickness="1" CornerRadius="12" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -421,8 +454,16 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Дата и время" Binding="{Binding FormattedDate}" Width="150" IsReadOnly="True"/>
-                            <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="85"/>
+                            <DataGridTextColumn Binding="{Binding FormattedDate}" Width="150" IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Date}"/>
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding IsActive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="85">
+                                <DataGridCheckBoxColumn.Header>
+                                    <TextBlock Text="{DynamicResource Controls_Col_Active}"/>
+                                </DataGridCheckBoxColumn.Header>
+                            </DataGridCheckBoxColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>
@@ -444,17 +485,17 @@
                         <TextBlock Text="⏳" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.6. Индикаторы выполнения (ProgressBar)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Детерминированные со значением, IsIndeterminate и индикаторы во всех цветах темы" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Prog_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Prog_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#064E3B" CornerRadius="12" Padding="8,3" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" VerticalAlignment="Center">
-                        <TextBlock Text="Индикаторы прогресса" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Prog_Badge}" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Text="Демонстрация различных типов и состояний ProgressBar: интерактивный детерминированный индикатор с числовым отображением текущего процента, недетерминированный анимированный индикатор (IsIndeterminate=True) для фоновых задач, а также линейки детерминированных и анимированных индикаторов во всех цветах темы приложения (Primary, Accent, Success, Error, Info)."
+                <TextBlock Text="{DynamicResource Controls_P2_Prog_Desc}"
                            TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,14"/>
 
                 <!-- Блок 1: Детерминированный ProgressBar с управлением -->
@@ -462,10 +503,10 @@
                     <StackPanel>
                         <Grid Margin="0,0,0,10">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Детерминированный индикатор с числовым отображением значения" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                <TextBlock Text="{DynamicResource Controls_P2_Prog_DetTitle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
                             </StackPanel>
                             <Border HorizontalAlignment="Right" Background="#1E1B4B" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="6" Padding="10,3">
-                                <TextBlock Text="{Binding ProgressValue, StringFormat='{}{0:F0}% завершено'}" Foreground="{StaticResource PrimaryBrush}" FontWeight="Bold" FontSize="12"/>
+                                <ContentControl Content="{Binding ProgressValue}" ContentStringFormat="{DynamicResource Controls_P2_Prog_CompletedFormat}" Foreground="{StaticResource PrimaryBrush}" FontWeight="Bold" FontSize="12" IsTabStop="False"/>
                             </Border>
                         </Grid>
 
@@ -476,9 +517,9 @@
                                          Value="{Binding ProgressValue}" 
                                          Foreground="{StaticResource PrimaryBrush}"
                                          Height="26"/>
-                            <TextBlock Text="{Binding ProgressValue, StringFormat='{}Выполнено: {0:F0}%'}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="White" FontWeight="Bold" FontSize="11"/>
+                            <ContentControl Content="{Binding ProgressValue}" ContentStringFormat="{DynamicResource Controls_P2_Prog_DoneFormat}"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Foreground="White" FontWeight="Bold" FontSize="11" IsTabStop="False" IsHitTestVisible="False"/>
                         </Grid>
 
                         <!-- Панель управления значением: Слайдер и кнопки быстрых значений -->
@@ -489,7 +530,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <TextBlock Grid.Column="0" Text="Слайдер значения:" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_SliderLabel}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12"/>
                             
                             <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding ProgressValue, Mode=TwoWay}" 
                                     VerticalAlignment="Center" Margin="0,0,14,0" Cursor="Hand"/>
@@ -508,10 +549,10 @@
                 <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,14">
                     <StackPanel>
                         <Grid Margin="0,0,0,8">
-                            <TextBlock Text="Недетерминированный анимированный индикатор (IsIndeterminate=&quot;True&quot;)" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
-                            <CheckBox HorizontalAlignment="Right" Content="Включить анимацию" IsChecked="{Binding IsIndeterminateActive, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" Cursor="Hand"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Prog_IndetTitle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                            <CheckBox HorizontalAlignment="Right" Content="{DynamicResource Controls_P2_Prog_EnableAnim}" IsChecked="{Binding IsIndeterminateActive, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" Cursor="Hand"/>
                         </Grid>
-                        <TextBlock Text="Используется для асинхронных операций с неизвестной длительностью (загрузка с удаленного сервера, фоновая индексация базы данных)." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,10"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Prog_IndetDesc}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,10"/>
                         
                         <ProgressBar Style="{StaticResource ModernIndeterminateProgressBar}"
                                      IsIndeterminate="{Binding IsIndeterminateActive}"
@@ -524,7 +565,7 @@
                 <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="16">
                     <StackPanel>
                         <Grid Margin="0,0,0,14">
-                            <TextBlock Text="Индикаторы прогресса во всех цветах темы приложения (п. 1.2.2)" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_Prog_AllColorsTitle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
                             <Border HorizontalAlignment="Right" Background="#1E293B" CornerRadius="6" Padding="8,2" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                                 <TextBlock Text="Primary • Accent • Success • Error • Info" Foreground="{StaticResource TextMutedBrush}" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
@@ -539,7 +580,7 @@
 
                             <!-- Левая колонка: Детерминированные индикаторы по цветам -->
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Детерминированные индикаторы (% заполнения):" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,10"/>
+                                <TextBlock Text="{DynamicResource Controls_P2_Prog_DetColHeader}" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,10"/>
 
                                 <!-- Primary -->
                                 <Grid Margin="0,0,0,10">
@@ -548,7 +589,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="42"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Primary (Основной):" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_PrimaryLabel}" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernFlatProgressBar}" Value="70" Foreground="{StaticResource PrimaryBrush}" Height="15"/>
                                     <TextBlock Grid.Column="2" Text="70%" Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
                                 </Grid>
@@ -560,7 +601,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="42"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Accent (Акцентный):" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_AccentLabel}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernFlatProgressBar}" Value="85" Foreground="{StaticResource AccentBrush}" Height="15"/>
                                     <TextBlock Grid.Column="2" Text="85%" Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
                                 </Grid>
@@ -572,7 +613,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="42"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Success (Успех):" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_SuccessLabel}" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernFlatProgressBar}" Value="100" Foreground="{StaticResource SuccessBrush}" Height="15"/>
                                     <TextBlock Grid.Column="2" Text="100%" Foreground="{StaticResource SuccessBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
                                 </Grid>
@@ -584,7 +625,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="42"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Error (Ошибка):" Foreground="{StaticResource ErrorBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_ErrorLabel}" Foreground="{StaticResource ErrorBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernFlatProgressBar}" Value="45" Foreground="{StaticResource ErrorBrush}" Height="15"/>
                                     <TextBlock Grid.Column="2" Text="45%" Foreground="{StaticResource ErrorBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
                                 </Grid>
@@ -596,7 +637,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="42"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Info (Информация):" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_InfoLabel}" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernFlatProgressBar}" Value="60" Foreground="{StaticResource InfoBrush}" Height="15"/>
                                     <TextBlock Grid.Column="2" Text="60%" Foreground="{StaticResource InfoBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
                                 </Grid>
@@ -607,7 +648,7 @@
 
                             <!-- Правая колонка: Недетерминированные индикаторы по цветам -->
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Недетерминированные анимированные индикаторы:" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,10"/>
+                                <TextBlock Text="{DynamicResource Controls_P2_Prog_IndetColHeader}" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="11" Margin="0,0,0,10"/>
 
                                 <!-- Primary Indeterminate -->
                                 <Grid Margin="0,0,0,10">
@@ -615,7 +656,7 @@
                                         <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Primary (Фон):" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_PrimaryBg}" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernIndeterminateProgressBar}" IsIndeterminate="{Binding IsIndeterminateActive}" Foreground="{StaticResource PrimaryBrush}" Height="15"/>
                                 </Grid>
 
@@ -625,7 +666,7 @@
                                         <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Accent (Фон):" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_AccentBg}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernIndeterminateProgressBar}" IsIndeterminate="{Binding IsIndeterminateActive}" Foreground="{StaticResource AccentBrush}" Height="15"/>
                                 </Grid>
 
@@ -635,7 +676,7 @@
                                         <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Success (Фон):" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_SuccessBg}" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernIndeterminateProgressBar}" IsIndeterminate="{Binding IsIndeterminateActive}" Foreground="{StaticResource SuccessBrush}" Height="15"/>
                                 </Grid>
 
@@ -645,7 +686,7 @@
                                         <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Error (Фон):" Foreground="{StaticResource ErrorBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_ErrorBg}" Foreground="{StaticResource ErrorBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernIndeterminateProgressBar}" IsIndeterminate="{Binding IsIndeterminateActive}" Foreground="{StaticResource ErrorBrush}" Height="15"/>
                                 </Grid>
 
@@ -655,7 +696,7 @@
                                         <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="Info (Фон):" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
+                                    <TextBlock Grid.Column="0" Text="{DynamicResource Controls_P2_Prog_InfoBg}" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="11"/>
                                     <ProgressBar Grid.Column="1" Style="{StaticResource ModernIndeterminateProgressBar}" IsIndeterminate="{Binding IsIndeterminateActive}" Foreground="{StaticResource InfoBrush}" Height="15"/>
                                 </Grid>
                             </StackPanel>
@@ -680,77 +721,77 @@
                         <TextBlock Text="📋" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.8. Главное меню и контекстное меню (Menu &amp; ContextMenu)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Навигация, подменю, горячие клавиши, разделители и контекстные меню по правому клику" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Menu_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Menu_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#451A03" CornerRadius="12" Padding="8,3" BorderBrush="#F59E0B" BorderThickness="1" VerticalAlignment="Center">
-                        <TextBlock Text="Меню и навигация" Foreground="#F59E0B" FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P2_Menu_Badge}" Foreground="#F59E0B" FontSize="11" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Text="Полноценное главное меню (Menu) с пунктами Файл, Правка, Вид, Справка, значками, подменю, разделителями (Separator) и горячими клавишами. А также демонстрационная интерактивная карточка с вызовом ContextMenu по правому клику мыши (копирование, редактирование, удаление)."
+                <TextBlock Text="{DynamicResource Controls_P2_Menu_Desc}"
                            TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,12"/>
 
                 <!-- 1. Главное меню (Menu) -->
                 <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="4" Margin="0,0,0,14">
                     <Menu Background="Transparent">
                         <!-- Меню Файл -->
-                        <MenuItem Header="📁 Файл">
-                            <MenuItem Header="📄 Создать" InputGestureText="Ctrl+N" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Создать"/>
-                            <MenuItem Header="📂 Открыть..." InputGestureText="Ctrl+O" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Открыть"/>
-                            <MenuItem Header="💾 Сохранить" InputGestureText="Ctrl+S" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Сохранить"/>
-                            <MenuItem Header="💾 Сохранить как..." InputGestureText="Ctrl+Shift+S" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Сохранить как"/>
+                        <MenuItem Header="{DynamicResource Controls_P2_Menu_File}">
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileNew}" InputGestureText="Ctrl+N" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileNew}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileOpen}" InputGestureText="Ctrl+O" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileOpen}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileSave}" InputGestureText="Ctrl+S" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileSave}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileSaveAs}" InputGestureText="Ctrl+Shift+S" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileSaveAs}"/>
                             <Separator />
-                            <MenuItem Header="🖨️ Экспорт в PDF..." InputGestureText="Ctrl+P" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Экспорт в PDF"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileExportPdf}" InputGestureText="Ctrl+P" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileExportPdf}"/>
                             <Separator />
-                            <MenuItem Header="🚪 Выход" InputGestureText="Alt+F4" Command="{Binding MenuActionCommand}" CommandParameter="Файл → Выход"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_FileExit}" InputGestureText="Alt+F4" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_FileExit}"/>
                         </MenuItem>
 
                         <!-- Меню Правка -->
-                        <MenuItem Header="✏️ Правка">
-                            <MenuItem Header="↩️ Отменить" InputGestureText="Ctrl+Z" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Отменить"/>
-                            <MenuItem Header="↪️ Повторить" InputGestureText="Ctrl+Y" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Повторить"/>
+                        <MenuItem Header="{DynamicResource Controls_P2_Menu_Edit}">
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditUndo}" InputGestureText="Ctrl+Z" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditUndo}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditRedo}" InputGestureText="Ctrl+Y" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditRedo}"/>
                             <Separator />
-                            <MenuItem Header="✂️ Вырезать" InputGestureText="Ctrl+X" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Вырезать"/>
-                            <MenuItem Header="📋 Копировать" InputGestureText="Ctrl+C" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Копировать"/>
-                            <MenuItem Header="📥 Вставить" InputGestureText="Ctrl+V" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Вставить"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditCut}" InputGestureText="Ctrl+X" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditCut}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditCopy}" InputGestureText="Ctrl+C" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditCopy}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditPaste}" InputGestureText="Ctrl+V" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditPaste}"/>
                             <Separator />
-                            <MenuItem Header="☑️ Выбрать все" InputGestureText="Ctrl+A" Command="{Binding MenuActionCommand}" CommandParameter="Правка → Выбрать все"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_EditSelectAll}" InputGestureText="Ctrl+A" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_EditSelectAll}"/>
                         </MenuItem>
 
                         <!-- Меню Вид -->
-                        <MenuItem Header="👁️ Вид">
-                            <MenuItem Header="🔍 Масштаб">
-                                <MenuItem Header="75%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Масштаб 75%"/>
-                                <MenuItem Header="100% (По умолчанию)" IsCheckable="True" IsChecked="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Масштаб 100%"/>
-                                <MenuItem Header="125%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Масштаб 125%"/>
-                                <MenuItem Header="150%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Масштаб 150%"/>
+                        <MenuItem Header="{DynamicResource Controls_P2_Menu_View}">
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewZoom}">
+                                <MenuItem Header="75%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewZoom75}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewZoom100}" IsCheckable="True" IsChecked="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewZoom100}"/>
+                                <MenuItem Header="125%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewZoom125}"/>
+                                <MenuItem Header="150%" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewZoom150}"/>
                             </MenuItem>
-                            <MenuItem Header="🎨 Тема оформления">
-                                <MenuItem Header="Тёмная (Dark Slate)" IsCheckable="True" IsChecked="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Тема: Тёмная"/>
-                                <MenuItem Header="Светлая (Light)" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Тема: Светлая"/>
-                                <MenuItem Header="Контрастная" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Тема: Контрастная"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewTheme}">
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewThemeDark}" IsCheckable="True" IsChecked="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewThemeDark}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewThemeLight}" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewThemeLight}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewThemeContrast}" IsCheckable="True" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewThemeContrast}"/>
                             </MenuItem>
-                            <MenuItem Header="🌈 Цветовой акцент">
-                                <MenuItem Header="🔵 Primary (Синий)" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Акцент: Primary"/>
-                                <MenuItem Header="🟣 Accent (Фиолетовый)" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Акцент: Accent"/>
-                                <MenuItem Header="🟢 Success (Зеленый)" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Акцент: Success"/>
-                                <MenuItem Header="🔴 Error (Красный)" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Акцент: Error"/>
-                                <MenuItem Header="🌐 Info (Бирюзовый)" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Акцент: Info"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccent}">
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccentPrimary}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewAccentPrimary}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccentAccent}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewAccentAccent}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccentSuccess}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewAccentSuccess}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccentError}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewAccentError}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewAccentInfo}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewAccentInfo}"/>
                             </MenuItem>
                             <Separator />
-                            <MenuItem Header="🖥️ Полноэкранный режим" InputGestureText="F11" Command="{Binding MenuActionCommand}" CommandParameter="Вид → Полноэкранный режим"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_ViewFullscreen}" InputGestureText="F11" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_ViewFullscreen}"/>
                         </MenuItem>
 
                         <!-- Меню Справка -->
-                        <MenuItem Header="❓ Справка">
-                            <MenuItem Header="📖 Руководство пользователя" InputGestureText="F1" Command="{Binding MenuActionCommand}" CommandParameter="Справка → Руководство"/>
-                            <MenuItem Header="⌨️ Горячие клавиши" InputGestureText="Ctrl+K" Command="{Binding MenuActionCommand}" CommandParameter="Справка → Горячие клавиши"/>
-                            <MenuItem Header="🌐 Документация WPF (.NET 8)" Command="{Binding MenuActionCommand}" CommandParameter="Справка → Документация WPF"/>
+                        <MenuItem Header="{DynamicResource Controls_P2_Menu_Help}">
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_HelpGuide}" InputGestureText="F1" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_HelpGuide}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_HelpHotkeys}" InputGestureText="Ctrl+K" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_HelpHotkeys}"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_HelpDocs}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_HelpDocs}"/>
                             <Separator />
-                            <MenuItem Header="ℹ️ О программе WPF Lab 1" Command="{Binding MenuActionCommand}" CommandParameter="Справка → О программе"/>
+                            <MenuItem Header="{DynamicResource Controls_P2_Menu_HelpAbout}" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_HelpAbout}"/>
                         </MenuItem>
                     </Menu>
                 </Border>
@@ -769,13 +810,13 @@
                         <!-- Само ContextMenu на карточке -->
                         <Border.ContextMenu>
                             <ContextMenu>
-                                <MenuItem Header="📋 Копировать запись" InputGestureText="Ctrl+C" Command="{Binding MenuActionCommand}" CommandParameter="ContextMenu → Копировать запись"/>
-                                <MenuItem Header="✏️ Редактировать параметры" InputGestureText="F2" Command="{Binding MenuActionCommand}" CommandParameter="ContextMenu → Редактировать параметры"/>
-                                <MenuItem Header="📑 Дублировать сущность" InputGestureText="Ctrl+D" Command="{Binding MenuActionCommand}" CommandParameter="ContextMenu → Дублировать сущность"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Ctx_CopyRecord}" InputGestureText="Ctrl+C" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_CtxCopy}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Ctx_EditParams}" InputGestureText="F2" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_CtxEdit}"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Ctx_Duplicate}" InputGestureText="Ctrl+D" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_CtxDuplicate}"/>
                                 <Separator />
-                                <MenuItem Header="🔄 Обновить статус" InputGestureText="F5" Command="{Binding MenuActionCommand}" CommandParameter="ContextMenu → Обновить статус"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Ctx_RefreshStatus}" InputGestureText="F5" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_CtxRefresh}"/>
                                 <Separator />
-                                <MenuItem Header="🗑️ Удалить запись" InputGestureText="Del" Command="{Binding MenuActionCommand}" CommandParameter="ContextMenu → Удалить запись"/>
+                                <MenuItem Header="{DynamicResource Controls_P2_Ctx_DeleteRecord}" InputGestureText="Del" Command="{Binding MenuActionCommand}" CommandParameter="{DynamicResource Controls_MenuParam_CtxDelete}"/>
                             </ContextMenu>
                         </Border.ContextMenu>
 
@@ -783,20 +824,20 @@
                             <Grid Margin="0,0,0,8">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📦" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="Элемент каталога #NET-9021" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource Controls_P2_CtxCard_Title}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <Border HorizontalAlignment="Right" Background="#064E3B" CornerRadius="4" Padding="6,2">
-                                    <TextBlock Text="Нажмите ПКМ" Foreground="{StaticResource SuccessBrush}" FontSize="10" FontWeight="Bold"/>
+                                    <TextBlock Text="{DynamicResource Controls_P2_CtxCard_Badge}" Foreground="{StaticResource SuccessBrush}" FontSize="10" FontWeight="Bold"/>
                                 </Border>
                             </Grid>
                             
-                            <TextBlock Text="Демонстрационная карточка объекта данных. Нажмите правой кнопкой мыши в любом месте этой области, чтобы открыть контекстное меню с операциями копирования, редактирования и удаления."
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxCard_Desc}"
                                        TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,10"/>
 
                             <Border Background="#0F172A" CornerRadius="6" Padding="10,6" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                                 <Grid>
-                                    <TextBlock Text="Размер: 1.4 МБ • Доступ: Полный" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
-                                    <TextBlock HorizontalAlignment="Right" Text="ContextMenu подключено" Foreground="{StaticResource InfoBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{DynamicResource Controls_P2_CtxCard_Meta}" Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
+                                    <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Controls_P2_CtxCard_Status}" Foreground="{StaticResource InfoBrush}" FontSize="11" FontWeight="SemiBold"/>
                                 </Grid>
                             </Border>
                         </StackPanel>
@@ -806,12 +847,12 @@
                     <Border Grid.Column="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" 
                             BorderThickness="1" CornerRadius="8" Padding="16" Margin="8,0,0,0">
                         <StackPanel>
-                            <TextBlock Text="💡 Свойства ContextMenu в WPF:" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" Margin="0,0,0,8"/>
-                            <TextBlock Text="• Свойство FrameworkElement.ContextMenu позволяет привязать контекстное меню к любому элементу WPF разметки." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Поддержка Separator для логического разделения групп операций (чтение / изменение / удаление)." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• InputGestureText: отображение сочетаний горячих клавиш (Ctrl+C, F2, Del)." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Контекстные меню также встроены в строки DataGrid и узлы TreeView выше!" Foreground="{StaticResource InfoBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                            <TextBlock Text="• Клик по любому пункту фиксируется в верхнем журнале действий." Foreground="{StaticResource SuccessBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Title}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Item1}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Item2}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Item3}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Item4}" Foreground="{StaticResource InfoBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Controls_P2_CtxInfo_Item5}" Foreground="{StaticResource SuccessBrush}" FontSize="11" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>

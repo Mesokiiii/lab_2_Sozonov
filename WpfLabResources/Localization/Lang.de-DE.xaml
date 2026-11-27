@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/Common/Strings.de-DE.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/MainTab/Strings.de-DE.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/PaletteTab/Strings.de-DE.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/ControlsTab/Strings.de-DE.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/LayoutTab/Strings.de-DE.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/BindingsTab/Strings.de-DE.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,184 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Section 1.2.1: Theme & Header -->
+    <sys:String x:Key="Palette_Sec1_Title">1.2.1. Nom du thème actuel de l'application</sys:String>
+    <sys:String x:Key="Palette_Sec1_Badge">Système de design actif</sys:String>
+    <sys:String x:Key="Palette_Sec1_ModeLabel">Mode :</sys:String>
+    <sys:String x:Key="Palette_Sec1_ModeValue">Slate Dark (WCAG AA)</sys:String>
+    <sys:String x:Key="Palette_Sec1_PaletteLabel">Palette :</sys:String>
+    <sys:String x:Key="Palette_Sec1_PaletteValue">5 catégories • 50 nuances</sys:String>
+    <sys:String x:Key="Palette_Sec1_ClipboardActive">Presse-papiers actif</sys:String>
+    <sys:String x:Key="Palette_Theme_Name">Palette sombre moderne (Modern Slate &amp; Violet Accent)</sys:String>
+    <sys:String x:Key="Palette_Theme_Description">Système de design sombre équilibré à fort contraste basé sur les palettes Slate et Material/Tailwind avec 10 nuances graduées par catégorie de couleur.</sys:String>
+
+    <!-- Section 1.2.2: Grouped Key Colors -->
+    <sys:String x:Key="Palette_Sec2_Title">1.2.2. Couleurs clés groupées de l'interface</sys:String>
+    <sys:String x:Key="Palette_Sec2_Subtitle">(Couleurs primaire, d'accentuation et d'indicateurs)</sys:String>
+
+    <sys:String x:Key="Palette_Card_Primary_Header">Couleur primaire (Primary)</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_HeaderSub">• Bleu Royal</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Title">Primary (Bleu Royal)</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Tag">CTA principal</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Role">Rôle : Couleur principale de l'application. Utilisée pour les onglets actifs, les boutons d'action principaux, les bordures de focus et les titres de marque.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Accent_Header">Couleur d'accentuation (Accent)</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_HeaderSub">• Violet Indigo/Violet</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Title">Accent (Violet Indigo/Violet)</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Tag">Accents &amp; Étiquettes</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Role">Rôle : Couleur d'accentuation pour les éléments interactifs secondaires, badges de catégorie, commutateurs, dégradés décoratifs et étiquettes.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Indicators_Header">Couleurs d'indicateurs d'état (Indicator Colors)</sys:String>
+    <sys:String x:Key="Palette_Card_Indicators_HeaderSub">• Succès (Success), Erreur (Error), Information (Info)</sys:String>
+
+    <sys:String x:Key="Palette_Card_Success_Title">Succès (Success)</sys:String>
+    <sys:String x:Key="Palette_Card_Success_Sub">Vert Émeraude</sys:String>
+    <sys:String x:Key="Palette_Card_Success_Role">Rôle : Confirmation d'actions, champs de formulaire valides, état d'exécution positif et badges de disponibilité.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Error_Title">Erreur (Error)</sys:String>
+    <sys:String x:Key="Palette_Card_Error_Sub">Rouge Rose</sys:String>
+    <sys:String x:Key="Palette_Card_Error_Role">Rôle : Avertissements critiques, erreurs de validation, actions destructrices (suppression) et alertes urgentes.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Info_Title">Information (Info)</sys:String>
+    <sys:String x:Key="Palette_Card_Info_Sub">Bleu Cyan</sys:String>
+    <sys:String x:Key="Palette_Card_Info_Role">Rôle : Messages informatifs, infobulles (tooltips), cartes de référence et notifications système.</sys:String>
+
+    <sys:String x:Key="Palette_Btn_CopyHex">Copier HEX</sys:String>
+    <sys:String x:Key="Palette_Btn_CopyRgb">Copier RGB</sys:String>
+
+    <!-- Section 1.2.3: Shade Tables & Tabs -->
+    <sys:String x:Key="Palette_Sec3_Title">1.2.3. Tableaux de palette de nuances (10 niveaux de luminance)</sys:String>
+    <sys:String x:Key="Palette_Sec3_ColumnsHint">Échantillon • Nom • HEX • RGB • Rôle</sys:String>
+
+    <sys:String x:Key="Palette_Tab_Primary">1. Primary (Primaire)</sys:String>
+    <sys:String x:Key="Palette_Tab_Accent">2. Accent (Accentuation)</sys:String>
+    <sys:String x:Key="Palette_Tab_Success">3. Success (Succès)</sys:String>
+    <sys:String x:Key="Palette_Tab_Error">4. Error (Erreur)</sys:String>
+    <sys:String x:Key="Palette_Tab_Info">5. Info (Information)</sys:String>
+    <sys:String x:Key="Palette_Tab_AllTables">Les 5 tableaux ensemble</sys:String>
+
+    <sys:String x:Key="Palette_Ramp_Primary">Échelle de luminance Primary (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Accent">Échelle de luminance Accent (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Success">Échelle de luminance Success (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Error">Échelle de luminance Error (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Info">Échelle de luminance Info (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Hint">Cliquez sur une nuance pour une inspection rapide</sys:String>
+
+    <sys:String x:Key="Palette_Col_Swatch">Échantillon</sys:String>
+    <sys:String x:Key="Palette_Col_ShadeName">Nom de la nuance</sys:String>
+    <sys:String x:Key="Palette_Col_NameShort">Nom</sys:String>
+    <sys:String x:Key="Palette_Col_Hex">Code HEX</sys:String>
+    <sys:String x:Key="Palette_Col_Rgb">Code RGB</sys:String>
+    <sys:String x:Key="Palette_Col_RoleFull">Rôle recommandé dans l'interface</sys:String>
+    <sys:String x:Key="Palette_Col_RoleShort">Rôle recommandé</sys:String>
+
+    <sys:String x:Key="Palette_AllTable_Primary">Tableau 1. Nuances de la couleur primaire (Primary)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Accent">Tableau 2. Nuances de la couleur d'accentuation (Accent)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Success">Tableau 3. Nuances de l'indicateur de succès (Success)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Error">Tableau 4. Nuances de l'indicateur d'erreur (Error)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Info">Tableau 5. Nuances de l'indicateur d'information (Info)</sys:String>
+
+    <!-- Live Shade Inspector -->
+    <sys:String x:Key="Palette_Inspector_Title">Inspecteur de la nuance sélectionnée :</sys:String>
+    <sys:String x:Key="Palette_Inspector_GroupLabel">Groupe :</sys:String>
+    <sys:String x:Key="Palette_Inspector_DesignRoleFormat">Rôle dans le design : {0}</sys:String>
+    <sys:String x:Key="Palette_Inspector_ButtonExample">Aperçu bouton UI :</sys:String>
+    <sys:String x:Key="Palette_Inspector_ActionButton">Bouton d'action</sys:String>
+    <sys:String x:Key="Palette_Inspector_ReadabilityTest">Test de lisibilité du texte :</sys:String>
+    <sys:String x:Key="Palette_Inspector_WhiteText">Texte blanc (White)</sys:String>
+    <sys:String x:Key="Palette_Inspector_DarkText">Texte sombre (Slate)</sys:String>
+    <sys:String x:Key="Palette_Inspector_Version">WPF Color Swatch Inspector v1.2</sys:String>
+
+    <!-- Status & Notifications -->
+    <sys:String x:Key="Palette_Status_Initial">Cliquez sur n'importe quelle nuance dans un tableau ou une carte pour inspecter et copier</sys:String>
+    <sys:String x:Key="Palette_Status_SelectedShade">Nuance sélectionnée : {0} ({1})</sys:String>
+    <sys:String x:Key="Palette_Status_HexCopied">Code HEX {0} copié dans le presse-papiers !</sys:String>
+    <sys:String x:Key="Palette_Status_RgbCopied">Code RGB {0} copié dans le presse-papiers !</sys:String>
+    <sys:String x:Key="Palette_Clipboard_HexLabel">Code HEX</sys:String>
+    <sys:String x:Key="Palette_Clipboard_RgbLabel">Code RGB</sys:String>
+
+    <!-- Shade Base Suffix & Group Metadata -->
+    <sys:String x:Key="Palette_Shade_BaseFormat">{0} 500 (Base)</sys:String>
+
+    <sys:String x:Key="Palette_Group_Primary_Name">Couleur primaire (Primary)</sys:String>
+    <sys:String x:Key="Palette_Group_Primary_Subtitle">Bleu Royal</sys:String>
+    <sys:String x:Key="Palette_Group_Primary_Role">Couleur principale de l'interface : onglets actifs, boutons principaux (CTA), focus de saisie et sélections</sys:String>
+
+    <sys:String x:Key="Palette_Group_Accent_Name">Couleur d'accentuation (Accent)</sys:String>
+    <sys:String x:Key="Palette_Group_Accent_Subtitle">Violet Indigo/Violet</sys:String>
+    <sys:String x:Key="Palette_Group_Accent_Role">Couleur d'accentuation : éléments interactifs secondaires, badges, étiquettes et dégradés décoratifs</sys:String>
+
+    <sys:String x:Key="Palette_Group_Success_Name">Succès (Success)</sys:String>
+    <sys:String x:Key="Palette_Group_Success_Subtitle">Vert Émeraude</sys:String>
+    <sys:String x:Key="Palette_Group_Success_Role">Indicateur de succès : confirmation d'opérations, saisie valide, état positif</sys:String>
+
+    <sys:String x:Key="Palette_Group_Error_Name">Erreur (Error)</sys:String>
+    <sys:String x:Key="Palette_Group_Error_Subtitle">Rouge Rose</sys:String>
+    <sys:String x:Key="Palette_Group_Error_Role">Indicateur d'erreur : saisie invalide, défaillances, actions destructrices (supprimer/annuler)</sys:String>
+
+    <sys:String x:Key="Palette_Group_Info_Name">Information (Info)</sys:String>
+    <sys:String x:Key="Palette_Group_Info_Subtitle">Bleu Cyan</sys:String>
+    <sys:String x:Key="Palette_Group_Info_Role">Indicateur d'information : infobulles, informations de référence, notifications système</sys:String>
+
+    <!-- Primary Shades -->
+    <sys:String x:Key="Palette_Shade_Primary_50">Arrière-plan ultra-clair, surbrillance de ligne au survol</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_100">Fond des éléments sélectionnés dans les conteneurs clairs, badges doux</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_200">Bordures auxiliaires et séparateurs de sections actives</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_300">Icônes bleu clair, indicateurs d'état au survol</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_400">Bordure de focus de saisie en thème sombre, boutons secondaires</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_500">Couleur de marque clé de l'application (boutons actifs, sélection)</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_600">État au survol (hover) pour les boutons principaux et onglets</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_700">État appuyé / actif des éléments principaux</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_800">Fonds profonds des conteneurs et cartes en mode sombre</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_900">Fond bleu foncé pour panneaux de navigation et blocs d'accentuation</sys:String>
+
+    <!-- Accent Shades -->
+    <sys:String x:Key="Palette_Shade_Accent_50">Lueur violette ultra-claire, fond d'astuces</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_100">Fond des étiquettes informatives et puces violettes</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_200">Bordures et séparateurs des cartes d'accentuation</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_300">Texte d'accentuation secondaire, icônes en thème sombre</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_400">Icônes et commutateurs en thème sombre, accents subtils</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_500">Couleur d'accentuation clé (boutons secondaires, puces)</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_600">État au survol (hover) pour les boutons d'accentuation</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_700">État appuyé (pressed) pour les éléments d'accentuation</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_800">Fond sombre d'accentuation pour bannières et cartes</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_900">Fond violet profond avec contraste maximal</sys:String>
+
+    <!-- Success Shades -->
+    <sys:String x:Key="Palette_Shade_Success_50">Fond des alertes de réussite d'opération</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_100">Fond des badges « Terminé / Succès » dans l'interface</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_200">Bordure des cartes de réussite</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_300">Indicateur de remplissage de barre de progression (phase claire)</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_400">Icônes de validité et de succès sur fond sombre</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_500">Indicateur clé de succès et de validité dans l'application</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_600">État au survol des boutons de confirmation et d'accord</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_700">État appuyé des boutons de confirmation</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_800">Fond sombre pour les bandeaux de réussite</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_900">Bordure émeraude profonde pour les cartes d'état</sys:String>
+
+    <!-- Error Shades -->
+    <sys:String x:Key="Palette_Shade_Error_50">Fond des alertes critiques et messages d'erreur</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_100">Fond des badges d'erreurs de validation de formulaire</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_200">Bordure des champs de texte mal remplis</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_300">Texte d'erreur en thème clair, icônes secondaires</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_400">Texte d'erreur de validation sur fond sombre</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_500">Indicateur clé d'erreur et d'action dangereuse (bouton « Supprimer »)</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_600">État au survol des boutons destructifs</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_700">État appuyé des boutons destructifs</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_800">Fond sombre des dialogues de confirmation de suppression</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_900">Fond rouge profond pour avertissements d'urgence</sys:String>
+
+    <!-- Info Shades -->
+    <sys:String x:Key="Palette_Shade_Info_50">Fond des bannières d'aide et cartes d'apprentissage</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_100">Fond des badges informatifs et étiquettes de version</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_200">Bordure des panneaux de dialogue informatifs</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_300">Icônes turquoise clair d'aide et de référence</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_400">Texte informatif des liens et notes en thème sombre</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_500">Couleur informative principale du système de notifications</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_600">État au survol des boutons et liens informatifs</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_700">État appuyé des éléments informatifs</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_800">Fond sombre pour infobulles et popups</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_900">Fond cyan profond pour panneaux d'état</sys:String>
+
+</ResourceDictionary>

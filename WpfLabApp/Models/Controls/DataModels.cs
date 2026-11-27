@@ -2,7 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Media;
+using WpfLabApp.Services.Implementations;
 
 namespace WpfLabApp.Models
 {
@@ -11,13 +11,43 @@ namespace WpfLabApp.Models
     /// </summary>
     public class ProjectTreeNode : INotifyPropertyChanged
     {
+        private string _name = string.Empty;
+        private string _info = string.Empty;
         private bool _isExpanded;
         private bool _isSelected;
 
-        public string Name { get; set; } = string.Empty;
+        public string? NameResourceKey { get; set; }
+        public string? InfoResourceKey { get; set; }
+
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (_name != value)
+                {
+                    _name = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public string Icon { get; set; } = "📁";
         public string NodeType { get; set; } = "Folder";
-        public string Info { get; set; } = string.Empty;
+
+        public string Info
+        {
+            get => _info;
+            set
+            {
+                if (_info != value)
+                {
+                    _info = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public string BadgeColor { get; set; } = "#3B82F6";
         public ObservableCollection<ProjectTreeNode> Children { get; set; } = new ObservableCollection<ProjectTreeNode>();
 
@@ -53,96 +83,183 @@ namespace WpfLabApp.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        public void RefreshLocalization()
+        {
+            var loc = LocalizationService.Instance;
+            if (!string.IsNullOrEmpty(NameResourceKey))
+            {
+                Name = loc.GetString(NameResourceKey, Name);
+            }
+
+            if (!string.IsNullOrEmpty(InfoResourceKey))
+            {
+                Info = loc.GetString(InfoResourceKey, Info);
+            }
+
+            foreach (var child in Children)
+            {
+                child.RefreshLocalization();
+            }
+        }
+
+        private static ProjectTreeNode CreateLocalizedNode(
+            string? nameKey,
+            string fallbackName,
+            string icon,
+            string nodeType,
+            string? infoKey,
+            string fallbackInfo,
+            string badgeColor,
+            bool isExpanded = false)
+        {
+            var loc = LocalizationService.Instance;
+            return new ProjectTreeNode
+            {
+                NameResourceKey = nameKey,
+                InfoResourceKey = infoKey,
+                Name = string.IsNullOrEmpty(nameKey) ? fallbackName : loc.GetString(nameKey, fallbackName),
+                Icon = icon,
+                NodeType = nodeType,
+                Info = string.IsNullOrEmpty(infoKey) ? fallbackInfo : loc.GetString(infoKey, fallbackInfo),
+                BadgeColor = badgeColor,
+                IsExpanded = isExpanded
+            };
+        }
+
         /// <summary>
         /// Создает демонстрационную структуру файлов и каталогов проекта
         /// </summary>
         public static ObservableCollection<ProjectTreeNode> GetSampleProjectStructure()
         {
-            var root = new ProjectTreeNode
-            {
-                Name = "WpfLabApp (Решение)",
-                Icon = "📦",
-                NodeType = "Solution",
-                Info = "Корневой проект .NET 8",
-                BadgeColor = "#3B82F6",
-                IsExpanded = true
-            };
+            var root = CreateLocalizedNode(
+                "Controls_Tree_RootName", "WpfLabApp (Решение)",
+                "📦", "Solution",
+                "Controls_Tree_RootInfo", "Корневой проект .NET 8",
+                "#3B82F6", isExpanded: true);
 
             // Ветка "Исходный код (.cs)"
-            var srcNode = new ProjectTreeNode
-            {
-                Name = "Исходный код (.cs)",
-                Icon = "📁",
-                NodeType = "Folder",
-                Info = "5 файлов C#",
-                BadgeColor = "#3B82F6",
-                IsExpanded = true
-            };
-            srcNode.Children.Add(new ProjectTreeNode { Name = "App.xaml.cs", Icon = "⚡", NodeType = "Source", Info = "Точка входа и инициализация", BadgeColor = "#10B981" });
-            srcNode.Children.Add(new ProjectTreeNode { Name = "MainWindow.xaml.cs", Icon = "💻", NodeType = "Source", Info = "Логика навигации", BadgeColor = "#10B981" });
+            var srcNode = CreateLocalizedNode(
+                "Controls_Tree_SrcName", "Исходный код (.cs)",
+                "📁", "Folder",
+                "Controls_Tree_SrcInfo", "5 файлов C#",
+                "#3B82F6", isExpanded: true);
+            srcNode.Children.Add(CreateLocalizedNode(
+                null, "App.xaml.cs",
+                "⚡", "Source",
+                "Controls_Tree_AppCsInfo", "Точка входа и инициализация",
+                "#10B981"));
+            srcNode.Children.Add(CreateLocalizedNode(
+                null, "MainWindow.xaml.cs",
+                "💻", "Source",
+                "Controls_Tree_MainWinCsInfo", "Логика навигации",
+                "#10B981"));
 
-            var modelsFolder = new ProjectTreeNode { Name = "Models", Icon = "📁", NodeType = "Folder", Info = "Модели данных", BadgeColor = "#3B82F6", IsExpanded = true };
-            modelsFolder.Children.Add(new ProjectTreeNode { Name = "DataModels.cs", Icon = "📄", NodeType = "Source", Info = "Классы узлов и записей", BadgeColor = "#10B981" });
+            var modelsFolder = CreateLocalizedNode(
+                null, "Models",
+                "📁", "Folder",
+                "Controls_Tree_ModelsInfo", "Модели данных",
+                "#3B82F6", isExpanded: true);
+            modelsFolder.Children.Add(CreateLocalizedNode(
+                null, "DataModels.cs",
+                "📄", "Source",
+                "Controls_Tree_DataModelsInfo", "Классы узлов и записей",
+                "#10B981"));
             srcNode.Children.Add(modelsFolder);
 
-            var viewsFolder = new ProjectTreeNode { Name = "Views", Icon = "📁", NodeType = "Folder", Info = "Код представлений", BadgeColor = "#3B82F6", IsExpanded = true };
-            viewsFolder.Children.Add(new ProjectTreeNode { Name = "ControlsPart1View.xaml.cs", Icon = "📄", NodeType = "Source", Info = "События Part 1", BadgeColor = "#10B981" });
-            viewsFolder.Children.Add(new ProjectTreeNode { Name = "ControlsPart2View.xaml.cs", Icon = "📄", NodeType = "Source", Info = "События Part 2", BadgeColor = "#10B981" });
+            var viewsFolder = CreateLocalizedNode(
+                null, "Views",
+                "📁", "Folder",
+                "Controls_Tree_ViewsInfo", "Код представлений",
+                "#3B82F6", isExpanded: true);
+            viewsFolder.Children.Add(CreateLocalizedNode(
+                null, "ControlsPart1View.xaml.cs",
+                "📄", "Source",
+                "Controls_Tree_P1CsInfo", "События Part 1",
+                "#10B981"));
+            viewsFolder.Children.Add(CreateLocalizedNode(
+                null, "ControlsPart2View.xaml.cs",
+                "📄", "Source",
+                "Controls_Tree_P2CsInfo", "События Part 2",
+                "#10B981"));
             srcNode.Children.Add(viewsFolder);
 
             // Ветка "Разметка (.xaml)"
-            var xamlNode = new ProjectTreeNode
-            {
-                Name = "Разметка (.xaml)",
-                Icon = "📁",
-                NodeType = "Folder",
-                Info = "Интерфейс WPF",
-                BadgeColor = "#8B5CF6",
-                IsExpanded = true
-            };
-            xamlNode.Children.Add(new ProjectTreeNode { Name = "App.xaml", Icon = "💠", NodeType = "Markup", Info = "Словарь стилей приложения", BadgeColor = "#8B5CF6" });
-            xamlNode.Children.Add(new ProjectTreeNode { Name = "MainWindow.xaml", Icon = "💠", NodeType = "Markup", Info = "Оболочка окна и вкладки", BadgeColor = "#8B5CF6" });
-            xamlNode.Children.Add(new ProjectTreeNode { Name = "ControlsPart1View.xaml", Icon = "💠", NodeType = "Markup", Info = "Базовые элементы управления", BadgeColor = "#8B5CF6" });
-            xamlNode.Children.Add(new ProjectTreeNode { Name = "ControlsPart2View.xaml", Icon = "💠", NodeType = "Markup", Info = "Дерево, таблица, прогресс, меню", BadgeColor = "#8B5CF6" });
+            var xamlNode = CreateLocalizedNode(
+                "Controls_Tree_XamlName", "Разметка (.xaml)",
+                "📁", "Folder",
+                "Controls_Tree_XamlInfo", "Интерфейс WPF",
+                "#8B5CF6", isExpanded: true);
+            xamlNode.Children.Add(CreateLocalizedNode(
+                null, "App.xaml",
+                "💠", "Markup",
+                "Controls_Tree_AppXamlInfo", "Словарь стилей приложения",
+                "#8B5CF6"));
+            xamlNode.Children.Add(CreateLocalizedNode(
+                null, "MainWindow.xaml",
+                "💠", "Markup",
+                "Controls_Tree_MainWinXamlInfo", "Оболочка окна и вкладки",
+                "#8B5CF6"));
+            xamlNode.Children.Add(CreateLocalizedNode(
+                null, "ControlsPart1View.xaml",
+                "💠", "Markup",
+                "Controls_Tree_P1XamlInfo", "Базовые элементы управления",
+                "#8B5CF6"));
+            xamlNode.Children.Add(CreateLocalizedNode(
+                null, "ControlsPart2View.xaml",
+                "💠", "Markup",
+                "Controls_Tree_P2XamlInfo", "Дерево, таблица, прогресс, меню",
+                "#8B5CF6"));
 
             // Ветка "Стили и темы"
-            var stylesNode = new ProjectTreeNode
-            {
-                Name = "Стили и темы",
-                Icon = "📁",
-                NodeType = "Folder",
-                Info = "ResourceDictionary",
-                BadgeColor = "#06B6D4",
-                IsExpanded = false
-            };
-            stylesNode.Children.Add(new ProjectTreeNode { Name = "AppStyles.xaml", Icon = "🎨", NodeType = "Style", Info = "Цветовая схема и стили", BadgeColor = "#06B6D4" });
+            var stylesNode = CreateLocalizedNode(
+                "Controls_Tree_StylesName", "Стили и темы",
+                "📁", "Folder",
+                null, "ResourceDictionary",
+                "#06B6D4", isExpanded: false);
+            stylesNode.Children.Add(CreateLocalizedNode(
+                null, "AppStyles.xaml",
+                "🎨", "Style",
+                "Controls_Tree_StylesXamlInfo", "Цветовая схема и стили",
+                "#06B6D4"));
 
             // Ветка "Ресурсы (.png, .ico)"
-            var resNode = new ProjectTreeNode
-            {
-                Name = "Ресурсы (.png, .ico)",
-                Icon = "📁",
-                NodeType = "Folder",
-                Info = "Медиа и ассеты",
-                BadgeColor = "#10B981",
-                IsExpanded = false
-            };
-            resNode.Children.Add(new ProjectTreeNode { Name = "logo.png", Icon = "🖼️", NodeType = "Image", Info = "Логотип приложения (48 КБ)", BadgeColor = "#10B981" });
-            resNode.Children.Add(new ProjectTreeNode { Name = "favicon.ico", Icon = "🖼️", NodeType = "Icon", Info = "Иконка окна (16 КБ)", BadgeColor = "#10B981" });
-            resNode.Children.Add(new ProjectTreeNode { Name = "SegoeUI-Variable.ttf", Icon = "🔤", NodeType = "Font", Info = "Шрифт интерфейса", BadgeColor = "#10B981" });
+            var resNode = CreateLocalizedNode(
+                "Controls_Tree_ResName", "Ресурсы (.png, .ico)",
+                "📁", "Folder",
+                "Controls_Tree_ResInfo", "Медиа и ассеты",
+                "#10B981", isExpanded: false);
+            resNode.Children.Add(CreateLocalizedNode(
+                null, "logo.png",
+                "🖼️", "Image",
+                "Controls_Tree_LogoInfo", "Логотип приложения (48 КБ)",
+                "#10B981"));
+            resNode.Children.Add(CreateLocalizedNode(
+                null, "favicon.ico",
+                "🖼️", "Icon",
+                "Controls_Tree_FaviconInfo", "Иконка окна (16 КБ)",
+                "#10B981"));
+            resNode.Children.Add(CreateLocalizedNode(
+                null, "SegoeUI-Variable.ttf",
+                "🔤", "Font",
+                "Controls_Tree_FontInfo", "Шрифт интерфейса",
+                "#10B981"));
 
             // Ветка "Конфигурация"
-            var configNode = new ProjectTreeNode
-            {
-                Name = "Конфигурация",
-                Icon = "📁",
-                NodeType = "Folder",
-                Info = "Параметры сборки",
-                BadgeColor = "#EF4444",
-                IsExpanded = false
-            };
-            configNode.Children.Add(new ProjectTreeNode { Name = "WpfLabApp.csproj", Icon = "⚙️", NodeType = "Config", Info = "MSBuild конфигурация проекта", BadgeColor = "#EF4444" });
-            configNode.Children.Add(new ProjectTreeNode { Name = "appsettings.json", Icon = "⚙️", NodeType = "Config", Info = "Настройки окружения", BadgeColor = "#EF4444" });
+            var configNode = CreateLocalizedNode(
+                "Controls_Tree_ConfigName", "Конфигурация",
+                "📁", "Folder",
+                "Controls_Tree_ConfigInfo", "Параметры сборки",
+                "#EF4444", isExpanded: false);
+            configNode.Children.Add(CreateLocalizedNode(
+                null, "WpfLabApp.csproj",
+                "⚙️", "Config",
+                "Controls_Tree_CsprojInfo", "MSBuild конфигурация проекта",
+                "#EF4444"));
+            configNode.Children.Add(CreateLocalizedNode(
+                null, "appsettings.json",
+                "⚙️", "Config",
+                "Controls_Tree_AppSettingsInfo", "Настройки окружения",
+                "#EF4444"));
 
             root.Children.Add(srcNode);
             root.Children.Add(xamlNode);
@@ -179,6 +296,10 @@ namespace WpfLabApp.Models
         private bool _isActive;
         private string _status = string.Empty;
         private StatusCategory _statusType;
+
+        public string? NameResourceKey { get; set; }
+        public string? CategoryResourceKey { get; set; }
+        public string? StatusResourceKey { get; set; }
 
         public int Id
         {
@@ -241,12 +362,34 @@ namespace WpfLabApp.Models
             {
                 Id = Id,
                 Name = Name,
+                NameResourceKey = NameResourceKey,
                 Category = Category,
+                CategoryResourceKey = CategoryResourceKey,
                 Status = Status,
+                StatusResourceKey = StatusResourceKey,
                 StatusType = StatusType,
                 Date = Date,
                 IsActive = IsActive
             };
+        }
+
+        public void RefreshLocalization()
+        {
+            var loc = LocalizationService.Instance;
+            if (!string.IsNullOrEmpty(NameResourceKey))
+            {
+                Name = loc.GetString(NameResourceKey, Name);
+            }
+
+            if (!string.IsNullOrEmpty(CategoryResourceKey))
+            {
+                Category = loc.GetString(CategoryResourceKey, Category);
+            }
+
+            if (!string.IsNullOrEmpty(StatusResourceKey))
+            {
+                Status = loc.GetString(StatusResourceKey, Status);
+            }
         }
 
         public StatusCategory StatusType
@@ -331,6 +474,34 @@ namespace WpfLabApp.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        private static DataGridSampleItem CreateSampleItem(
+            int id,
+            string nameKey,
+            string fallbackName,
+            string categoryKey,
+            string fallbackCategory,
+            string statusKey,
+            string fallbackStatus,
+            StatusCategory statusType,
+            DateTime date,
+            bool isActive)
+        {
+            var loc = LocalizationService.Instance;
+            return new DataGridSampleItem
+            {
+                Id = id,
+                NameResourceKey = nameKey,
+                Name = loc.GetString(nameKey, fallbackName),
+                CategoryResourceKey = categoryKey,
+                Category = loc.GetString(categoryKey, fallbackCategory),
+                StatusResourceKey = statusKey,
+                Status = loc.GetString(statusKey, fallbackStatus),
+                StatusType = statusType,
+                Date = date,
+                IsActive = isActive
+            };
+        }
+
         /// <summary>
         /// Создает набор демонстрационных строк таблицы, демонстрирующих все цвета палитры
         /// </summary>
@@ -338,86 +509,70 @@ namespace WpfLabApp.Models
         {
             return new ObservableCollection<DataGridSampleItem>
             {
-                new DataGridSampleItem
-                {
-                    Id = 101,
-                    Name = "Модуль авторизации OAuth 2.0",
-                    Category = "Безопасность",
-                    Status = "Успешно",
-                    StatusType = StatusCategory.Success,
-                    Date = DateTime.Now.AddDays(-6).AddHours(2),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 102,
-                    Name = "Парсер сетевых пакетов TCP/IP",
-                    Category = "Сетевой стек",
-                    Status = "Сбой синхронизации",
-                    StatusType = StatusCategory.Error,
-                    Date = DateTime.Now.AddDays(-5).AddHours(5),
-                    IsActive = false
-                },
-                new DataGridSampleItem
-                {
-                    Id = 103,
-                    Name = "Интеграция API GraphQL Gateway",
-                    Category = "Интеграция",
-                    Status = "Акцентная задача",
-                    StatusType = StatusCategory.Accent,
-                    Date = DateTime.Now.AddDays(-4).AddHours(3),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 104,
-                    Name = "Компилятор шейдеров DirectX 12",
-                    Category = "Рендеринг",
-                    Status = "В обработке",
-                    StatusType = StatusCategory.Info,
-                    Date = DateTime.Now.AddDays(-3).AddHours(1),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 105,
-                    Name = "Ядро сервиса очередей сообщений",
-                    Category = "Инфраструктура",
-                    Status = "Основной поток",
-                    StatusType = StatusCategory.Primary,
-                    Date = DateTime.Now.AddDays(-2).AddHours(4),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 106,
-                    Name = "Кэш-провайдер Redis Cluster",
-                    Category = "База данных",
-                    Status = "Ожидание подтверждения",
-                    StatusType = StatusCategory.Warning,
-                    Date = DateTime.Now.AddDays(-1).AddHours(7),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 107,
-                    Name = "Генератор PDF-отчетов аналитики",
-                    Category = "Документооборот",
-                    Status = "Успешно",
-                    StatusType = StatusCategory.Success,
-                    Date = DateTime.Now.AddHours(-6),
-                    IsActive = true
-                },
-                new DataGridSampleItem
-                {
-                    Id = 108,
-                    Name = "Служба фонового бэкапа хранилища",
-                    Category = "Резервное копирование",
-                    Status = "Сбой контрольной суммы",
-                    StatusType = StatusCategory.Error,
-                    Date = DateTime.Now.AddHours(-2),
-                    IsActive = false
-                }
+                CreateSampleItem(
+                    101,
+                    "Controls_Sample_101_Name", "Модуль авторизации OAuth 2.0",
+                    "Controls_Sample_101_Cat", "Безопасность",
+                    "Controls_Status_Success", "Успешно",
+                    StatusCategory.Success,
+                    DateTime.Now.AddDays(-6).AddHours(2),
+                    true),
+                CreateSampleItem(
+                    102,
+                    "Controls_Sample_102_Name", "Парсер сетевых пакетов TCP/IP",
+                    "Controls_Sample_102_Cat", "Сетевой стек",
+                    "Controls_Status_SyncFailed", "Сбой синхронизации",
+                    StatusCategory.Error,
+                    DateTime.Now.AddDays(-5).AddHours(5),
+                    false),
+                CreateSampleItem(
+                    103,
+                    "Controls_Sample_103_Name", "Интеграция API GraphQL Gateway",
+                    "Controls_Sample_103_Cat", "Интеграция",
+                    "Controls_Status_AccentTask", "Акцентная задача",
+                    StatusCategory.Accent,
+                    DateTime.Now.AddDays(-4).AddHours(3),
+                    true),
+                CreateSampleItem(
+                    104,
+                    "Controls_Sample_104_Name", "Компилятор шейдеров DirectX 12",
+                    "Controls_Sample_104_Cat", "Рендеринг",
+                    "Controls_Status_InProgress", "В обработке",
+                    StatusCategory.Info,
+                    DateTime.Now.AddDays(-3).AddHours(1),
+                    true),
+                CreateSampleItem(
+                    105,
+                    "Controls_Sample_105_Name", "Ядро сервиса очередей сообщений",
+                    "Controls_Sample_105_Cat", "Инфраструктура",
+                    "Controls_Status_MainThread", "Основной поток",
+                    StatusCategory.Primary,
+                    DateTime.Now.AddDays(-2).AddHours(4),
+                    true),
+                CreateSampleItem(
+                    106,
+                    "Controls_Sample_106_Name", "Кэш-провайдер Redis Cluster",
+                    "Controls_Sample_106_Cat", "База данных",
+                    "Controls_Status_PendingApproval", "Ожидание подтверждения",
+                    StatusCategory.Warning,
+                    DateTime.Now.AddDays(-1).AddHours(7),
+                    true),
+                CreateSampleItem(
+                    107,
+                    "Controls_Sample_107_Name", "Генератор PDF-отчетов аналитики",
+                    "Controls_Sample_107_Cat", "Документооборот",
+                    "Controls_Status_Success", "Успешно",
+                    StatusCategory.Success,
+                    DateTime.Now.AddHours(-6),
+                    true),
+                CreateSampleItem(
+                    108,
+                    "Controls_Sample_108_Name", "Служба фонового бэкапа хранилища",
+                    "Controls_Sample_108_Cat", "Резервное копирование",
+                    "Controls_Status_ChecksumFailed", "Сбой контрольной суммы",
+                    StatusCategory.Error,
+                    DateTime.Now.AddHours(-2),
+                    false)
             };
         }
     }

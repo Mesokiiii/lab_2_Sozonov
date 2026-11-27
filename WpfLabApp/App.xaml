@@ -6,6 +6,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Styles/AppStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/Lang.ru-RU.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

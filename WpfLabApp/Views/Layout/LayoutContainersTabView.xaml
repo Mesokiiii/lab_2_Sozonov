@@ -147,30 +147,30 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0">
-                        <TextBlock Text="1.4. Контейнеры компоновки (Layout Panels) в WPF" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Наглядное исследование 6 ключевых панелей компоновки: StackPanel, Grid, WrapPanel, DockPanel, Canvas и UniformGrid с использованием цветных блоков палитры темы приложения." 
+                        <TextBlock Text="{DynamicResource Layout_Intro_Title}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Layout_Intro_Subtitle}" 
                                    Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
 
                     <!-- Feature Pills -->
                     <WrapPanel Grid.Row="1" Margin="0,12,0,12">
                         <Border Style="{StaticResource BadgeBorder}" Background="#1E1B4B" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="⚡ Двухпроходная модель: Measure &amp; Arrange" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Layout_Pill_MeasureArrange}" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
                         <Border Style="{StaticResource BadgeBorder}" Background="#022C22" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="🎨 Цвета темы: Primary, Accent, Success, Error, Info" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Layout_Pill_ThemeColors}" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
                         <Border Style="{StaticResource BadgeBorder}" Background="#172554" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="📐 Относительное и абсолютное позиционирование" Foreground="{StaticResource PrimaryBrush}" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Layout_Pill_Positioning}" Foreground="{StaticResource PrimaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
                         <Border Style="{StaticResource BadgeBorder}" Background="#3F1D1D" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="🎛️ Интерактивные переключатели и слайдеры" Foreground="{StaticResource ErrorBrush}" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Layout_Pill_Interactive}" Foreground="{StaticResource ErrorBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
                     </WrapPanel>
 
                     <!-- Quick Jump Navigation Buttons -->
                     <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="Быстрый переход:" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
+                        <TextBlock Text="{DynamicResource Layout_QuickJump}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
                         <Button Content="1. StackPanel" Style="{StaticResource NavPillButton}" Click="NavStackPanel_Click"/>
                         <Button Content="2. Grid" Style="{StaticResource NavPillButton}" Click="NavGrid_Click"/>
                         <Button Content="3. WrapPanel" Style="{StaticResource NavPillButton}" Click="NavWrapPanel_Click"/>
@@ -202,7 +202,7 @@
                             <Border Background="#1E3A8A" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="01" Foreground="#93C5FD" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="StackPanel (Линейная компоновка)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Stack_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                             <TextBlock Text="Orientation: Vertical / Horizontal" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
@@ -212,10 +212,10 @@
                     <!-- Interactive Controls Toolbar -->
                     <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="Ориентация (Orientation):" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <RadioButton x:Name="RbStackVertical" Content="Вертикальная (Vertical)" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                            <RadioButton x:Name="RbStackHorizontal" Content="Горизонтальная (Horizontal)" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                            <CheckBox x:Name="CbStackFixedSizes" Content="Фиксировать размеры блоков" IsChecked="{Binding IsFixedStackSizes, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Layout_Stack_OrientationLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <RadioButton x:Name="RbStackVertical" Content="{DynamicResource Layout_Stack_OrientationVertical}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <RadioButton x:Name="RbStackHorizontal" Content="{DynamicResource Layout_Stack_OrientationHorizontal}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <CheckBox x:Name="CbStackFixedSizes" Content="{DynamicResource Layout_Stack_FixedSizes}" IsChecked="{Binding IsFixedStackSizes, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                         </WrapPanel>
                     </Border>
 
@@ -240,7 +240,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Primary #3B82F6" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                                <TextBlock Text="Первый элемент (Top / Left)" Foreground="#DBEAFE" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{DynamicResource Layout_Stack_Block1Desc}" Foreground="#DBEAFE" FontSize="10" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="Index 0" Foreground="#DBEAFE" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0"/>
                                         </Grid>
@@ -254,7 +254,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Accent #8B5CF6" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                                <TextBlock Text="Второй элемент по очереди" Foreground="#EDE9FE" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{DynamicResource Layout_Stack_Block2Desc}" Foreground="#EDE9FE" FontSize="10" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="Index 1" Foreground="#EDE9FE" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0"/>
                                         </Grid>
@@ -268,7 +268,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Success #10B981" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                                <TextBlock Text="Третий элемент (Success State)" Foreground="#D1FAE5" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{DynamicResource Layout_Stack_Block3Desc}" Foreground="#D1FAE5" FontSize="10" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="Index 2" Foreground="#D1FAE5" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0"/>
                                         </Grid>
@@ -282,7 +282,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Info #06B6D4" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                                <TextBlock Text="Четвертый элемент (Info State)" Foreground="#CFFAFE" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{DynamicResource Layout_Stack_Block4Desc}" Foreground="#CFFAFE" FontSize="10" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="Index 3" Foreground="#CFFAFE" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0"/>
                                         </Grid>
@@ -296,7 +296,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="Error #EF4444" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                                <TextBlock Text="Пятый элемент (Error State)" Foreground="#FEE2E2" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{DynamicResource Layout_Stack_Block5Desc}" Foreground="#FEE2E2" FontSize="10" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="Index 4" Foreground="#FEE2E2" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0,0,0"/>
                                         </Grid>
@@ -309,16 +309,16 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Последовательно выстраивает дочерние элементы вдоль одной оси (по вертикали или горизонтали) без переноса на новую строку." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Stack_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: контейнер передает дочерним элементам бесконечный размер (Infinity) по оси стека и доступную ширину/высоту по поперечной оси. Элементы запрашивают столько места, сколько им требуется.&#x0a;• Arrange: элементы последовательно размещаются один за другим. По поперечной оси элемент растягивается (Stretch), если не задано выравнивание." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Stack_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Особенности и предостережения" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Если размер элементов превышает размер контейнера, они просто обрезаются или выходят за границы, если нет ScrollViewer. Для списков рекомендуется VirtualizingStackPanel." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Stack_Theory_CaveatsHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Stack_Theory_Caveats}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;StackPanel Orientation=&quot;Vertical&quot;&gt;&#x0a;    &lt;Border Background=&quot;{StaticResource PrimaryBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;    &lt;Border Background=&quot;{StaticResource AccentBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;&lt;/StackPanel&gt;"/>
                                     </Border>
@@ -350,7 +350,7 @@
                             <Border Background="#581C87" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="02" Foreground="#D8B4FE" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="Grid (Табличная сетка)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Grid_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                             <TextBlock Text="Auto, *, Absolute | RowSpan &amp; ColumnSpan" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
@@ -360,9 +360,9 @@
                     <!-- Interactive Controls Toolbar -->
                     <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="Настройки сетки:" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <CheckBox x:Name="CbShowGridLines" Content="Показать линии сетки (ShowGridLines)" IsChecked="{Binding ShowGridLines, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                            <TextBlock Text="Типы размеров: Auto (по содержимому), * (пропорционально), px (абсолютно)" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Layout_Grid_SettingsLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="CbShowGridLines" Content="{DynamicResource Layout_Grid_ShowGridLines}" IsChecked="{Binding ShowGridLines, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Grid_SizeTypesHint}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" FontSize="12"/>
                         </WrapPanel>
                     </Border>
 
@@ -407,8 +407,8 @@
                                 <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="ColumnSpan=&quot;2&quot; • Объединение двух колонок (2* + 1*)" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                            <TextBlock Text="Row 0 (Auto) | Column 1 + Column 2 [Primary Color]" Foreground="#DBEAFE" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Layout_Grid_Cell01_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                                            <TextBlock Text="{DynamicResource Layout_Grid_Cell01_Sub}" Foreground="#DBEAFE" FontSize="11"/>
                                         </StackPanel>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#1E3A8A" CornerRadius="4" Padding="6,2">
                                             <TextBlock Text="ColumnSpan=2" Foreground="White" FontSize="10" FontWeight="Bold"/>
@@ -421,7 +421,7 @@
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="RowSpan=&quot;2&quot;" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                            <TextBlock Text="Сайдбар&#x0a;W: 110px&#x0a;Row 1 (1*) +&#x0a;Row 2 (65px)&#x0a;[Accent]" Foreground="#EDE9FE" FontSize="11" Margin="0,4,0,0"/>
+                                            <TextBlock Text="{DynamicResource Layout_Grid_CellSidebar_Desc}" Foreground="#EDE9FE" FontSize="11" Margin="0,4,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -429,15 +429,15 @@
                                 <!-- Cell (1, 1): 2* x 1* -> Success Color -->
                                 <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="Основной контент [Row 1, Col 1]" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Ширина: 2* (вдвое шире колонки 2)&#x0a;Высота: 1* (занимает всё свободное пространство)" Foreground="#D1FAE5" FontSize="11" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{DynamicResource Layout_Grid_CellMain_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                                        <TextBlock Text="{DynamicResource Layout_Grid_CellMain_Desc}" Foreground="#D1FAE5" FontSize="11" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Cell (1, 2): 1* x 1* -> Info Color -->
                                 <Border Grid.Row="1" Grid.Column="2" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="Инфопанель [1, 2]" Foreground="White" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="{DynamicResource Layout_Grid_CellInfo_Title}" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="W: 1*&#x0a;H: 1*&#x0a;[Info Color]" Foreground="#CFFAFE" FontSize="10" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Border>
@@ -446,8 +446,8 @@
                                 <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="Футер [Row 2: Fixed H=65px, ColumnSpan=&quot;2&quot;]" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                            <TextBlock Text="Фиксированная высота 65px объединяет Col 1 и Col 2 [Error Color]" Foreground="#FEE2E2" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Layout_Grid_CellFooter_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                                            <TextBlock Text="{DynamicResource Layout_Grid_CellFooter_Desc}" Foreground="#FEE2E2" FontSize="11"/>
                                         </StackPanel>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#991B1B" CornerRadius="4" Padding="6,2">
                                             <TextBlock Text="Fixed H: 65px" Foreground="White" FontSize="10" FontWeight="Bold"/>
@@ -461,16 +461,16 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Разделяет пространство на строки (RowDefinitions) и столбцы (ColumnDefinitions). Самый мощный и универсальный контейнер WPF." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Grid_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Типы размеров ячеек" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="1. Абсолютные (напр. Width=&quot;110&quot;): фиксированный размер в пикселях (DIP).&#x0a;2. Auto: вычисляется точно по максимальному требуемому размеру содержимого ячеек.&#x0a;3. Звездные (1*, 2*): распределяют оставшееся свободное пространство пропорционально весам (напр. 2* получает в 2 раза больше места, чем 1*)." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Grid_Theory_SizeTypesHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Grid_Theory_SizeTypes}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: 1) измеряются фиксированные и Auto ячейки; 2) оставшееся пространство делится между Star-ячейками; 3) вычисляется суммарный DesiredSize.&#x0a;• Arrange: дочерние элементы позиционируются в пересечении строк и колонок с учетом ColumnSpan и RowSpan." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Grid_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;Grid&gt;&#x0a;  &lt;Grid.RowDefinitions&gt;&#x0a;    &lt;RowDefinition Height=&quot;Auto&quot;/&gt;&#x0a;    &lt;RowDefinition Height=&quot;*&quot;/&gt;&#x0a;  &lt;/Grid.RowDefinitions&gt;&#x0a;  &lt;Border Grid.Row=&quot;0&quot; Grid.ColumnSpan=&quot;2&quot;/&gt;&#x0a;&lt;/Grid&gt;"/>
                                     </Border>
@@ -502,10 +502,10 @@
                             <Border Background="#065F46" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="03" Foreground="#6EE7B7" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="WrapPanel (Перенос элементов)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Wrap_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Автоматический перенос строк / колонок" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                            <TextBlock Text="{DynamicResource Layout_Wrap_Badge}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
@@ -518,14 +518,14 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Ширина контейнера:" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Wrap_WidthLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <Slider Grid.Column="1" x:Name="WrapWidthSlider" Minimum="200" Maximum="620" Value="{Binding WrapPanelWidth, Mode=TwoWay}" VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="2" Text="{Binding WrapPanelWidth, StringFormat={}{0:0} px}" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,20,0" Width="55"/>
 
                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                <TextBlock Text="Ориентация:" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <RadioButton x:Name="RbWrapHorizontal" Content="Горизонтальная" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <RadioButton x:Name="RbWrapVertical" Content="Вертикальная" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Layout_Wrap_OrientationLabel}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <RadioButton x:Name="RbWrapHorizontal" Content="{DynamicResource Layout_Wrap_OrientationHorizontal}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <RadioButton x:Name="RbWrapVertical" Content="{DynamicResource Layout_Wrap_OrientationVertical}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -541,7 +541,7 @@
                         <!-- Left: Visual Playground with dynamically sized border -->
                         <Border Grid.Column="0" Style="{StaticResource PlaygroundFrameStyle}" MinHeight="260">
                             <StackPanel VerticalAlignment="Top">
-                                <TextBlock Text="Потяните слайдер выше, чтобы изменить ширину рамки и наблюдать живой перенос блоков:" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Layout_Wrap_SliderHint}" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,0,0,8"/>
                                 
                                 <!-- Container whose width and orientation are bound to ViewModel -->
                                 <Border x:Name="WrapContainerBorder" Background="#162032" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5" CornerRadius="6" Padding="6" HorizontalAlignment="Left"
@@ -622,16 +622,16 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Последовательно выстраивает элементы в строку. Как только очередному элементу перестает хватать доступной ширины, он переносится на следующую строку (или колонку при Orientation=&quot;Vertical&quot;)." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Wrap_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: элементы запрашивают свой DesiredSize. Контейнер отслеживает накопленную длину в текущей строке. При превышении availableSize.Width фиксируется высота текущей строки и начинается новая.&#x0a;• Arrange: элементы расставляются по строкам, выравниваясь по верхнему или левому краю." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Wrap_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Свойства ItemWidth и ItemHeight" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Если задать ItemWidth/ItemHeight, WrapPanel принудительно выделит одинаковые размеры всем ячейкам, превращаясь в равномерную ленту элементов (например, для фотогалерей или каталогов товаров)." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Wrap_Theory_ItemSizeHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Wrap_Theory_ItemSize}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;WrapPanel Orientation=&quot;Horizontal&quot;&gt;&#x0a;  &lt;Border Width=&quot;110&quot; Height=&quot;50&quot; .../&gt;&#x0a;  &lt;Border Width=&quot;120&quot; Height=&quot;50&quot; .../&gt;&#x0a;&lt;/WrapPanel&gt;"/>
                                     </Border>
@@ -663,7 +663,7 @@
                             <Border Background="#155E75" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="04" Foreground="#67E8F9" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="DockPanel (Стыковочная панель)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Dock_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                             <TextBlock Text="Dock.Top, Bottom, Left, Right &amp; LastChildFill" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
@@ -673,8 +673,8 @@
                     <!-- Interactive Controls Toolbar -->
                     <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="Управление свойством LastChildFill:" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <CheckBox x:Name="CbLastChildFill" Content="LastChildFill=&quot;True&quot; (Последний элемент заполняет весь остаток пространства)" IsChecked="{Binding LastChildFill, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Dock_LastChildFillLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="CbLastChildFill" Content="{DynamicResource Layout_Dock_LastChildFillCheck}" IsChecked="{Binding LastChildFill, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
                         </WrapPanel>
                     </Border>
 
@@ -693,7 +693,7 @@
                                 <!-- Top Dock: Primary -->
                                 <Border DockPanel.Dock="Top" Height="44" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
                                     <Grid>
-                                        <TextBlock Text="DockPanel.Dock=&quot;Top&quot; • Верхнее меню / Заголовок" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Dock_TopLabel}" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#1E3A8A" CornerRadius="4" Padding="6,2">
                                             <TextBlock Text="Top (Height: 44)" Foreground="White" FontSize="10"/>
                                         </Border>
@@ -703,7 +703,7 @@
                                 <!-- Bottom Dock: Error -->
                                 <Border DockPanel.Dock="Bottom" Height="38" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
                                     <Grid>
-                                        <TextBlock Text="DockPanel.Dock=&quot;Bottom&quot; • Строка состояния (Status Bar)" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Dock_BottomLabel}" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#991B1B" CornerRadius="4" Padding="6,2">
                                             <TextBlock Text="Bottom (Height: 38)" Foreground="White" FontSize="10"/>
                                         </Border>
@@ -714,7 +714,7 @@
                                 <Border DockPanel.Dock="Left" Width="110" Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Dock.Left" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Навигация / Меню слева&#x0a;Width: 110" Foreground="#EDE9FE" FontSize="10" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{DynamicResource Layout_Dock_LeftDesc}" Foreground="#EDE9FE" FontSize="10" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
 
@@ -722,7 +722,7 @@
                                 <Border DockPanel.Dock="Right" Width="115" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Dock.Right" Foreground="White" FontWeight="Bold" FontSize="12"/>
-                                        <TextBlock Text="Свойства / Сайдбар справа&#x0a;Width: 115" Foreground="#CFFAFE" FontSize="10" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{DynamicResource Layout_Dock_RightDesc}" Foreground="#CFFAFE" FontSize="10" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
 
@@ -730,8 +730,8 @@
                                 <Border x:Name="DockCenterChild" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="12">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                            <TextBlock Text="Last Child: Центр приложения" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"/>
-                                            <TextBlock Text="При LastChildFill=&quot;True&quot; автоматически заполняет всё оставшееся свободное пространство окна!" Foreground="#D1FAE5" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,4,0,0"/>
+                                            <TextBlock Text="{DynamicResource Layout_Dock_CenterTitle}" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource Layout_Dock_CenterDesc}" Foreground="#D1FAE5" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#065F46" CornerRadius="4" Padding="6,2">
                                             <TextBlock Text="Fill: Center" Foreground="White" FontSize="10" FontWeight="Bold"/>
@@ -745,16 +745,16 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Пристыковывает дочерние элементы к сторонам света: Top, Bottom, Left, Right через прикрепленное свойство DockPanel.Dock." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Dock_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Значение очередности (Order of Docking)" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Порядок объявления элементов в XAML критичен: каждый следующий элемент стыкуется к оставшейся свободной области. Первый Dock.Top займет всю ширину сверху, а следующий Dock.Left займет высоту между Top и Bottom." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Dock_Theory_OrderHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Dock_Theory_Order}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: доступный прямоугольник уменьшается на величину размера каждого пристыкованного элемента.&#x0a;• Arrange: элементы закрепляются вдоль соответствующих границ, а последний элемент при LastChildFill=&quot;True&quot; занимает всю оставшуюся центральную площадь." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Dock_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;DockPanel LastChildFill=&quot;True&quot;&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Top&quot; Height=&quot;40&quot;/&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Left&quot; Width=&quot;100&quot;/&gt;&#x0a;  &lt;Border Background=&quot;{StaticResource SuccessBrush}&quot;/&gt;&#x0a;&lt;/DockPanel&gt;"/>
                                     </Border>
@@ -786,7 +786,7 @@
                             <Border Background="#831843" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="05" Foreground="#F472B6" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="Canvas (Абсолютное позиционирование)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Canvas_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                             <TextBlock Text="Canvas.Left, Top, Right, Bottom &amp; Panel.ZIndex" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
@@ -804,14 +804,14 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <!-- X Slider -->
-                            <TextBlock Grid.Column="0" Text="Позиция X (Left):" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Canvas_PosXLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <Slider Grid.Column="1" x:Name="CanvasXSlider" Minimum="10" Maximum="320" Value="{Binding CanvasX, Mode=TwoWay}" VerticalAlignment="Center"/>
                             <!-- Y Slider -->
-                            <TextBlock Grid.Column="2" Text="Позиция Y (Top):" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,8,0"/>
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Layout_Canvas_PosYLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,8,0"/>
                             <Slider Grid.Column="3" x:Name="CanvasYSlider" Minimum="10" Maximum="160" Value="{Binding CanvasY, Mode=TwoWay}" VerticalAlignment="Center"/>
 
                             <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                <TextBlock Text="Координаты блока: X=" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                <TextBlock Text="{DynamicResource Layout_Canvas_CoordsPrefix}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                 <TextBlock Text="{Binding CanvasX, StringFormat={}{0:0}}" Foreground="{StaticResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
                                 <TextBlock Text=" px, Y=" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                 <TextBlock Text="{Binding CanvasY, StringFormat={}{0:0}}" Foreground="{StaticResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
@@ -832,7 +832,7 @@
                         <Border Grid.Column="0" Style="{StaticResource PlaygroundFrameStyle}" Height="300" ClipToBounds="True">
                             <Canvas x:Name="DemoCanvas" ClipToBounds="True">
                                 <!-- Background Coordinate Grid Hint -->
-                                <TextBlock Text="Координатная плоскость: начало отсчета (0,0) в левом верхнем углу" Canvas.Left="10" Canvas.Top="6" Foreground="#475569" FontSize="10"/>
+                                <TextBlock Text="{DynamicResource Layout_Canvas_PlaneHint}" Canvas.Left="10" Canvas.Top="6" Foreground="#475569" FontSize="10"/>
 
                                 <!-- Block 1: Top-Left (Primary) -->
                                 <Border Canvas.Left="15" Canvas.Top="24" Width="130" Height="50" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
@@ -869,9 +869,9 @@
                                 <!-- Block 5: Interactive Floating Accent Block with high ZIndex -->
                                 <Border x:Name="InteractiveCanvasBlock" Canvas.Left="{Binding CanvasX}" Canvas.Top="{Binding CanvasY}" Panel.ZIndex="10" Width="150" Height="65" Background="{StaticResource AccentBrush}" CornerRadius="8" BorderThickness="2" BorderBrush="#FFFFFF" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="🎮 Управляемый блок" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="ZIndex=&quot;10&quot; (Поверх других)" Foreground="#EDE9FE" FontSize="10" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="Двигайте слайдеры выше!" Foreground="#FDF2F8" FontSize="9" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Canvas_ControlledTitle}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Canvas_ControlledZIndex}" Foreground="#EDE9FE" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Canvas_ControlledHint}" Foreground="#FDF2F8" FontSize="9" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                             </Canvas>
@@ -881,19 +881,19 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Предоставляет явное позиционирование элементов по координатам (X, Y) через прикрепленные свойства: Canvas.Left, Top, Right, Bottom." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: Canvas возвращает размер (0,0) в качестве своего DesiredSize, так как он не навязывает автоматическую подгонку под дочерние элементы!&#x0a;• Arrange: дочерним элементам выделяется именно тот размер, который они запросили, и они помещаются строго по указанным координатам без автоматического переноса." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Свойство Panel.ZIndex" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Определяет порядок наложения слоев по оси Z. Элемент с большим значением ZIndex перекрывает элементы с меньшим значением." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_ZIndexHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_ZIndex}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Когда использовать" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Для векторных редакторов, диаграмм, игр, графических сцен или наложения плавающих бейджей. Не подходит для адаптивных интерфейсов форм." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_WhenToUseHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Canvas_Theory_WhenToUse}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;Canvas&gt;&#x0a;  &lt;Border Canvas.Left=&quot;20&quot; Canvas.Top=&quot;30&quot; Panel.ZIndex=&quot;2&quot; .../&gt;&#x0a;&lt;/Canvas&gt;"/>
                                     </Border>
@@ -925,21 +925,21 @@
                             <Border Background="#1E1B4B" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="06" Foreground="#C7D2FE" FontWeight="Bold" FontSize="12"/>
                             </Border>
-                            <TextBlock Text="UniformGrid (Равномерная сетка)" Style="{StaticResource CardHeaderTitle}"/>
+                            <TextBlock Text="{DynamicResource Layout_Uniform_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Одинаковый размер всех ячеек | Columns &amp; Rows" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                            <TextBlock Text="{DynamicResource Layout_Uniform_Badge}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
                     <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="Количество столбцов (Columns):" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <RadioButton x:Name="RbUniCols2" Content="2 колонки" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=2}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols3" Content="3 колонки" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=3}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols4" Content="4 колонки" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=4}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols6" Content="6 колонок" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=6}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Uniform_ColumnsLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <RadioButton x:Name="RbUniCols2" Content="{DynamicResource Layout_Uniform_Cols2}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=2}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols3" Content="{DynamicResource Layout_Uniform_Cols3}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=3}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols4" Content="{DynamicResource Layout_Uniform_Cols4}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=4}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols6" Content="{DynamicResource Layout_Uniform_Cols6}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=6}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                         </WrapPanel>
                     </Border>
 
@@ -958,42 +958,42 @@
                                 <!-- Cell 1 Primary -->
                                 <Border Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 01" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell01}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Primary #3B82F6" Foreground="#DBEAFE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 2 Accent -->
                                 <Border Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 02" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell02}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Accent #8B5CF6" Foreground="#EDE9FE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 3 Success -->
                                 <Border Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 03" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell03}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Success #10B981" Foreground="#D1FAE5" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 4 Info -->
                                 <Border Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 04" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell04}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Info #06B6D4" Foreground="#CFFAFE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 5 Error -->
                                 <Border Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 05" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell05}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Error #EF4444" Foreground="#FEE2E2" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 6 Primary Hover -->
                                 <Border Background="{StaticResource PrimaryHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="Cell 06" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Layout_Uniform_Cell06}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Primary Dark" Foreground="#BFDBFE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
@@ -1004,19 +1004,19 @@
                         <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
-                                    <TextBlock Text="Принцип работы" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
-                                    <TextBlock Text="Создает сетку, в которой абсолютно все ячейки имеют строго одинаковую ширину и одинаковую высоту, независимо от содержимого." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_HowItWorks}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Отличие от стандартного Grid" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Не требует явного объявления RowDefinitions и ColumnDefinitions. Достаточно указать Columns=&quot;N&quot; или Rows=&quot;M&quot;, и ячейки распределятся автоматически." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_DiffHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_Diff}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Модель Measure &amp; Arrange" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="• Measure: UniformGrid опрашивает всех детей, находит максимальную требуемую ширину и высоту среди всех элементов, и умножает их на число строк/колонок.&#x0a;• Arrange: каждому ребенку выделяется строго равная часть общего пространства: TotalWidth / Columns и TotalHeight / Rows." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_MeasureArrange}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_MeasureArrange}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Сценарии применения" Style="{StaticResource TheorySubHeader}"/>
-                                    <TextBlock Text="Клавиатуры калькуляторов, шахматные доски, кнопочные панели инструментов, календарные сетки (календарь по дням недели), витрины товаров одинакового размера." Style="{StaticResource TheoryBody}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_UseCasesHeader}" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Uniform_Theory_UseCases}" Style="{StaticResource TheoryBody}"/>
 
-                                    <TextBlock Text="Пример XAML" Style="{StaticResource TheorySubHeader}"/>
+                                    <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
                                         <TextBlock Style="{StaticResource CodeText}" Text="&lt;UniformGrid Columns=&quot;3&quot;&gt;&#x0a;  &lt;Button Content=&quot;1&quot;/&gt;&#x0a;  &lt;Button Content=&quot;2&quot;/&gt;&#x0a;  &lt;Button Content=&quot;3&quot;/&gt;&#x0a;&lt;/UniformGrid&gt;"/>
                                     </Border>

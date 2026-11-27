@@ -46,10 +46,10 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="Привязка данных (Data Binding) и режимы обновления"
+                        <TextBlock Text="{DynamicResource Bindings_HeaderTitle}"
                                    FontSize="20" FontWeight="Bold"
                                    Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Интерактивная демонстрация всех значений Binding.Mode и UpdateSourceTrigger в WPF"
+                        <TextBlock Text="{DynamicResource Bindings_HeaderSubtitle}"
                                    FontSize="13" Margin="0,4,0,0"
                                    Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
@@ -65,10 +65,10 @@
             <!-- РАЗДЕЛ 1: Типы привязки (Binding.Mode) -->
             <Border Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock Text="1. Типы привязки (Binding.Mode)"
+                    <TextBlock Text="{DynamicResource Bindings_Section1Title}"
                                FontSize="17" FontWeight="Bold"
                                Foreground="{StaticResource TextPrimaryBrush}"/>
-                    <TextBlock Text="Управляйте свойством ModeSourceText из ViewModel или через поля ввода, чтобы увидеть разницу в направлении потока данных."
+                    <TextBlock Text="{DynamicResource Bindings_Section1Description}"
                                FontSize="12.5" Margin="0,4,0,14" TextWrapping="Wrap"
                                Foreground="{StaticResource TextSecondaryBrush}"/>
 
@@ -82,16 +82,16 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="Источник ViewModel (ModeSourceText):"
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Bindings_SourceLabel}"
                                        VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0"
                                        Foreground="{StaticResource TextPrimaryBrush}"/>
                             <TextBox Grid.Column="1"
                                      Text="{Binding ModeSourceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <Button Grid.Column="2" Content="Изменить из ViewModel"
+                            <Button Grid.Column="2" Content="{DynamicResource Bindings_ChangeFromVmButton}"
                                     Command="{Binding ChangeModeSourceCommand}"
                                     Margin="0,0,8,0"/>
-                            <Button Grid.Column="3" Content="Сбросить"
+                            <Button Grid.Column="3" Content="{DynamicResource Bindings_ResetButton}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ResetModeSourceCommand}"/>
                         </Grid>
@@ -113,7 +113,7 @@
                                      Text="{Binding ModeSourceText, Mode=OneWay}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
                                        Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
-                                       Text="Только Источник → Цель. Ввод текста в это поле НЕ меняет ViewModel, но кнопка «Изменить из ViewModel» обновит его."/>
+                                       Text="{DynamicResource Bindings_OneWayDescription}"/>
                         </Grid>
                     </Border>
 
@@ -133,7 +133,7 @@
                                      Text="{Binding ModeSourceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
                                        Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
-                                       Text="Двусторонняя синхронизация (Источник ↔ Цель). Изменения в поле сразу обновляют ViewModel и все связанные элементы."/>
+                                       Text="{DynamicResource Bindings_TwoWayDescription}"/>
                         </Grid>
                     </Border>
 
@@ -153,7 +153,7 @@
                                      Text="{Binding ModeSourceText, Mode=OneTime}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
                                        Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
-                                       Text="Однократная загрузка при инициализации. После создания вкладки значение больше никогда не обновляется от ViewModel."/>
+                                       Text="{DynamicResource Bindings_OneTimeDescription}"/>
                         </Grid>
                     </Border>
 
@@ -173,9 +173,9 @@
                                      Text="{Binding OneWayToSourceTargetText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
-                                           Text="Только Цель → Источник. Поле стартует пустым, но ввод передаёт данные в ViewModel:"/>
+                                           Text="{DynamicResource Bindings_OneWayToSourceDescription}"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <TextBlock Text="Значение в ViewModel: " FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_ValueInViewModelLabel}" FontSize="12" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding OneWayToSourceTargetText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource WarningBrushLocal}"/>
                                 </StackPanel>
@@ -204,7 +204,7 @@
                             </StackPanel>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
                                        Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
-                                       Text="Режим зависит от свойства-цели: для TextBox.Text по умолчанию используется TwoWay, а для TextBlock.Text — OneWay."/>
+                                       Text="{DynamicResource Bindings_DefaultModeDescription}"/>
                         </Grid>
                     </Border>
                 </StackPanel>
@@ -213,10 +213,10 @@
             <!-- РАЗДЕЛ 2: Режимы обновления источника (UpdateSourceTrigger) -->
             <Border Style="{StaticResource SectionCardStyle}" Margin="0">
                 <StackPanel>
-                    <TextBlock Text="2. Режимы обновления источника (UpdateSourceTrigger)"
+                    <TextBlock Text="{DynamicResource Bindings_Section2Title}"
                                FontSize="17" FontWeight="Bold"
                                Foreground="{StaticResource TextPrimaryBrush}"/>
-                    <TextBlock Text="Определяют момент отправки нового значения из UI-элемента обратно в свойство ViewModel."
+                    <TextBlock Text="{DynamicResource Bindings_Section2Description}"
                                FontSize="12.5" Margin="0,4,0,14" TextWrapping="Wrap"
                                Foreground="{StaticResource TextSecondaryBrush}"/>
 
@@ -236,12 +236,12 @@
                                      Text="{Binding PropertyChangedText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="В ViewModel: " FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding PropertyChangedText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource SuccessBrush}"/>
                                 </StackPanel>
-                                <TextBlock Text="Обновляет источник мгновенно при каждом нажатии клавиши."
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{DynamicResource Bindings_PropertyChangedDescription}"
+                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -262,12 +262,12 @@
                                      Text="{Binding LostFocusText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="В ViewModel: " FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding LostFocusText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource PrimaryBrush}"/>
                                 </StackPanel>
-                                <TextBlock Text="Обновляет источник только после потери фокуса (нажмите Tab или кликните в другое место)."
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{DynamicResource Bindings_LostFocusDescription}"
+                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -287,16 +287,16 @@
                             </Border>
                             <TextBox x:Name="ExplicitTextBox" Grid.Column="1" Margin="0,0,10,0"
                                      Text="{Binding ExplicitText, Mode=TwoWay, UpdateSourceTrigger=Explicit}"/>
-                            <Button Grid.Column="2" Content="Обновить (UpdateSource)"
+                            <Button Grid.Column="2" Content="{DynamicResource Bindings_UpdateExplicitButton}"
                                     Click="UpdateExplicitBinding_Click"
                                     Margin="0,0,16,0"/>
                             <StackPanel Grid.Column="3" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="В ViewModel: " FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding ExplicitText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource WarningBrushLocal}"/>
                                 </StackPanel>
-                                <TextBlock Text="Источник обновляется только при явном вызове BindingExpression.UpdateSource()."
+                                <TextBlock Text="{DynamicResource Bindings_ExplicitDescription}"
                                            FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
@@ -318,11 +318,11 @@
                                      Text="{Binding DefaultTriggerText, Mode=TwoWay, UpdateSourceTrigger=Default}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="В ViewModel: " FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding DefaultTriggerText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource InfoBrush}"/>
                                 </StackPanel>
-                                <TextBlock Text="Для TextBox.Text значением по умолчанию является LostFocus (для большинства других свойств — PropertyChanged)."
+                                <TextBlock Text="{DynamicResource Bindings_DefaultTriggerDescription}"
                                            FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>

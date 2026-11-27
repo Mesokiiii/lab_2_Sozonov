@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Common_WindowTitle">Лабораторная работа №2 - WPF, MVVM, Привязки и Команды</sys:String>
+    <sys:String x:Key="Common_HeaderTitle">Лабораторная работа №2</sys:String>
+    <sys:String x:Key="Common_HeaderSubtitle">WPF • Библиотека ресурсов • Привязки (Binding), Команды (ICommand) и паттерн MVVM</sys:String>
+    <sys:String x:Key="Common_LanguageLabel">Язык:</sys:String>
+    <sys:String x:Key="Common_TabMain">1.1. Основное</sys:String>
+    <sys:String x:Key="Common_TabPalette">1.2. Цветовая палитра</sys:String>
+    <sys:String x:Key="Common_TabControls">1.3. Элементы управления</sys:String>
+    <sys:String x:Key="Common_TabLayout">1.4. Контейнеры компоновки</sys:String>
+    <sys:String x:Key="Common_TabBindings">2.1. Привязки и режимы</sys:String>
+    <sys:String x:Key="Common_StatusReady">Готово • Выберите вкладку для перехода к элементам лабораторной работы</sys:String>
+    <sys:String x:Key="Common_StatusRight">Статус: MVVM + WpfLabResources активны</sys:String>
+    <sys:String x:Key="Common_StatusLanguageChanged">Язык интерфейса изменён: {0}</sys:String>
+    <sys:String x:Key="Common_ClipboardCopied">Скопировано в буфер: {0} ({1})</sys:String>
+    <sys:String x:Key="Common_ClipboardError">Не удалось скопировать {0}: {1}</sys:String>
+</ResourceDictionary>

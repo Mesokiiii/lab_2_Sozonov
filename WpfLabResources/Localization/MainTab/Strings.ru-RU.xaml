@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Main_SectionBadge">РАЗДЕЛ 1.1</sys:String>
+    <sys:String x:Key="Main_HeaderTitle">Основная конфигурация и параметры оформления</sys:String>
+    <sys:String x:Key="Main_HeaderSubtitle">Настройка визуального стиля, региональных параметров и типографики интерфейса</sys:String>
+    <sys:String x:Key="Main_StatusBadge">WPF Data Binding активен</sys:String>
+
+    <sys:String x:Key="Main_GroupPersonalization">Персонализация / Внешний вид</sys:String>
+    <sys:String x:Key="Main_ThemeLabel">Тема оформления приложения</sys:String>
+    <sys:String x:Key="Main_ThemeDescription">Выберите цветовую палитру для визуальных элементов интерфейса</sys:String>
+    <sys:String x:Key="Main_ThemeDark">Тёмная (Dark Slate)</sys:String>
+    <sys:String x:Key="Main_ThemeLight">Светлая (Modern Light)</sys:String>
+    <sys:String x:Key="Main_ThemeCyberpunk">Киберпанк (Neon)</sys:String>
+    <sys:String x:Key="Main_ThemeSystem">Системная</sys:String>
+
+    <sys:String x:Key="Main_LanguageLabel">Язык интерфейса (Localization)</sys:String>
+    <sys:String x:Key="Main_LanguageDescription">Выберите региональный языковой пакет для локализации надписей</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">Выбор темы демонстрирует работу WPF ComboBox, а переключение языка динамически переводит весь интерфейс приложения на лету через ResourceDictionary.</sys:String>
+
+    <sys:String x:Key="Main_GroupFonts">Настройки шрифтов</sys:String>
+    <sys:String x:Key="Main_FontFamilyLabel">Семейство шрифтов (Font Family)</sys:String>
+    <sys:String x:Key="Main_FontFamilyDescription">Выберите гарнитуру шрифта из списка стандартных шрифтов системы</sys:String>
+    <sys:String x:Key="Main_FontSizeLabel">Размер шрифта приложения</sys:String>
+    <sys:String x:Key="Main_FontSizeDescription">Диапазон от 10 до 28 пт, шаг 1, насечки через каждые 2 пт</sys:String>
+    <sys:String x:Key="Main_QuickSelectLabel">Быстрый выбор:</sys:String>
+    <sys:String x:Key="Main_PresetDefaultSize">14 pt (Стандарт)</sys:String>
+    <sys:String x:Key="Main_BoldCheckBox">Полужирный (Bold)</sys:String>
+    <sys:String x:Key="Main_ItalicCheckBox">Курсив (Italic)</sys:String>
+
+    <sys:String x:Key="Main_LiveBadge">LIVE</sys:String>
+    <sys:String x:Key="Main_LivePreviewHeader">Интерактивный предпросмотр типографики</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedFont">Выбранный шрифт (п. 1.1.2.1):</sys:String>
+    <sys:String x:Key="Main_PreviewCurrentSize">Текущий кегль (п. 1.1.2.2):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedTheme">Тема приложения (п. 1.1.1.1):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedLanguage">Язык интерфейса (п. 1.1.1.2):</sys:String>
+    <sys:String x:Key="Main_PreviewHeading">Демонстрация гарнитуры WPF</sys:String>
+    <sys:String x:Key="Main_PreviewRussianPangramLabel">Русская панграмма:</sys:String>
+    <sys:String x:Key="Main_PreviewEnglishPangramLabel">Английская панграмма:</sys:String>
+    <sys:String x:Key="Main_PreviewNumeralsLabel">Цифры и спецсимволы:</sys:String>
+    <sys:String x:Key="Main_PreviewCustomTextLabel">Проверка собственного текста:</sys:String>
+    <sys:String x:Key="Main_CustomPreviewDefault">Съешь же ещё этих мягких французских булок, да выпей чаю. 1234567890!@#$%^&amp;*()</sys:String>
+    <sys:String x:Key="Main_PreviewControlsLabel">Отображение в кнопках и элементах управления:</sys:String>
+    <sys:String x:Key="Main_PreviewPrimaryButton">Тестовая кнопка</sys:String>
+    <sys:String x:Key="Main_PreviewSecondaryButton">Вторичное действие</sys:String>
+</ResourceDictionary>

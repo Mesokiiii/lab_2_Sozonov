@@ -18,11 +18,11 @@ public class NotificationService : INotificationService
         try
         {
             Clipboard.SetText(text);
-            NotificationReceived?.Invoke($"Скопировано в буфер: {label} ({text})");
+            NotificationReceived?.Invoke(LocalizationService.Instance.Format("Common_ClipboardCopied", label, text));
         }
         catch (Exception ex)
         {
-            NotificationReceived?.Invoke($"Не удалось скопировать {label}: {ex.Message}");
+            NotificationReceived?.Invoke(LocalizationService.Instance.Format("Common_ClipboardError", label, ex.Message));
         }
     }
 }

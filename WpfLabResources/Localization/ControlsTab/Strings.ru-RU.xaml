@@ -1,0 +1,480 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ==================== PART 1: EXPANDER 1 (1.3.1.1 BUTTONS & TOGGLES) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp1_Title">1.3.1.1. Кнопки, пиктограммы и переключатели</sys:String>
+    <sys:String x:Key="Controls_P1_Exp1_Subtitle">Обычные кнопки (все стили палитры), пиктограммы, ToggleButton, CheckBox и RadioButton</sys:String>
+    <sys:String x:Key="Controls_P1_Exp1_Badge">Кнопки и переключатели</sys:String>
+
+    <sys:String x:Key="Controls_P1_SolidButtons_Header">Обычные кнопки во всех цветовых отображениях из п. 1.2.2 (Solid / Залитые с Hover-эффектами):</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Primary_Tip">Основная кнопка (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Accent_Tip">Акцентная кнопка (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Success_Tip">Кнопка успешного действия (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Error_Tip">Кнопка деструктивного действия (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Info_Tip">Информационная кнопка (Info)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Disabled_Tip">Отключенная кнопка</sys:String>
+
+    <sys:String x:Key="Controls_P1_OutlinedButtons_Header">Контурные кнопки (Outlined во всех цветах палитры темы):</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Primary_Tip">Контурная основная кнопка</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Accent_Tip">Контурная акцентная кнопка</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Success_Tip">Контурная кнопка успеха</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Error_Tip">Контурная кнопка ошибки</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Info_Tip">Контурная инфо кнопка</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Disabled_Tip">Отключенная контурная кнопка</sys:String>
+
+    <sys:String x:Key="Controls_P1_IconButtons_Header">Пиктограммы (Кнопки с векторными иконками Path):</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Save">Сохранить</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Save_Tip">Пиктограмма: Сохранить (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Settings">Настройки</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Settings_Tip">Пиктограмма: Настройки (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Play">Воспроизведение</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Play_Tip">Пиктограмма: Запуск (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Delete">Удалить</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Delete_Tip">Пиктограмма: Удалить (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Search">Поиск</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Search_Tip">Пиктограмма: Поиск (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_QuickActions_Header">Быстрые действия (Icon-only круглые кнопки во всех цветах темы):</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Save_Tip">Сохранить файл (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Settings_Tip">Открыть параметры системы (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Play_Tip">Запустить воспроизведение (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Delete_Tip">Удалить выбранный элемент (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Search_Tip">Найти в документе (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Toggles_Header">Переключатели (ToggleButton, CheckBox во всех состояниях и RadioButton):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_ColTitle">Переключатели (ToggleButton):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_On">Активный переключатель (ON)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Off">Неактивный переключатель (OFF)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_DisabledOn">Заблокирован (Disabled ON)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_DisabledOff">Заблокирован (Disabled OFF)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_ColorsHeader">Цвета переключателей (п. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Accent">Accent Переключатель</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Success">Success Переключатель</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Error">Error Переключатель</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Info">Info Переключатель</sys:String>
+
+    <sys:String x:Key="Controls_P1_Check_ColTitle">Флажки (CheckBox состояния):</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Checked">Отмечен (Checked)</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Unchecked">Не отмечен (Unchecked)</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Indeterminate">Неопределенный (Indeterminate)</sys:String>
+    <sys:String x:Key="Controls_P1_Check_DisabledChecked">Отключен отмеченный</sys:String>
+    <sys:String x:Key="Controls_P1_Check_DisabledUnchecked">Отключен неотмеченный</sys:String>
+    <sys:String x:Key="Controls_P1_Check_ColorsHeader">Цвета флажков (п. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Accent">Accent Флажок</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Success">Success Флажок</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Error">Error Флажок</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Info">Info Флажок</sys:String>
+
+    <sys:String x:Key="Controls_P1_Radio_ColTitle">Переключатели (RadioButtons):</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Primary">Основной режим (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Accent">Приоритетный режим (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Success">Фоновый процесс (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Error">Критический аудит (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Info">Информационный лог (Info)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Disabled">Недоступная опция (Disabled)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_SubgroupHeader">Независимая подгруппа Radio:</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_ActiveStatus">Активный статус</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_SleepStatus">Спящий статус</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 2 (1.3.1.2 INPUTS & LISTS) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp2_Title">1.3.1.2. Поля ввода и списки</sys:String>
+    <sys:String x:Key="Controls_P1_Exp2_Subtitle">TextBox, PasswordBox, ComboBox, ListBox с поддержкой выбора и RichTextBox с FlowDocument</sys:String>
+    <sys:String x:Key="Controls_P1_Exp2_Badge">Ввод и списки</sys:String>
+
+    <sys:String x:Key="Controls_P1_Inputs_Header">Поля ввода (TextBox и PasswordBox во всех ключевых состояниях):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_NormalLabel">Обычное текстовое поле (TextBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_NormalSample">Пример редактируемого текста в WPF</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PlaceholderLabel">Текстовое поле с подсказкой (Placeholder / Watermark):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PlaceholderHint">🔍 Введите поисковый запрос или фильтр...</sys:String>
+    <sys:String x:Key="Controls_P1_Input_ReadOnlyLabel">Поле только для чтения (ReadOnly):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_SuccessLabel">Поле с индикацией успешной валидации (Success State):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledLabel">Отключенное поле (Disabled):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledSample">Системное поле заблокировано для ввода</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PasswordLabel">Поле ввода пароля (PasswordBox со стилизацией):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledPasswordLabel">Отключенное поле пароля (Disabled PasswordBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_ErrorLabel">Поле с индикацией ошибки (Error State):</sys:String>
+
+    <sys:String x:Key="Controls_P1_Lists_Header">Списки выбора (ComboBox и ListBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusLabel">Выпадающий список статусов (ComboBox по всем цветам палитры 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusPrimary">🔵 Основной поток обработки (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusAccent">🟣 Акцентная приоритетная задача (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusSuccess">🟢 Успешно синхронизировано (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusError">🔴 Ошибка выполнения скрипта (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusInfo">🟡 Информационное уведомление (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Combo_RoleLabel">Выбор роли пользователя (ComboBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleAdmin">Администратор системы (Полный доступ)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleDev">Ведущий разработчик WPF</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleQa">Инженер по качеству (QA)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleGuest">Гостевой наблюдатель (Только чтение)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Combo_DisabledLabel">Отключенный выпадающий список (Disabled ComboBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_DisabledItem">Заблокированный режим конфигурации</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_InfoTitle">💡 Свойства ComboBox в WPF:</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_InfoDesc">Поддерживает двусторонний биндинг SelectedItem, фильтрацию через ICollectionView, виртуализацию элементов и кастомные DataTemplate.</sys:String>
+
+    <sys:String x:Key="Controls_P1_ListBox_Label">Элементы списка ListBox (с поддержкой выбора и бейджами по всем 5 цветам):</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item1Desc">Модуль аутентификации и токенов</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item2Desc">Служба управления палитрой стилей</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item3Desc">Шлюз фоновой синхронизации данных</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item4Desc">Обработчик исключений и сбоев</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item5Desc">Служба сбора системных метрик и логов</sys:String>
+
+    <sys:String x:Key="Controls_P1_Rtb_Header">Форматированный текстовый редактор (RichTextBox с FlowDocument):</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_Title">Документ WPF FlowDocument с поддержкой многокомпонентного форматирования</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Part1">Компонент</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Part2">в WPF реализует потоковое форматирование содержимого. В нем доступны:</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Bold">полужирный шрифт для выделения сути</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Italic">курсивное начертание для цитат и определений</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_And">, а также</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Underline">подчеркнутые фрагменты текста</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P2_Prefix">Цветовое отображение ключевых статусов дизайн-системы (п. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListTitle">Маркированный список возможностей FlowDocument:</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem1">Векторный рендеринг шрифтов без искажений на дисплеях с высоким DPI</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem2">Встраивание элементов UIElement (кнопки, индикаторы, изображения) прямо в текст</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem3">Сохранение и загрузка в форматах XAML, RTF и обычном тексте</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 3 (1.3.1.3 TYPOGRAPHY) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp3_Title">1.3.1.3. TextBlock и Label (Типографика)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp3_Subtitle">Заголовки 1-3, обычный текст и подпись для TextBlock и Label, привязка мнемоник Target</sys:String>
+    <sys:String x:Key="Controls_P1_Exp3_Badge">Типографика</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_Header">Иерархия шрифтов и стили типографики: Заголовки 1-3, обычный текст и подпись:</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_TextBlockColTitle">Элемент: TextBlock (Потоковый вывод текста)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_LabelColTitle">Элемент: Label (ContentControl с поддержкой Target)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H1">Заголовок 1 (H1, 24pt, Bold)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H2">Заголовок 2 (H2, 20pt, SemiBold)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H3">Заголовок 3 (H3, 16pt, Medium)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_Body">Обычный текст (Body text, 14pt, Regular)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_TextBlockBodyNote">Легковесный рендеринг без накладных расходов ContentControl.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_LabelBodyNote">ContentControl с поддержкой шаблонов, рамки и отступов.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_Caption">Подпись (Caption / Small text, 11pt, Muted)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_AccessKeyHeader">Элементы Label (с поддержкой мнемоник AccessKey и связи Target):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_UsernameLabel">_Имя пользователя (нажмите Alt+И):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_UsernameHint">Нажатие комбинации Alt+И автоматически переводит фокус в данное поле ввода.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_PasswordLabel">_Пароль учетной записи (нажмите Alt+П):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_PasswordHint">Нажатие комбинации Alt+П переводит клавиатурный фокус ввода в поле пароля.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_BadgesHeader">Стилизованные Label-бейджи (для каждого цветового отображения из п. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgePrimary">Primary: Основной статус</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeAccent">Accent: Приоритетный акцент</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeSuccess">Success: Успешное состояние</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeError">Error: Критическое оповещение</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeInfo">Info: Информационный маркер</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 4 (1.3.1.7 TOOLTIPS) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp4_Title">1.3.1.7. Всплывающие подсказки (ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp4_Subtitle">Стандартный, кастомный с иконкой/описанием и статусные ToolTip (Успех, Инфо, Предупреждение, Ошибка)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp4_Badge">Подсказки</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_Intro">Наведите курсор мыши на любой из элементов ниже для отображения всплывающей подсказки:</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleTitle">1. Стандартная строковая подсказка</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleDesc">Стандартный текстовый ToolTip без сложной разметки (атрибут ToolTip='...').</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleBtn">Наведите курсор сюда (Стандартный ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimplePopup">Это стандартная всплывающая подсказка с простым текстом.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_CustomTitle">2. Кастомный форматированный ToolTip</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomDesc">Богатая верстка с векторной иконкой, заголовком, описанием и хоткеем.</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomBtn">Облачная синхронизация (Кастомный ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupTitle">Облачная синхронизация</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupDesc">Автоматическое резервное копирование состояния приложения в защищенное облачное хранилище. Все сессии зашифрованы.</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupHotkey">Горячая клавиша: Ctrl + Shift + S</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_StatusHeader">3. Статусные подсказки по ключевым индикаторам системы (п. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessCard">Успех (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessBtn">Готовность</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessTitle">Операция успешна</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessDesc">Все контрольные проверки интерфейса завершены без замечаний.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_InfoCard">Инфо (Info)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoBtn">Справка</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoTitle">Инфо о системе</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoDesc">Платформа: WPF / .NET 8 / C#. Двустороннее связывание данных.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_WarningCard">Внимание (Warning)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningBtn">Предупреждение</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningTitle">Предупреждение</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningDesc">Изменение гарнитуры шрифта потребует перезапуска окна приложения.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_ErrorCard">Ошибка (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorBtn">Сбой сети</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorTitle">Сетевой сбой</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorDesc">Таймаут обращения к удаленному RPC-серверу (код 0x80072EE2).</sys:String>
+
+    <!-- ==================== PART 2: STATUS BAR ==================== -->
+    <sys:String x:Key="Controls_P2_EventsBadge">⚡ СОБЫТИЯ</sys:String>
+    <sys:String x:Key="Controls_P2_EventLogLabel">Журнал взаимодействий:</sys:String>
+    <sys:String x:Key="Controls_P2_Part2Active">Часть 2 активна</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.4 (TREEVIEW) ==================== -->
+    <sys:String x:Key="Controls_P2_Tree_Title">1.3.1.4. Иерархическое дерево данных (TreeView)</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Subtitle">Многоуровневая структура проекта, HierarchicalDataTemplate, бейджи типов и выбор узлов</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Badge">Каталог файлов</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Desc">Иерархическое дерево структуры проекта: Корневой проект, исходный код (.cs), разметка интерфейса (.xaml), стили и темы, ресурсы и ассеты (.png, .ico), конфигурация (.csproj, .json). Поддерживаются иконки, типизированные бейджи, сворачивание/разворачивание веток, выбор узлов и контекстное меню по правому клику.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_ExpandAll">📂 Развернуть все</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CollapseAll">📁 Свернуть все</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxExpand">📂 Развернуть ветку</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxCollapse">📁 Свернуть ветку</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxCopyName">📋 Копировать имя узла</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_PropsTitle">Свойства выбранного узла</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CurrentItem">Текущий элемент:</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_FeaturesTitle">Особенности реализации TreeView в WPF:</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature1">• HierarchicalDataTemplate: обеспечивает привязку дочерних коллекций (Children) любого уровня вложенности.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature2">• Рекурсивное связывание: узлы поддерживают двустороннюю привязку IsExpanded и IsSelected.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature3">• Контекстное меню (ПКМ): разворачивание, сворачивание ветки и копирование имени узла в буфер обмена.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature4">• Стилизованные контейнеры: кастомные бейджи для каждого типа ресурса (C#, XAML, медиа, конфигурация).</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.5 (DATAGRID) ==================== -->
+    <sys:String x:Key="Controls_P2_Grid_Title">1.3.1.5. Таблица данных (DataGrid)</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Subtitle">Колонки (ID, имя, категория, статус, дата, чекбокс), сортировка, стили строк и палитра бейджей</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Badge">Таблица данных</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Desc">Полноценная таблица данных со стилизованными заголовками, чередующимися строками (AlternatingRowBackground), сортировкой по колонкам, выделением активной строки, цветными индикаторными бейджами статуса (Primary, Accent, Success, Error, Info, Warning), интерактивным чекбоксом активности и контекстным меню на каждой строке.</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnCopy">📋 Копировать</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnPaste">📥 Вставить</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnReset">🔄 Сбросить</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CountMain">Основная:</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CountTarget">Целевая:</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_FieldName">Наименование</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldCategory">Категория</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldStatus">Статус</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldBadgeType">Тип бейджа</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldActive">Активен</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnAdd">➕ Добавить</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnUpdate">✏️ Изменить</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnDelete">🗑️ Удалить</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_MainTableTitle">Основная таблица</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxCopyRow">📋 Копировать строку</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxToggleActive">🔄 Переключить активность</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxDeleteRow">🗑️ Удалить запись</sys:String>
+
+    <sys:String x:Key="Controls_Col_Id">ID</sys:String>
+    <sys:String x:Key="Controls_Col_Name">Наименование компонента</sys:String>
+    <sys:String x:Key="Controls_Col_Category">Категория</sys:String>
+    <sys:String x:Key="Controls_Col_Status">Статус выполнения</sys:String>
+    <sys:String x:Key="Controls_Col_Date">Дата и время</sys:String>
+    <sys:String x:Key="Controls_Col_Active">Активен</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_InspectorLabel">Инспектор строки:</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_TargetTableTitle">Целевая таблица (буфер вставки)</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnDeleteTarget">🗑️ Удалить из целевой</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.6 (PROGRESSBAR) ==================== -->
+    <sys:String x:Key="Controls_P2_Prog_Title">1.3.1.6. Индикаторы выполнения (ProgressBar)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Subtitle">Детерминированные со значением, IsIndeterminate и индикаторы во всех цветах темы</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Badge">Индикаторы прогресса</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Desc">Демонстрация различных типов и состояний ProgressBar: интерактивный детерминированный индикатор с числовым отображением текущего процента, недетерминированный анимированный индикатор (IsIndeterminate=True) для фоновых задач, а также линейки детерминированных и анимированных индикаторов во всех цветах темы приложения (Primary, Accent, Success, Error, Info).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_DetTitle">Детерминированный индикатор с числовым отображением значения</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_CompletedFormat">{0:F0}% завершено</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_DoneFormat">Выполнено: {0:F0}%</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SliderLabel">Слайдер значения:</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_IndetTitle">Недетерминированный анимированный индикатор (IsIndeterminate=&quot;True&quot;)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_EnableAnim">Включить анимацию</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_IndetDesc">Используется для асинхронных операций с неизвестной длительностью (загрузка с удаленного сервера, фоновая индексация базы данных).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_AllColorsTitle">Индикаторы прогресса во всех цветах темы приложения (п. 1.2.2)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_DetColHeader">Детерминированные индикаторы (% заполнения):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_PrimaryLabel">Primary (Основной):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_AccentLabel">Accent (Акцентный):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SuccessLabel">Success (Успех):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_ErrorLabel">Error (Ошибка):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_InfoLabel">Info (Информация):</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_IndetColHeader">Недетерминированные анимированные индикаторы:</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_PrimaryBg">Primary (Фон):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_AccentBg">Accent (Фон):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SuccessBg">Success (Фон):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_ErrorBg">Error (Фон):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_InfoBg">Info (Фон):</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.8 (MENU & CONTEXTMENU) ==================== -->
+    <sys:String x:Key="Controls_P2_Menu_Title">1.3.1.8. Главное меню и контекстное меню (Menu &amp; ContextMenu)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Subtitle">Навигация, подменю, горячие клавиши, разделители и контекстные меню по правому клику</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Badge">Меню и навигация</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Desc">Полноценное главное меню (Menu) с пунктами Файл, Правка, Вид, Справка, значками, подменю, разделителями (Separator) и горячими клавишами. А также демонстрационная интерактивная карточка с вызовом ContextMenu по правому клику мыши (копирование, редактирование, удаление).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_File">📁 Файл</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileNew">📄 Создать</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileOpen">📂 Открыть...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileSave">💾 Сохранить</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileSaveAs">💾 Сохранить как...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileExportPdf">🖨️ Экспорт в PDF...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileExit">🚪 Выход</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_Edit">✏️ Правка</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditUndo">↩️ Отменить</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditRedo">↪️ Повторить</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditCut">✂️ Вырезать</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditCopy">📋 Копировать</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditPaste">📥 Вставить</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditSelectAll">☑️ Выбрать все</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_View">👁️ Вид</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewZoom">🔍 Масштаб</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewZoom100">100% (По умолчанию)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewTheme">🎨 Тема оформления</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeDark">Тёмная (Dark Slate)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeLight">Светлая (Light)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeContrast">Контрастная</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccent">🌈 Цветовой акцент</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentPrimary">🔵 Primary (Синий)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentAccent">🟣 Accent (Фиолетовый)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentSuccess">🟢 Success (Зеленый)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentError">🔴 Error (Красный)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentInfo">🌐 Info (Бирюзовый)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewFullscreen">🖥️ Полноэкранный режим</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_Help">❓ Справка</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpGuide">📖 Руководство пользователя</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpHotkeys">⌨️ Горячие клавиши</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpDocs">🌐 Документация WPF (.NET 8)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpAbout">ℹ️ О программе WPF Lab 1</sys:String>
+
+    <sys:String x:Key="Controls_P2_Ctx_CopyRecord">📋 Копировать запись</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_EditParams">✏️ Редактировать параметры</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_Duplicate">📑 Дублировать сущность</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_RefreshStatus">🔄 Обновить статус</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_DeleteRecord">🗑️ Удалить запись</sys:String>
+
+    <sys:String x:Key="Controls_P2_CtxCard_Title">Элемент каталога #NET-9021</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Badge">Нажмите ПКМ</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Desc">Демонстрационная карточка объекта данных. Нажмите правой кнопкой мыши в любом месте этой области, чтобы открыть контекстное меню с операциями копирования, редактирования и удаления.</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Meta">Размер: 1.4 МБ • Доступ: Полный</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Status">ContextMenu подключено</sys:String>
+
+    <sys:String x:Key="Controls_P2_CtxInfo_Title">💡 Свойства ContextMenu в WPF:</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item1">• Свойство FrameworkElement.ContextMenu позволяет привязать контекстное меню к любому элементу WPF разметки.</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item2">• Поддержка Separator для логического разделения групп операций (чтение / изменение / удаление).</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item3">• InputGestureText: отображение сочетаний горячих клавиш (Ctrl+C, F2, Del).</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item4">• Контекстные меню также встроены в строки DataGrid и узлы TreeView выше!</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item5">• Клик по любому пункту фиксируется в верхнем журнале действий.</sys:String>
+
+    <!-- ==================== MENU ACTION LOG LABELS ==================== -->
+    <sys:String x:Key="Controls_MenuParam_FileNew">Файл → Создать</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileOpen">Файл → Открыть</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileSave">Файл → Сохранить</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileSaveAs">Файл → Сохранить как</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileExportPdf">Файл → Экспорт в PDF</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileExit">Файл → Выход</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditUndo">Правка → Отменить</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditRedo">Правка → Повторить</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditCut">Правка → Вырезать</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditCopy">Правка → Копировать</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditPaste">Правка → Вставить</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditSelectAll">Правка → Выбрать все</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom75">Вид → Масштаб 75%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom100">Вид → Масштаб 100%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom125">Вид → Масштаб 125%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom150">Вид → Масштаб 150%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeDark">Вид → Тема: Тёмная</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeLight">Вид → Тема: Светлая</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeContrast">Вид → Тема: Контрастная</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentPrimary">Вид → Акцент: Primary</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentAccent">Вид → Акцент: Accent</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentSuccess">Вид → Акцент: Success</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentError">Вид → Акцент: Error</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentInfo">Вид → Акцент: Info</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewFullscreen">Вид → Полноэкранный режим</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpGuide">Справка → Руководство</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpHotkeys">Справка → Горячие клавиши</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpDocs">Справка → Документация WPF</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpAbout">Справка → О программе</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxCopy">ContextMenu → Копировать запись</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxEdit">ContextMenu → Редактировать параметры</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxDuplicate">ContextMenu → Дублировать сущность</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxRefresh">ContextMenu → Обновить статус</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxDelete">ContextMenu → Удалить запись</sys:String>
+
+    <!-- ==================== VIEWMODEL RUNTIME & LOG STRINGS ==================== -->
+    <sys:String x:Key="Controls_VM_EventLogInitial">Готово • Выполните действие в меню, таблице или дереве для фиксации события</sys:String>
+    <sys:String x:Key="Controls_VM_TreeInitial">WpfLabApp (Решение) — Корневой проект .NET 8</sys:String>
+    <sys:String x:Key="Controls_VM_GridSelectHint">Выберите строку в таблице выше для просмотра подробной информации</sys:String>
+    <sys:String x:Key="Controls_VM_InspectorFormat">[#{0}] {1} | Категория: {2} | Статус: {3} | Активен: {4}</sys:String>
+    <sys:String x:Key="Controls_VM_Yes">Да</sys:String>
+    <sys:String x:Key="Controls_VM_No">Нет</sys:String>
+    <sys:String x:Key="Controls_VM_Active">Активен</sys:String>
+    <sys:String x:Key="Controls_VM_Inactive">Неактивен</sys:String>
+    <sys:String x:Key="Controls_VM_DefaultTaskName">Новая задача службы #{0}</sys:String>
+    <sys:String x:Key="Controls_VM_DefaultCategory">Очередь обработки</sys:String>
+
+    <sys:String x:Key="Controls_Status_Success">Успешно</sys:String>
+    <sys:String x:Key="Controls_Status_InProgress">В обработке</sys:String>
+    <sys:String x:Key="Controls_Status_MainThread">Основной поток</sys:String>
+    <sys:String x:Key="Controls_Status_AccentTask">Акцентная задача</sys:String>
+    <sys:String x:Key="Controls_Status_PendingApproval">Ожидание подтверждения</sys:String>
+    <sys:String x:Key="Controls_Status_SyncFailed">Сбой синхронизации</sys:String>
+    <sys:String x:Key="Controls_Status_ChecksumFailed">Сбой контрольной суммы</sys:String>
+
+    <sys:String x:Key="Controls_Log_TreeNodeSelected">Выбран узел дерева: '{0}' ({1})</sys:String>
+    <sys:String x:Key="Controls_Log_GridRowSelected">Выбрана строка таблицы: #{0} {1} [{2}]</sys:String>
+    <sys:String x:Key="Controls_Log_MenuAction">Выполнено действие меню: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_RowAdded">Добавлена новая запись #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_RowUpdated">Обновлена запись #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_RowDeletedInspector">Запись #{0} успешно удалена из таблицы</sys:String>
+    <sys:String x:Key="Controls_Log_RowDeleted">Удалена запись #{0} - '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_GridResetInspector">Таблица сброшена к начальным 8 демонстрационным строкам</sys:String>
+    <sys:String x:Key="Controls_Log_GridReset">Основная таблица сброшена к 8 строкам, целевая таблица очищена</sys:String>
+    <sys:String x:Key="Controls_Log_RowCopied">Скопирована запись #{0}: '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_RowPasted">Вставлена запись в целевую таблицу: #{0} '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_TargetRowDeleted">Удалена запись из целевой таблицы: #{0} '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_ActiveToggled">Статус активности записи #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_ProgressSet">Установлено значение прогресса: {0:F0}%</sys:String>
+    <sys:String x:Key="Controls_Log_TreeExpandAll">Все узлы дерева развернуты</sys:String>
+    <sys:String x:Key="Controls_Log_TreeCollapseAll">Все вложенные ветки дерева свернуты</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeExpanded">Развернут узел: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeCollapsed">Свернут узел: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeCopied">Скопировано имя узла: '{0}'</sys:String>
+
+    <!-- ==================== SAMPLE TREE & DATAGRID DATA ==================== -->
+    <sys:String x:Key="Controls_Tree_RootName">WpfLabApp (Решение)</sys:String>
+    <sys:String x:Key="Controls_Tree_RootInfo">Корневой проект .NET 8</sys:String>
+    <sys:String x:Key="Controls_Tree_SrcName">Исходный код (.cs)</sys:String>
+    <sys:String x:Key="Controls_Tree_SrcInfo">5 файлов C#</sys:String>
+    <sys:String x:Key="Controls_Tree_AppCsInfo">Точка входа и инициализация</sys:String>
+    <sys:String x:Key="Controls_Tree_MainWinCsInfo">Логика навигации</sys:String>
+    <sys:String x:Key="Controls_Tree_ModelsInfo">Модели данных</sys:String>
+    <sys:String x:Key="Controls_Tree_DataModelsInfo">Классы узлов и записей</sys:String>
+    <sys:String x:Key="Controls_Tree_ViewsInfo">Код представлений</sys:String>
+    <sys:String x:Key="Controls_Tree_P1CsInfo">События Part 1</sys:String>
+    <sys:String x:Key="Controls_Tree_P2CsInfo">События Part 2</sys:String>
+    <sys:String x:Key="Controls_Tree_XamlName">Разметка (.xaml)</sys:String>
+    <sys:String x:Key="Controls_Tree_XamlInfo">Интерфейс WPF</sys:String>
+    <sys:String x:Key="Controls_Tree_AppXamlInfo">Словарь стилей приложения</sys:String>
+    <sys:String x:Key="Controls_Tree_MainWinXamlInfo">Оболочка окна и вкладки</sys:String>
+    <sys:String x:Key="Controls_Tree_P1XamlInfo">Базовые элементы управления</sys:String>
+    <sys:String x:Key="Controls_Tree_P2XamlInfo">Дерево, таблица, прогресс, меню</sys:String>
+    <sys:String x:Key="Controls_Tree_StylesName">Стили и темы</sys:String>
+    <sys:String x:Key="Controls_Tree_StylesXamlInfo">Цветовая схема и стили</sys:String>
+    <sys:String x:Key="Controls_Tree_ResName">Ресурсы (.png, .ico)</sys:String>
+    <sys:String x:Key="Controls_Tree_ResInfo">Медиа и ассеты</sys:String>
+    <sys:String x:Key="Controls_Tree_LogoInfo">Логотип приложения (48 КБ)</sys:String>
+    <sys:String x:Key="Controls_Tree_FaviconInfo">Иконка окна (16 КБ)</sys:String>
+    <sys:String x:Key="Controls_Tree_FontInfo">Шрифт интерфейса</sys:String>
+    <sys:String x:Key="Controls_Tree_ConfigName">Конфигурация</sys:String>
+    <sys:String x:Key="Controls_Tree_ConfigInfo">Параметры сборки</sys:String>
+    <sys:String x:Key="Controls_Tree_CsprojInfo">MSBuild конфигурация проекта</sys:String>
+    <sys:String x:Key="Controls_Tree_AppSettingsInfo">Настройки окружения</sys:String>
+
+    <sys:String x:Key="Controls_Sample_101_Name">Модуль авторизации OAuth 2.0</sys:String>
+    <sys:String x:Key="Controls_Sample_101_Cat">Безопасность</sys:String>
+    <sys:String x:Key="Controls_Sample_102_Name">Парсер сетевых пакетов TCP/IP</sys:String>
+    <sys:String x:Key="Controls_Sample_102_Cat">Сетевой стек</sys:String>
+    <sys:String x:Key="Controls_Sample_103_Name">Интеграция API GraphQL Gateway</sys:String>
+    <sys:String x:Key="Controls_Sample_103_Cat">Интеграция</sys:String>
+    <sys:String x:Key="Controls_Sample_104_Name">Компилятор шейдеров DirectX 12</sys:String>
+    <sys:String x:Key="Controls_Sample_104_Cat">Рендеринг</sys:String>
+    <sys:String x:Key="Controls_Sample_105_Name">Ядро сервиса очередей сообщений</sys:String>
+    <sys:String x:Key="Controls_Sample_105_Cat">Инфраструктура</sys:String>
+    <sys:String x:Key="Controls_Sample_106_Name">Кэш-провайдер Redis Cluster</sys:String>
+    <sys:String x:Key="Controls_Sample_106_Cat">База данных</sys:String>
+    <sys:String x:Key="Controls_Sample_107_Name">Генератор PDF-отчетов аналитики</sys:String>
+    <sys:String x:Key="Controls_Sample_107_Cat">Документооборот</sys:String>
+    <sys:String x:Key="Controls_Sample_108_Name">Служба фонового бэкапа хранилища</sys:String>
+    <sys:String x:Key="Controls_Sample_108_Cat">Резервное копирование</sys:String>
+
+</ResourceDictionary>

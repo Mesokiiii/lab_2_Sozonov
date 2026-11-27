@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Main_SectionBadge">SECTION 1.1</sys:String>
+    <sys:String x:Key="Main_HeaderTitle">Configuration générale et apparence</sys:String>
+    <sys:String x:Key="Main_HeaderSubtitle">Réglage du style visuel, des paramètres régionaux et de la typographie de l'interface</sys:String>
+    <sys:String x:Key="Main_StatusBadge">WPF Data Binding actif</sys:String>
+
+    <sys:String x:Key="Main_GroupPersonalization">Personnalisation / Apparence</sys:String>
+    <sys:String x:Key="Main_ThemeLabel">Thème de l'application</sys:String>
+    <sys:String x:Key="Main_ThemeDescription">Choisissez une palette de couleurs pour les éléments visuels de l'interface</sys:String>
+    <sys:String x:Key="Main_ThemeDark">Sombre (Dark Slate)</sys:String>
+    <sys:String x:Key="Main_ThemeLight">Clair (Modern Light)</sys:String>
+    <sys:String x:Key="Main_ThemeCyberpunk">Cyberpunk (Néon)</sys:String>
+    <sys:String x:Key="Main_ThemeSystem">Système</sys:String>
+
+    <sys:String x:Key="Main_LanguageLabel">Langue de l'interface (Localization)</sys:String>
+    <sys:String x:Key="Main_LanguageDescription">Choisissez un pack linguistique régional pour localiser les libellés</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">La sélection de thème illustre le fonctionnement de WPF ComboBox, tandis que le changement de langue traduit dynamiquement toute l'interface de l'application à la volée via ResourceDictionaries.</sys:String>
+
+    <sys:String x:Key="Main_GroupFonts">Paramètres de police</sys:String>
+    <sys:String x:Key="Main_FontFamilyLabel">Famille de polices (Font Family)</sys:String>
+    <sys:String x:Key="Main_FontFamilyDescription">Choisissez une police parmi les polices système standard</sys:String>
+    <sys:String x:Key="Main_FontSizeLabel">Taille de police de l'application</sys:String>
+    <sys:String x:Key="Main_FontSizeDescription">Plage de 10 à 28 pt, pas de 1, graduations tous les 2 pt</sys:String>
+    <sys:String x:Key="Main_QuickSelectLabel">Sélection rapide :</sys:String>
+    <sys:String x:Key="Main_PresetDefaultSize">14 pt (Standard)</sys:String>
+    <sys:String x:Key="Main_BoldCheckBox">Gras (Bold)</sys:String>
+    <sys:String x:Key="Main_ItalicCheckBox">Italique (Italic)</sys:String>
+
+    <sys:String x:Key="Main_LiveBadge">DIRECT</sys:String>
+    <sys:String x:Key="Main_LivePreviewHeader">Aperçu typographique interactif</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedFont">Police sélectionnée (1.1.2.1) :</sys:String>
+    <sys:String x:Key="Main_PreviewCurrentSize">Taille actuelle (1.1.2.2) :</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedTheme">Thème de l'application (1.1.1.1) :</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedLanguage">Langue de l'interface (1.1.1.2) :</sys:String>
+    <sys:String x:Key="Main_PreviewHeading">Démonstration de police WPF</sys:String>
+    <sys:String x:Key="Main_PreviewRussianPangramLabel">Pangramme russe :</sys:String>
+    <sys:String x:Key="Main_PreviewEnglishPangramLabel">Pangramme anglais :</sys:String>
+    <sys:String x:Key="Main_PreviewNumeralsLabel">Chiffres et caractères spéciaux :</sys:String>
+    <sys:String x:Key="Main_PreviewCustomTextLabel">Tester un texte personnalisé :</sys:String>
+    <sys:String x:Key="Main_CustomPreviewDefault">Portez ce vieux whisky au juge blond qui fume. 1234567890!@#$%^&amp;*()</sys:String>
+    <sys:String x:Key="Main_PreviewControlsLabel">Rendu dans les boutons et contrôles :</sys:String>
+    <sys:String x:Key="Main_PreviewPrimaryButton">Bouton de test</sys:String>
+    <sys:String x:Key="Main_PreviewSecondaryButton">Action secondaire</sys:String>
+</ResourceDictionary>

@@ -26,16 +26,16 @@
                     <StackPanel Orientation="Vertical">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Background="{StaticResource PrimaryBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
-                                <TextBlock Text="РАЗДЕЛ 1.1" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                <TextBlock Text="{DynamicResource Main_SectionBadge}" Foreground="White" FontSize="11" FontWeight="Bold"/>
                             </Border>
-                            <TextBlock Text="Основная конфигурация и параметры оформления" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Main_HeaderTitle}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
                         </StackPanel>
-                        <TextBlock Text="Настройка визуального стиля, региональных параметров и типографики интерфейса" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                        <TextBlock Text="{DynamicResource Main_HeaderSubtitle}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0"/>
                     </StackPanel>
                     <Border Grid.Column="1" Background="#1E293B" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" CornerRadius="20" Padding="12,6" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="8" Height="8" Fill="{StaticResource SuccessBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="WPF Data Binding Active" Foreground="{StaticResource SuccessBrush}" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Main_StatusBadge}" Foreground="{StaticResource SuccessBrush}" FontSize="12" FontWeight="SemiBold"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -58,7 +58,7 @@
                                 <Border Background="{StaticResource PrimaryBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
                                     <TextBlock Text="1.1.1" Foreground="White" FontSize="11" FontWeight="Bold"/>
                                 </Border>
-                                <TextBlock Text="Персонализация / Внешний вид" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource Main_GroupPersonalization}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
                             </StackPanel>
                         </GroupBox.Header>
 
@@ -68,37 +68,37 @@
                                 <Grid Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="🎨" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Тема оформления приложения" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Main_ThemeLabel}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     </StackPanel>
                                     <Border HorizontalAlignment="Right" Background="#1E1B4B" CornerRadius="4" Padding="6,2">
                                         <TextBlock Text="1.1.1.1" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="Выберите цветовую палитру для визуальных элементов интерфейса" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Main_ThemeDescription}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
                                 
                                 <ComboBox x:Name="ThemeComboBox" SelectedIndex="0">
-                                    <ComboBoxItem Tag="Тёмная (Dark Slate)">
+                                    <ComboBoxItem Tag="{DynamicResource Main_ThemeDark}">
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="12" Height="12" CornerRadius="6" Background="#0F172A" BorderBrush="#3B82F6" BorderThickness="2" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Тёмная (Dark Slate)" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource Main_ThemeDark}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ComboBoxItem>
-                                    <ComboBoxItem Tag="Светлая (Modern Light)">
+                                    <ComboBoxItem Tag="{DynamicResource Main_ThemeLight}">
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="12" Height="12" CornerRadius="6" Background="#F8FAFC" BorderBrush="#94A3B8" BorderThickness="2" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Светлая (Modern Light)" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource Main_ThemeLight}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ComboBoxItem>
-                                    <ComboBoxItem Tag="Киберпанк (Neon)">
+                                    <ComboBoxItem Tag="{DynamicResource Main_ThemeCyberpunk}">
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="12" Height="12" CornerRadius="6" Background="#050505" BorderBrush="#EC4899" BorderThickness="2" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Киберпанк (Neon)" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource Main_ThemeCyberpunk}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ComboBoxItem>
-                                    <ComboBoxItem Tag="Системная">
+                                    <ComboBoxItem Tag="{DynamicResource Main_ThemeSystem}">
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="12" Height="12" CornerRadius="6" Background="#334155" BorderBrush="#64748B" BorderThickness="2" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Системная" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource Main_ThemeSystem}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </ComboBoxItem>
                                 </ComboBox>
@@ -109,45 +109,25 @@
                                 <Grid Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="🌐" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Язык интерфейса (Localization)" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Main_LanguageLabel}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     </StackPanel>
                                     <Border HorizontalAlignment="Right" Background="#1E1B4B" CornerRadius="4" Padding="6,2">
                                         <TextBlock Text="1.1.1.2" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="Выберите региональный языковой пакет для локализации надписей" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Main_LanguageDescription}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
                                 
-                                <ComboBox x:Name="LanguageComboBox" SelectedIndex="0">
-                                    <ComboBoxItem Tag="Русский (ru-RU)">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="🇷🇺 " FontSize="13" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Русский (ru-RU)" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ComboBoxItem>
-                                    <ComboBoxItem Tag="English (en-US)">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="🇺🇸 " FontSize="13" VerticalAlignment="Center"/>
-                                            <TextBlock Text="English (en-US)" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ComboBoxItem>
-                                    <ComboBoxItem Tag="Deutsch (de-DE)">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="🇩🇪 " FontSize="13" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Deutsch (de-DE)" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ComboBoxItem>
-                                    <ComboBoxItem Tag="Español (es-ES)">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="🇪🇸 " FontSize="13" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Español (es-ES)" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ComboBoxItem>
-                                    <ComboBoxItem Tag="Français (fr-FR)">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="🇫🇷 " FontSize="13" VerticalAlignment="Center"/>
-                                            <TextBlock Text="Français (fr-FR)" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ComboBoxItem>
+                                <ComboBox x:Name="LanguageComboBox"
+                                          ItemsSource="{Binding AvailableLanguages}"
+                                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding FlagEmoji}" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </StackPanel>
 
@@ -155,7 +135,7 @@
                             <Border Background="#162032" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,8,0,0">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="ℹ️" FontSize="14" Margin="0,0,10,0" VerticalAlignment="Top"/>
-                                    <TextBlock Text="Выбор темы и языка демонстрирует работу распахивающихся списков WPF ComboBox без привязки к фоновой бизнес-логике (согласно п. 1.1.1 ТЗ)." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Main_PersonalizationInfo}" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -168,7 +148,7 @@
                                 <Border Background="{StaticResource AccentBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
                                     <TextBlock Text="1.1.2" Foreground="White" FontSize="11" FontWeight="Bold"/>
                                 </Border>
-                                <TextBlock Text="Настройки шрифтов" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource Main_GroupFonts}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
                             </StackPanel>
                         </GroupBox.Header>
 
@@ -178,13 +158,13 @@
                                 <Grid Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="🔤" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Семейство шрифтов (Font Family)" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Main_FontFamilyLabel}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     </StackPanel>
                                     <Border HorizontalAlignment="Right" Background="#1E1B4B" CornerRadius="4" Padding="6,2">
                                         <TextBlock Text="1.1.2.1" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="Выберите гарнитуру шрифта из списка стандартных шрифтов системы" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Main_FontFamilyDescription}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
                                 
                                 <ComboBox x:Name="FontFamilyComboBox" SelectedIndex="0" SelectedValuePath="Content">
                                     <ComboBoxItem Content="Segoe UI" FontFamily="Segoe UI"/>
@@ -202,13 +182,13 @@
                                 <Grid Margin="0,0,0,6">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="📏" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Размер шрифта приложения" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Main_FontSizeLabel}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     </StackPanel>
                                     <Border HorizontalAlignment="Right" Background="#1E1B4B" CornerRadius="4" Padding="6,2">
                                         <TextBlock Text="1.1.2.2" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="Диапазон от 10 до 28 пт, шаг 1, насечки через каждые 2 пт" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Main_FontSizeDescription}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8"/>
 
                                 <!-- Slider with live value badge -->
                                 <Grid>
@@ -242,17 +222,17 @@
 
                                 <!-- Quick Presets -->
                                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                    <TextBlock Text="Быстрый выбор:" FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource Main_QuickSelectLabel}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <Button Content="11 pt" Command="{Binding SetPresetSizeCommand}" CommandParameter="11" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
-                                    <Button Content="14 pt (Стандарт)" Command="{Binding SetPresetSizeCommand}" CommandParameter="14" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
+                                    <Button Content="{DynamicResource Main_PresetDefaultSize}" Command="{Binding SetPresetSizeCommand}" CommandParameter="14" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
                                     <Button Content="18 pt" Command="{Binding SetPresetSizeCommand}" CommandParameter="18" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
                                     <Button Content="24 pt" Command="{Binding SetPresetSizeCommand}" CommandParameter="24" Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11" Margin="0,0,4,0"/>
                                 </StackPanel>
 
                                 <!-- Text Style Modifiers (Bold / Italic) -->
                                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                    <CheckBox x:Name="BoldCheckBox" Content="Полужирный (Bold)" IsChecked="{Binding IsBold, Mode=TwoWay}" Margin="0,0,16,0"/>
-                                    <CheckBox x:Name="ItalicCheckBox" Content="Курсив (Italic)" IsChecked="{Binding IsItalic, Mode=TwoWay}"/>
+                                    <CheckBox x:Name="BoldCheckBox" Content="{DynamicResource Main_BoldCheckBox}" IsChecked="{Binding IsBold, Mode=TwoWay}" Margin="0,0,16,0"/>
+                                    <CheckBox x:Name="ItalicCheckBox" Content="{DynamicResource Main_ItalicCheckBox}" IsChecked="{Binding IsItalic, Mode=TwoWay}"/>
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>
@@ -264,9 +244,9 @@
                     <GroupBox.Header>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Background="{StaticResource SuccessBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
-                                <TextBlock Text="LIVE" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                                <TextBlock Text="{DynamicResource Main_LiveBadge}" Foreground="White" FontSize="11" FontWeight="Bold"/>
                             </Border>
-                            <TextBlock Text="Интерактивный предпросмотр типографики" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Main_LivePreviewHeader}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimaryBrush}"/>
                         </StackPanel>
                     </GroupBox.Header>
 
@@ -290,11 +270,11 @@
 
                                 <!-- Row 0: Font Family & Font Size -->
                                 <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,8">
-                                    <TextBlock Text="Выбранный шрифт (п. 1.1.2.1):" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewSelectedFont}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding ElementName=FontFamilyComboBox, Path=Text}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
-                                    <TextBlock Text="Текущий кегль (п. 1.1.2.2):" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewCurrentSize}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding ElementName=FontSizeSlider, Path=Value, StringFormat={}{0:F0} pt}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
 
@@ -303,12 +283,12 @@
 
                                 <!-- Row 1: Selected Theme & Selected Language -->
                                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,9,0,0">
-                                    <TextBlock Text="Тема приложения (п. 1.1.1.1):" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewSelectedTheme}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding ElementName=ThemeComboBox, Path=SelectedItem.Tag}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,9,0,0">
-                                    <TextBlock Text="Язык интерфейса (п. 1.1.1.2):" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
-                                    <TextBlock Text="{Binding ElementName=LanguageComboBox, Path=SelectedItem.Tag}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewSelectedLanguage}" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{Binding SelectedLanguage.DisplayName}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -318,7 +298,7 @@
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <!-- Dynamic Heading -->
-                                    <TextBlock Text="Демонстрация гарнитуры WPF" 
+                                    <TextBlock Text="{DynamicResource Main_PreviewHeading}" 
                                                FontFamily="{Binding ElementName=FontFamilyComboBox, Path=Text}"
                                                FontSize="20" 
                                                FontWeight="Bold" 
@@ -328,7 +308,7 @@
                                     <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,0,0,12"/>
 
                                     <!-- Main dynamic sample text bound to font, size, and bold/italic triggers -->
-                                    <TextBlock Text="Русская панграмма:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewRussianPangramLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
                                     <Border Background="#1E293B" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                         <TextBlock Text="В чащах юга жил-был цитрус? Да, но фальшивый экземпляр! Съешь же ещё этих мягких французских булок, да выпей чаю." 
                                                    TextWrapping="Wrap"
@@ -353,7 +333,7 @@
                                     </Border>
 
                                     <!-- English Pangram -->
-                                    <TextBlock Text="English Pangram:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewEnglishPangramLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
                                     <Border Background="#1E293B" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                         <TextBlock Text="The quick brown fox jumps over the lazy dog." 
                                                    TextWrapping="Wrap"
@@ -378,7 +358,7 @@
                                     </Border>
 
                                     <!-- Numerals and Glyphs -->
-                                    <TextBlock Text="Цифры и спецсимволы:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewNumeralsLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
                                     <Border Background="#1E293B" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                         <TextBlock Text="0 1 2 3 4 5 6 7 8 9   ! @ # $ % ^ &amp; * ( ) _ + - = { } [ ]" 
                                                    TextWrapping="Wrap"
@@ -388,7 +368,7 @@
                                     </Border>
 
                                     <!-- Interactive User Sandbox Input -->
-                                    <TextBlock Text="Проверка собственного текста:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewCustomTextLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
                                     <TextBox x:Name="CustomTestInput" Text="{Binding CustomPreviewText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
                                     <Border Background="#162032" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                         <TextBlock Text="{Binding ElementName=CustomTestInput, Path=Text}" 
@@ -414,13 +394,13 @@
                                     </Border>
 
                                     <!-- Sample Controls Preview -->
-                                    <TextBlock Text="Отображение в кнопках и элементах управления:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource Main_PreviewControlsLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Content="Тестовая кнопка" 
+                                        <Button Content="{DynamicResource Main_PreviewPrimaryButton}" 
                                                 FontFamily="{Binding ElementName=FontFamilyComboBox, Path=Text}"
                                                 FontSize="{Binding ElementName=FontSizeSlider, Path=Value}"
                                                 Margin="0,0,8,0"/>
-                                        <Button Content="Вторичное действие" 
+                                        <Button Content="{DynamicResource Main_PreviewSecondaryButton}" 
                                                 FontFamily="{Binding ElementName=FontFamilyComboBox, Path=Text}"
                                                 FontSize="{Binding ElementName=FontSizeSlider, Path=Value}"
                                                 Style="{StaticResource SecondaryButton}"/>

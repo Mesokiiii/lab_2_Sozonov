@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Bindings_HeaderTitle">Enlace de datos (Data Binding) y modos de actualización</sys:String>
+    <sys:String x:Key="Bindings_HeaderSubtitle">Demostración interactiva de todos los valores de Binding.Mode y UpdateSourceTrigger en WPF</sys:String>
+
+    <sys:String x:Key="Bindings_Section1Title">1. Modos de enlace (Binding.Mode)</sys:String>
+    <sys:String x:Key="Bindings_Section1Description">Controle la propiedad ModeSourceText desde el ViewModel o mediante los campos de entrada para ver la diferencia en la dirección del flujo de datos.</sys:String>
+    <sys:String x:Key="Bindings_SourceLabel">Origen ViewModel (ModeSourceText):</sys:String>
+    <sys:String x:Key="Bindings_ChangeFromVmButton">Cambiar desde ViewModel</sys:String>
+    <sys:String x:Key="Bindings_ResetButton">Restablecer</sys:String>
+    <sys:String x:Key="Bindings_OneWayDescription">Solo Origen → Destino. Escribir en este campo NO cambia el ViewModel, pero el botón «Cambiar desde ViewModel» lo actualizará.</sys:String>
+    <sys:String x:Key="Bindings_TwoWayDescription">Sincronización bidireccional (Origen ↔ Destino). Los cambios en el campo actualizan inmediatamente el ViewModel y todos los elementos enlazados.</sys:String>
+    <sys:String x:Key="Bindings_OneTimeDescription">Carga única en la inicialización. Una vez creada la pestaña, el valor nunca vuelve a actualizarse desde el ViewModel.</sys:String>
+    <sys:String x:Key="Bindings_OneWayToSourceDescription">Solo Destino → Origen. El campo comienza vacío, pero la escritura envía datos al ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_ValueInViewModelLabel">Valor en ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_DefaultModeDescription">Depende de la propiedad de destino: para TextBox.Text el valor predeterminado es TwoWay, mientras que para TextBlock.Text es OneWay.</sys:String>
+
+    <sys:String x:Key="Bindings_Section2Title">2. Disparadores de actualización (UpdateSourceTrigger)</sys:String>
+    <sys:String x:Key="Bindings_Section2Description">Determinan el momento en que se envía el nuevo valor desde el control de la interfaz de vuelta a la propiedad del ViewModel.</sys:String>
+    <sys:String x:Key="Bindings_InViewModelLabel">En ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_PropertyChangedDescription">Actualiza el origen inmediatamente con cada pulsación de tecla.</sys:String>
+    <sys:String x:Key="Bindings_LostFocusDescription">Actualiza el origen solo al perder el foco (pulse Tab o haga clic en otro lugar).</sys:String>
+    <sys:String x:Key="Bindings_UpdateExplicitButton">Actualizar (UpdateSource)</sys:String>
+    <sys:String x:Key="Bindings_ExplicitDescription">El origen solo se actualiza al invocar explícitamente BindingExpression.UpdateSource().</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerDescription">Para TextBox.Text el valor predeterminado es LostFocus (para la mayoría de las demás propiedades es PropertyChanged).</sys:String>
+
+    <sys:String x:Key="Bindings_InitialModeText">Valor inicial</sys:String>
+    <sys:String x:Key="Bindings_DefaultPropertyChangedText">Escriba aquí...</sys:String>
+    <sys:String x:Key="Bindings_DefaultLostFocusText">Pulse Tab tras escribir</sys:String>
+    <sys:String x:Key="Bindings_DefaultExplicitText">Pulse el botón de actualización</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerText">Comportamiento predeterminado</sys:String>
+    <sys:String x:Key="Bindings_WaitingForChanges">Esperando cambios...</sys:String>
+    <sys:String x:Key="Bindings_ChangedFromVmFormat">Cambiado desde ViewModel #{0} ({1})</sys:String>
+    <sys:String x:Key="Bindings_PropertyUpdatedFormat">[{0}] Propiedad {1} actualizada → &quot;{2}&quot;</sys:String>
+</ResourceDictionary>

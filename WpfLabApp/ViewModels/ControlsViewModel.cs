@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Input;
 using WpfLabApp.Common;
 using WpfLabApp.Models;
+using WpfLabApp.Models.Personalization;
+using WpfLabApp.Services.Implementations;
 
 namespace WpfLabApp.ViewModels;
 
@@ -13,9 +15,30 @@ namespace WpfLabApp.ViewModels;
 /// </summary>
 public class ControlsViewModel : ObservableObject
 {
-    private string _eventLog = "Готово • Выполните действие в меню, таблице или дереве для фиксации события";
-    private string _selectedTreeItemText = "WpfLabApp (Решение) — Корневой проект .NET 8";
-    private string _selectedDataGridItemText = "Выберите строку в таблице выше для просмотра подробной информации";
+    private static readonly (string Key, string Fallback)[] AvailableStatusDefinitions =
+    {
+        ("Controls_Status_Success", "Успешно"),
+        ("Controls_Status_InProgress", "В обработке"),
+        ("Controls_Status_MainThread", "Основной поток"),
+        ("Controls_Status_AccentTask", "Акцентная задача"),
+        ("Controls_Status_PendingApproval", "Ожидание подтверждения"),
+        ("Controls_Status_SyncFailed", "Сбой синхронизации")
+    };
+
+    private static readonly (string Key, string Fallback)[] AllKnownStatusDefinitions =
+    {
+        ("Controls_Status_Success", "Успешно"),
+        ("Controls_Status_InProgress", "В обработке"),
+        ("Controls_Status_MainThread", "Основной поток"),
+        ("Controls_Status_AccentTask", "Акцентная задача"),
+        ("Controls_Status_PendingApproval", "Ожидание подтверждения"),
+        ("Controls_Status_SyncFailed", "Сбой синхронизации"),
+        ("Controls_Status_ChecksumFailed", "Сбой контрольной суммы")
+    };
+
+    private string _eventLog;
+    private string _selectedTreeItemText;
+    private string _selectedDataGridItemText;
     private double _progressValue = 75;
     private bool _isIndeterminateActive = true;
     private ProjectTreeNode? _selectedNode;
@@ -23,9 +46,13 @@ public class ControlsViewModel : ObservableObject
     private DataGridSampleItem? _selectedTargetItem;
     private DataGridSampleItem? _copiedItem;
 
+    private DateTime? _lastLogTimestamp;
+    private Func<string>? _lastLogFormatter;
+    private Func<string> _inspectorFormatter;
+
     private string _editName = string.Empty;
     private string _editCategory = string.Empty;
-    private string _editStatus = "В обработке";
+    private string _editStatus;
     private StatusCategory _editStatusType = StatusCategory.Info;
     private bool _editIsActive = true;
 
@@ -34,15 +61,7 @@ public class ControlsViewModel : ObservableObject
     public ObservableCollection<DataGridSampleItem> TargetDataItems { get; } = new();
 
     public IReadOnlyList<StatusCategory> AvailableStatusTypes { get; } = Enum.GetValues<StatusCategory>();
-    public IReadOnlyList<string> AvailableStatuses { get; } = new[]
-    {
-        "Успешно",
-        "В обработке",
-        "Основной поток",
-        "Акцентная задача",
-        "Ожидание подтверждения",
-        "Сбой синхронизации"
-    };
+    public ObservableCollection<string> AvailableStatuses { get; } = new();
 
     public string EventLog
     {
@@ -81,8 +100,9 @@ public class ControlsViewModel : ObservableObject
         {
             if (SetProperty(ref _selectedNode, value) && value != null)
             {
-                SelectedTreeItemText = $"{value.Icon} {value.Name} — {value.Info} ({value.NodeType})";
-                LogEvent($"Выбран узел дерева: '{value.Name}' ({value.NodeType})");
+                var node = value;
+                SelectedTreeItemText = FormatSelectedTreeItem(node);
+                LogLocalizedEvent(() => Format("Controls_Log_TreeNodeSelected", node.Name, node.NodeType));
             }
         }
     }
@@ -96,17 +116,20 @@ public class ControlsViewModel : ObservableObject
             {
                 if (value != null)
                 {
-                    EditName = value.Name;
-                    EditCategory = value.Category;
-                    EditStatus = value.Status;
-                    EditStatusType = value.StatusType;
-                    EditIsActive = value.IsActive;
-                    UpdateSelectedItemInspector(value);
-                    LogEvent($"Выбрана строка таблицы: #{value.Id} {value.Name} [{value.Status}]");
+                    var item = value;
+                    EditName = item.Name;
+                    EditCategory = item.Category;
+                    EditStatus = item.Status;
+                    EditStatusType = item.StatusType;
+                    EditIsActive = item.IsActive;
+                    UpdateSelectedItemInspector(item);
+                    LogLocalizedEvent(() => Format("Controls_Log_GridRowSelected", item.Id, item.Name, item.Status));
                 }
                 else
                 {
-                    SelectedDataGridItemText = "Выберите строку в таблице выше для просмотра подробной информации";
+                    SetInspectorMessage(() => L(
+                        "Controls_VM_GridSelectHint",
+                        "Выберите строку в таблице выше для просмотра подробной информации"));
                 }
             }
         }
@@ -168,6 +191,20 @@ public class ControlsViewModel : ObservableObject
 
     public ControlsViewModel()
     {
+        _eventLog = L(
+            "Controls_VM_EventLogInitial",
+            "Готово • Выполните действие в меню, таблице или дереве для фиксации события");
+        _selectedTreeItemText = L(
+            "Controls_VM_TreeInitial",
+            "WpfLabApp (Решение) — Корневой проект .NET 8");
+        _inspectorFormatter = () => L(
+            "Controls_VM_GridSelectHint",
+            "Выберите строку в таблице выше для просмотра подробной информации");
+        _selectedDataGridItemText = _inspectorFormatter();
+        _editStatus = L("Controls_Status_InProgress", "В обработке");
+
+        PopulateAvailableStatuses();
+
         ProjectNodes = ProjectTreeNode.GetSampleProjectStructure();
         AttachTreeNodeListeners(ProjectNodes);
 
@@ -189,32 +226,171 @@ public class ControlsViewModel : ObservableObject
         CopyNodeNameCommand = new RelayCommand<object?>(CopyNodeName, p => (p as ProjectTreeNode ?? SelectedNode) != null);
 
         SetProgressCommand = new RelayCommand<object?>(SetProgress);
-        MenuActionCommand = new RelayCommand<object?>(p => LogEvent($"Выполнено действие меню: '{p}'"));
+        MenuActionCommand = new RelayCommand<object?>(p =>
+        {
+            string rawParam = p?.ToString() ?? string.Empty;
+            LogLocalizedEvent(() => Format("Controls_Log_MenuAction", ResolveMenuParameter(rawParam)));
+        });
+
+        LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
     }
 
     public void LogEvent(string action)
     {
-        EventLog = $"[{DateTime.Now:HH:mm:ss}] {action}";
+        _lastLogTimestamp = DateTime.Now;
+        _lastLogFormatter = null;
+        EventLog = $"[{_lastLogTimestamp:HH:mm:ss}] {action}";
+    }
+
+    private void LogLocalizedEvent(Func<string> messageFactory)
+    {
+        _lastLogTimestamp = DateTime.Now;
+        _lastLogFormatter = messageFactory;
+        EventLog = $"[{_lastLogTimestamp:HH:mm:ss}] {messageFactory()}";
+    }
+
+    private void SetInspectorMessage(Func<string> formatter)
+    {
+        _inspectorFormatter = formatter;
+        SelectedDataGridItemText = formatter();
     }
 
     private void UpdateSelectedItemInspector(DataGridSampleItem item)
     {
-        SelectedDataGridItemText = $"[#{item.Id}] {item.Name} | Категория: {item.Category} | Статус: {item.Status} | Активен: {(item.IsActive ? "Да" : "Нет")}";
+        SetInspectorMessage(() => FormatInspector(item));
+    }
+
+    private static string FormatInspector(DataGridSampleItem item)
+    {
+        string activeText = item.IsActive
+            ? L("Controls_VM_Yes", "Да")
+            : L("Controls_VM_No", "Нет");
+        return Format("Controls_VM_InspectorFormat", item.Id, item.Name, item.Category, item.Status, activeText);
+    }
+
+    private static string FormatSelectedTreeItem(ProjectTreeNode node)
+    {
+        return $"{node.Icon} {node.Name} — {node.Info} ({node.NodeType})";
+    }
+
+    private void OnLanguageChanged(LanguageOption _)
+    {
+        bool editNameMatchesSelected = SelectedItem != null && string.Equals(EditName, SelectedItem.Name, StringComparison.Ordinal);
+        bool editCategoryMatchesSelected = SelectedItem != null && string.Equals(EditCategory, SelectedItem.Category, StringComparison.Ordinal);
+        bool editStatusMatchesSelected = SelectedItem != null && string.Equals(EditStatus, SelectedItem.Status, StringComparison.Ordinal);
+
+        int selectedStatusIndex = -1;
+        for (int i = 0; i < AvailableStatuses.Count; i++)
+        {
+            if (string.Equals(AvailableStatuses[i], EditStatus, StringComparison.Ordinal))
+            {
+                selectedStatusIndex = i;
+                break;
+            }
+        }
+
+        foreach (var node in ProjectNodes)
+        {
+            node.RefreshLocalization();
+        }
+
+        foreach (var item in DataItems)
+        {
+            item.RefreshLocalization();
+        }
+
+        foreach (var item in TargetDataItems)
+        {
+            item.RefreshLocalization();
+        }
+
+        _copiedItem?.RefreshLocalization();
+
+        PopulateAvailableStatuses();
+
+        if (SelectedItem != null)
+        {
+            if (editNameMatchesSelected)
+            {
+                EditName = SelectedItem.Name;
+            }
+
+            if (editCategoryMatchesSelected)
+            {
+                EditCategory = SelectedItem.Category;
+            }
+
+            if (editStatusMatchesSelected)
+            {
+                EditStatus = SelectedItem.Status;
+            }
+            else if (selectedStatusIndex >= 0 && selectedStatusIndex < AvailableStatuses.Count)
+            {
+                EditStatus = AvailableStatuses[selectedStatusIndex];
+            }
+        }
+        else if (selectedStatusIndex >= 0 && selectedStatusIndex < AvailableStatuses.Count)
+        {
+            EditStatus = AvailableStatuses[selectedStatusIndex];
+        }
+
+        SelectedTreeItemText = SelectedNode != null
+            ? FormatSelectedTreeItem(SelectedNode)
+            : L("Controls_VM_TreeInitial", "WpfLabApp (Решение) — Корневой проект .NET 8");
+
+        SelectedDataGridItemText = _inspectorFormatter();
+
+        if (_lastLogTimestamp == null)
+        {
+            EventLog = L(
+                "Controls_VM_EventLogInitial",
+                "Готово • Выполните действие в меню, таблице или дереве для фиксации события");
+        }
+        else if (_lastLogFormatter != null)
+        {
+            EventLog = $"[{_lastLogTimestamp:HH:mm:ss}] {_lastLogFormatter()}";
+        }
+    }
+
+    private void PopulateAvailableStatuses()
+    {
+        for (int i = 0; i < AvailableStatusDefinitions.Length; i++)
+        {
+            var (key, fallback) = AvailableStatusDefinitions[i];
+            string localized = L(key, fallback);
+            if (i < AvailableStatuses.Count)
+            {
+                if (!string.Equals(AvailableStatuses[i], localized, StringComparison.Ordinal))
+                {
+                    AvailableStatuses[i] = localized;
+                }
+            }
+            else
+            {
+                AvailableStatuses.Add(localized);
+            }
+        }
     }
 
     private void AddNewItem()
     {
         int nextId = DataItems.Count > 0 ? DataItems.Max(i => i.Id) + 1 : 101;
-        string name = string.IsNullOrWhiteSpace(EditName) ? $"Новая задача службы #{nextId}" : EditName.Trim();
-        string category = string.IsNullOrWhiteSpace(EditCategory) ? "Очередь обработки" : EditCategory.Trim();
-        string status = string.IsNullOrWhiteSpace(EditStatus) ? GetDefaultStatusText(EditStatusType) : EditStatus.Trim();
+        bool useDefaultName = string.IsNullOrWhiteSpace(EditName);
+        bool useDefaultCategory = string.IsNullOrWhiteSpace(EditCategory);
+        bool useDefaultStatus = string.IsNullOrWhiteSpace(EditStatus);
+
+        string name = useDefaultName ? Format("Controls_VM_DefaultTaskName", nextId) : EditName.Trim();
+        string category = useDefaultCategory ? L("Controls_VM_DefaultCategory", "Очередь обработки") : EditCategory.Trim();
+        string status = useDefaultStatus ? GetDefaultStatusText(EditStatusType) : EditStatus.Trim();
 
         var newItem = new DataGridSampleItem
         {
             Id = nextId,
             Name = name,
             Category = category,
+            CategoryResourceKey = useDefaultCategory ? "Controls_VM_DefaultCategory" : null,
             Status = status,
+            StatusResourceKey = ResolveStatusResourceKey(status, useDefaultStatus ? EditStatusType : null),
             StatusType = EditStatusType,
             Date = DateTime.Now,
             IsActive = EditIsActive
@@ -222,22 +398,38 @@ public class ControlsViewModel : ObservableObject
 
         DataItems.Add(newItem);
         SelectedItem = newItem;
-        LogEvent($"Добавлена новая запись #{newItem.Id}: {newItem.Name}");
+        LogLocalizedEvent(() => Format("Controls_Log_RowAdded", newItem.Id, newItem.Name));
     }
 
     private void UpdateSelectedItem()
     {
         if (SelectedItem == null) return;
 
-        SelectedItem.Name = string.IsNullOrWhiteSpace(EditName) ? SelectedItem.Name : EditName.Trim();
-        SelectedItem.Category = string.IsNullOrWhiteSpace(EditCategory) ? SelectedItem.Category : EditCategory.Trim();
-        SelectedItem.Status = string.IsNullOrWhiteSpace(EditStatus) ? GetDefaultStatusText(EditStatusType) : EditStatus.Trim();
-        SelectedItem.StatusType = EditStatusType;
-        SelectedItem.IsActive = EditIsActive;
-        SelectedItem.Date = DateTime.Now;
+        var item = SelectedItem;
+        string newName = string.IsNullOrWhiteSpace(EditName) ? item.Name : EditName.Trim();
+        if (!string.Equals(newName, item.Name, StringComparison.Ordinal))
+        {
+            item.NameResourceKey = null;
+        }
+        item.Name = newName;
 
-        UpdateSelectedItemInspector(SelectedItem);
-        LogEvent($"Обновлена запись #{SelectedItem.Id}: {SelectedItem.Name}");
+        string newCategory = string.IsNullOrWhiteSpace(EditCategory) ? item.Category : EditCategory.Trim();
+        if (!string.Equals(newCategory, item.Category, StringComparison.Ordinal))
+        {
+            item.CategoryResourceKey = null;
+        }
+        item.Category = newCategory;
+
+        bool useDefaultStatus = string.IsNullOrWhiteSpace(EditStatus);
+        string newStatus = useDefaultStatus ? GetDefaultStatusText(EditStatusType) : EditStatus.Trim();
+        item.Status = newStatus;
+        item.StatusResourceKey = ResolveStatusResourceKey(newStatus, useDefaultStatus ? EditStatusType : null);
+        item.StatusType = EditStatusType;
+        item.IsActive = EditIsActive;
+        item.Date = DateTime.Now;
+
+        UpdateSelectedItemInspector(item);
+        LogLocalizedEvent(() => Format("Controls_Log_RowUpdated", item.Id, item.Name));
     }
 
     private void DeleteSelectedItem()
@@ -247,8 +439,8 @@ public class ControlsViewModel : ObservableObject
         var removed = SelectedItem;
         DataItems.Remove(removed);
         SelectedItem = DataItems.FirstOrDefault();
-        SelectedDataGridItemText = $"Запись #{removed.Id} успешно удалена из таблицы";
-        LogEvent($"Удалена запись #{removed.Id} - '{removed.Name}'");
+        SetInspectorMessage(() => Format("Controls_Log_RowDeletedInspector", removed.Id));
+        LogLocalizedEvent(() => Format("Controls_Log_RowDeleted", removed.Id, ResolveItemName(removed)));
     }
 
     private void ResetItems()
@@ -262,18 +454,23 @@ public class ControlsViewModel : ObservableObject
         TargetDataItems.Clear();
         SelectedItem = null;
         SelectedTargetItem = null;
-        SelectedDataGridItemText = "Таблица сброшена к начальным 8 демонстрационным строкам";
-        LogEvent("Основная таблица сброшена к 8 строкам, целевая таблица очищена");
+        SetInspectorMessage(() => L(
+            "Controls_Log_GridResetInspector",
+            "Таблица сброшена к начальным 8 демонстрационным строкам"));
+        LogLocalizedEvent(() => L(
+            "Controls_Log_GridReset",
+            "Основная таблица сброшена к 8 строкам, целевая таблица очищена"));
     }
 
     private void CopySelectedItem()
     {
         if (SelectedItem == null) return;
 
-        _copiedItem = SelectedItem.Clone();
+        var copied = SelectedItem.Clone();
+        _copiedItem = copied;
         try
         {
-            Clipboard.SetText($"#{_copiedItem.Id} {_copiedItem.Name} [{_copiedItem.Category}] - {_copiedItem.Status}");
+            Clipboard.SetText($"#{copied.Id} {copied.Name} [{copied.Category}] - {copied.Status}");
         }
         catch
         {
@@ -281,7 +478,7 @@ public class ControlsViewModel : ObservableObject
         }
 
         CommandManager.InvalidateRequerySuggested();
-        LogEvent($"Скопирована запись #{_copiedItem.Id}: '{_copiedItem.Name}'");
+        LogLocalizedEvent(() => Format("Controls_Log_RowCopied", copied.Id, ResolveItemName(copied)));
     }
 
     private void PasteCopiedItem()
@@ -294,7 +491,7 @@ public class ControlsViewModel : ObservableObject
 
         TargetDataItems.Add(pasted);
         SelectedTargetItem = pasted;
-        LogEvent($"Вставлена запись в целевую таблицу: #{pasted.Id} '{pasted.Name}'");
+        LogLocalizedEvent(() => Format("Controls_Log_RowPasted", pasted.Id, pasted.Name));
     }
 
     private void DeleteSelectedTargetItem()
@@ -304,7 +501,7 @@ public class ControlsViewModel : ObservableObject
         var removed = SelectedTargetItem;
         TargetDataItems.Remove(removed);
         SelectedTargetItem = TargetDataItems.FirstOrDefault();
-        LogEvent($"Удалена запись из целевой таблицы: #{removed.Id} '{removed.Name}'");
+        LogLocalizedEvent(() => Format("Controls_Log_TargetRowDeleted", removed.Id, ResolveItemName(removed)));
     }
 
     private void ToggleItemActive(object? parameter)
@@ -319,7 +516,14 @@ public class ControlsViewModel : ObservableObject
             UpdateSelectedItemInspector(item);
         }
 
-        LogEvent($"Статус активности записи #{item.Id}: {(item.IsActive ? "Активен" : "Неактивен")}");
+        int itemId = item.Id;
+        bool isActiveSnapshot = item.IsActive;
+        LogLocalizedEvent(() => Format(
+            "Controls_Log_ActiveToggled",
+            itemId,
+            isActiveSnapshot
+                ? L("Controls_VM_Active", "Активен")
+                : L("Controls_VM_Inactive", "Неактивен")));
     }
 
     private void SetProgress(object? parameter)
@@ -339,7 +543,8 @@ public class ControlsViewModel : ObservableObject
             ProgressValue = value;
         }
 
-        LogEvent($"Установлено значение прогресса: {ProgressValue:F0}%");
+        double progressSnapshot = ProgressValue;
+        LogLocalizedEvent(() => Format("Controls_Log_ProgressSet", progressSnapshot));
     }
 
     private void SetTreeExpansion(bool expand)
@@ -362,14 +567,18 @@ public class ControlsViewModel : ObservableObject
             ProjectNodes[0].IsExpanded = true;
         }
 
-        LogEvent(expand ? "Все узлы дерева развернуты" : "Все вложенные ветки дерева свернуты");
+        LogLocalizedEvent(() => expand
+            ? L("Controls_Log_TreeExpandAll", "Все узлы дерева развернуты")
+            : L("Controls_Log_TreeCollapseAll", "Все вложенные ветки дерева свернуты"));
     }
 
     private void SetSingleNodeExpansion(ProjectTreeNode? node, bool expand)
     {
         if (node == null) return;
         node.IsExpanded = expand;
-        LogEvent($"{(expand ? "Развернут" : "Свернут")} узел: '{node.Name}'");
+        LogLocalizedEvent(() => Format(
+            expand ? "Controls_Log_TreeNodeExpanded" : "Controls_Log_TreeNodeCollapsed",
+            node.Name));
     }
 
     private void CopyNodeName(object? parameter)
@@ -386,7 +595,7 @@ public class ControlsViewModel : ObservableObject
             // Игнорируем блокировку буфера обмена
         }
 
-        LogEvent($"Скопировано имя узла: '{node.Name}'");
+        LogLocalizedEvent(() => Format("Controls_Log_TreeNodeCopied", node.Name));
     }
 
     private void AttachTreeNodeListeners(IEnumerable<ProjectTreeNode> nodes)
@@ -409,14 +618,61 @@ public class ControlsViewModel : ObservableObject
         }
     }
 
+    private static string ResolveItemName(DataGridSampleItem item)
+    {
+        return string.IsNullOrEmpty(item.NameResourceKey)
+            ? item.Name
+            : L(item.NameResourceKey, item.Name);
+    }
+
+    private static string ResolveMenuParameter(string rawParam)
+    {
+        return string.IsNullOrEmpty(rawParam) ? rawParam : L(rawParam, rawParam);
+    }
+
+    private static string? ResolveStatusResourceKey(string statusText, StatusCategory? defaultCategory)
+    {
+        if (defaultCategory.HasValue)
+        {
+            return GetDefaultStatusKey(defaultCategory.Value);
+        }
+
+        foreach (var (key, fallback) in AllKnownStatusDefinitions)
+        {
+            if (string.Equals(L(key, fallback), statusText, StringComparison.OrdinalIgnoreCase))
+            {
+                return key;
+            }
+        }
+
+        return null;
+    }
+
+    private static string GetDefaultStatusKey(StatusCategory category) => category switch
+    {
+        StatusCategory.Success => "Controls_Status_Success",
+        StatusCategory.Error => "Controls_Status_SyncFailed",
+        StatusCategory.Accent => "Controls_Status_AccentTask",
+        StatusCategory.Info => "Controls_Status_InProgress",
+        StatusCategory.Primary => "Controls_Status_MainThread",
+        StatusCategory.Warning => "Controls_Status_PendingApproval",
+        _ => "Controls_Status_InProgress"
+    };
+
     private static string GetDefaultStatusText(StatusCategory category) => category switch
     {
-        StatusCategory.Success => "Успешно",
-        StatusCategory.Error => "Сбой синхронизации",
-        StatusCategory.Accent => "Акцентная задача",
-        StatusCategory.Info => "В обработке",
-        StatusCategory.Primary => "Основной поток",
-        StatusCategory.Warning => "Ожидание подтверждения",
-        _ => "В обработке"
+        StatusCategory.Success => L("Controls_Status_Success", "Успешно"),
+        StatusCategory.Error => L("Controls_Status_SyncFailed", "Сбой синхронизации"),
+        StatusCategory.Accent => L("Controls_Status_AccentTask", "Акцентная задача"),
+        StatusCategory.Info => L("Controls_Status_InProgress", "В обработке"),
+        StatusCategory.Primary => L("Controls_Status_MainThread", "Основной поток"),
+        StatusCategory.Warning => L("Controls_Status_PendingApproval", "Ожидание подтверждения"),
+        _ => L("Controls_Status_InProgress", "В обработке")
     };
+
+    private static string L(string key, string fallback) =>
+        LocalizationService.Instance.GetString(key, fallback);
+
+    private static string Format(string key, params object[] args) =>
+        LocalizationService.Instance.Format(key, args);
 }

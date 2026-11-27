@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Bindings_HeaderTitle">Datenbindung (Data Binding) &amp; Aktualisierungsmodi</sys:String>
+    <sys:String x:Key="Bindings_HeaderSubtitle">Interaktive Demonstration aller Binding.Mode- und UpdateSourceTrigger-Werte in WPF</sys:String>
+
+    <sys:String x:Key="Bindings_Section1Title">1. Bindungsmodi (Binding.Mode)</sys:String>
+    <sys:String x:Key="Bindings_Section1Description">Steuern Sie die Eigenschaft ModeSourceText über das ViewModel oder die Eingabefelder, um die Unterschiede in der Datenflussrichtung zu sehen.</sys:String>
+    <sys:String x:Key="Bindings_SourceLabel">ViewModel-Quelle (ModeSourceText):</sys:String>
+    <sys:String x:Key="Bindings_ChangeFromVmButton">Aus ViewModel ändern</sys:String>
+    <sys:String x:Key="Bindings_ResetButton">Zurücksetzen</sys:String>
+    <sys:String x:Key="Bindings_OneWayDescription">Nur Quelle → Ziel. Eingaben in dieses Feld ändern das ViewModel NICHT, aber die Schaltfläche „Aus ViewModel ändern“ aktualisiert es.</sys:String>
+    <sys:String x:Key="Bindings_TwoWayDescription">Bidirektionale Synchronisierung (Quelle ↔ Ziel). Änderungen im Feld aktualisieren sofort das ViewModel und alle gebundenen Elemente.</sys:String>
+    <sys:String x:Key="Bindings_OneTimeDescription">Einmaliges Laden bei der Initialisierung. Nach dem Erstellen des Tabs wird der Wert nie wieder vom ViewModel aktualisiert.</sys:String>
+    <sys:String x:Key="Bindings_OneWayToSourceDescription">Nur Ziel → Quelle. Das Feld startet leer, aber Eingaben übertragen Daten an das ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_ValueInViewModelLabel">Wert im ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_DefaultModeDescription">Hängt von der Zieleigenschaft ab: TextBox.Text verwendet standardmäßig TwoWay, TextBlock.Text hingegen OneWay.</sys:String>
+
+    <sys:String x:Key="Bindings_Section2Title">2. Quellen-Aktualisierungsauslöser (UpdateSourceTrigger)</sys:String>
+    <sys:String x:Key="Bindings_Section2Description">Legen fest, wann ein neuer Wert vom UI-Element zurück an die ViewModel-Eigenschaft gesendet wird.</sys:String>
+    <sys:String x:Key="Bindings_InViewModelLabel">Im ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_PropertyChangedDescription">Aktualisiert die Quelle sofort bei jedem Tastendruck.</sys:String>
+    <sys:String x:Key="Bindings_LostFocusDescription">Aktualisiert die Quelle erst bei Fokusverlust (Tab drücken oder woanders klicken).</sys:String>
+    <sys:String x:Key="Bindings_UpdateExplicitButton">Aktualisieren (UpdateSource)</sys:String>
+    <sys:String x:Key="Bindings_ExplicitDescription">Die Quelle wird nur bei explizitem Aufruf von BindingExpression.UpdateSource() aktualisiert.</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerDescription">Für TextBox.Text ist der Standardwert LostFocus (für die meisten anderen Eigenschaften PropertyChanged).</sys:String>
+
+    <sys:String x:Key="Bindings_InitialModeText">Anfangswert</sys:String>
+    <sys:String x:Key="Bindings_DefaultPropertyChangedText">Hier tippen...</sys:String>
+    <sys:String x:Key="Bindings_DefaultLostFocusText">Nach Eingabe Tab drücken</sys:String>
+    <sys:String x:Key="Bindings_DefaultExplicitText">Schaltfläche zum Aktualisieren klicken</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerText">Standardverhalten</sys:String>
+    <sys:String x:Key="Bindings_WaitingForChanges">Warten auf Änderungen...</sys:String>
+    <sys:String x:Key="Bindings_ChangedFromVmFormat">Aus ViewModel geändert #{0} ({1})</sys:String>
+    <sys:String x:Key="Bindings_PropertyUpdatedFormat">[{0}] Eigenschaft {1} aktualisiert → &quot;{2}&quot;</sys:String>
+</ResourceDictionary>

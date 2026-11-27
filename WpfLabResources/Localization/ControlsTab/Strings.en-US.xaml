@@ -1,0 +1,480 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ==================== PART 1: EXPANDER 1 (1.3.1.1 BUTTONS & TOGGLES) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp1_Title">1.3.1.1. Buttons, Pictograms, and Toggles</sys:String>
+    <sys:String x:Key="Controls_P1_Exp1_Subtitle">Standard buttons (all palette styles), pictograms, ToggleButton, CheckBox, and RadioButton</sys:String>
+    <sys:String x:Key="Controls_P1_Exp1_Badge">Buttons &amp; Toggles</sys:String>
+
+    <sys:String x:Key="Controls_P1_SolidButtons_Header">Standard buttons in all palette colors from sec. 1.2.2 (Solid / Filled with Hover effects):</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Primary_Tip">Primary button</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Accent_Tip">Accent button</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Success_Tip">Success action button</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Error_Tip">Destructive action button (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Info_Tip">Information button (Info)</sys:String>
+    <sys:String x:Key="Controls_P1_Btn_Disabled_Tip">Disabled button</sys:String>
+
+    <sys:String x:Key="Controls_P1_OutlinedButtons_Header">Outlined buttons (all theme palette colors):</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Primary_Tip">Outlined primary button</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Accent_Tip">Outlined accent button</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Success_Tip">Outlined success button</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Error_Tip">Outlined error button</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Info_Tip">Outlined info button</sys:String>
+    <sys:String x:Key="Controls_P1_BtnOut_Disabled_Tip">Disabled outlined button</sys:String>
+
+    <sys:String x:Key="Controls_P1_IconButtons_Header">Pictograms (Buttons with vector Path icons):</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Save">Save</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Save_Tip">Pictogram: Save (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Settings">Settings</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Settings_Tip">Pictogram: Settings (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Play">Play</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Play_Tip">Pictogram: Start (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Delete">Delete</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Delete_Tip">Pictogram: Delete (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Search">Search</sys:String>
+    <sys:String x:Key="Controls_P1_IconBtn_Search_Tip">Pictogram: Search (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_QuickActions_Header">Quick actions (Icon-only compact buttons in all theme colors):</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Save_Tip">Save file (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Settings_Tip">Open system settings (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Play_Tip">Start playback (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Delete_Tip">Delete selected item (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Quick_Search_Tip">Find in document (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Toggles_Header">Toggles (ToggleButton, CheckBox in all states, and RadioButton):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_ColTitle">Switches (ToggleButton):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_On">Active switch (ON)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Off">Inactive switch (OFF)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_DisabledOn">Locked (Disabled ON)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_DisabledOff">Locked (Disabled OFF)</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_ColorsHeader">Switch colors (sec. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Accent">Accent Switch</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Success">Success Switch</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Error">Error Switch</sys:String>
+    <sys:String x:Key="Controls_P1_Toggle_Info">Info Switch</sys:String>
+
+    <sys:String x:Key="Controls_P1_Check_ColTitle">Checkboxes (CheckBox states):</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Checked">Checked</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Unchecked">Unchecked</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Indeterminate">Indeterminate</sys:String>
+    <sys:String x:Key="Controls_P1_Check_DisabledChecked">Disabled checked</sys:String>
+    <sys:String x:Key="Controls_P1_Check_DisabledUnchecked">Disabled unchecked</sys:String>
+    <sys:String x:Key="Controls_P1_Check_ColorsHeader">Checkbox colors (sec. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Accent">Accent Checkbox</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Success">Success Checkbox</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Error">Error Checkbox</sys:String>
+    <sys:String x:Key="Controls_P1_Check_Info">Info Checkbox</sys:String>
+
+    <sys:String x:Key="Controls_P1_Radio_ColTitle">Radio buttons (RadioButtons):</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Primary">Primary mode (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Accent">Priority mode (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Success">Background process (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Error">Critical audit (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Info">Information log (Info)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_Disabled">Unavailable option (Disabled)</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_SubgroupHeader">Independent Radio subgroup:</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_ActiveStatus">Active status</sys:String>
+    <sys:String x:Key="Controls_P1_Radio_SleepStatus">Sleep status</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 2 (1.3.1.2 INPUTS & LISTS) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp2_Title">1.3.1.2. Input Fields and Lists</sys:String>
+    <sys:String x:Key="Controls_P1_Exp2_Subtitle">TextBox, PasswordBox, ComboBox, selectable ListBox, and RichTextBox with FlowDocument</sys:String>
+    <sys:String x:Key="Controls_P1_Exp2_Badge">Inputs &amp; Lists</sys:String>
+
+    <sys:String x:Key="Controls_P1_Inputs_Header">Input fields (TextBox and PasswordBox in all key states):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_NormalLabel">Standard text field (TextBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_NormalSample">Editable WPF text sample</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PlaceholderLabel">Text field with hint (Placeholder / Watermark):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PlaceholderHint">🔍 Enter a search query or filter...</sys:String>
+    <sys:String x:Key="Controls_P1_Input_ReadOnlyLabel">Read-only field (ReadOnly):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_SuccessLabel">Field with valid state indicator (Success State):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledLabel">Disabled field (Disabled):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledSample">System field is locked for editing</sys:String>
+    <sys:String x:Key="Controls_P1_Input_PasswordLabel">Password field (styled PasswordBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_DisabledPasswordLabel">Disabled password field (Disabled PasswordBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Input_ErrorLabel">Field with error indicator (Error State):</sys:String>
+
+    <sys:String x:Key="Controls_P1_Lists_Header">Selection lists (ComboBox and ListBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusLabel">Status dropdown (ComboBox across all palette 1.2.2 colors):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusPrimary">🔵 Main processing thread (Primary)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusAccent">🟣 Priority accent task (Accent)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusSuccess">🟢 Synchronized successfully (Success)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusError">🔴 Script execution error (Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_StatusInfo">🟡 Informational notification (Info)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Combo_RoleLabel">User role selector (ComboBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleAdmin">System Administrator (Full Access)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleDev">Lead WPF Developer</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleQa">Quality Assurance Engineer (QA)</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_RoleGuest">Guest Observer (Read-only)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Combo_DisabledLabel">Disabled dropdown (Disabled ComboBox):</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_DisabledItem">Locked configuration mode</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_InfoTitle">💡 ComboBox features in WPF:</sys:String>
+    <sys:String x:Key="Controls_P1_Combo_InfoDesc">Supports two-way SelectedItem binding, filtering via ICollectionView, UI virtualization, and custom DataTemplates.</sys:String>
+
+    <sys:String x:Key="Controls_P1_ListBox_Label">ListBox items (with selection support and badges across all 5 colors):</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item1Desc">Authentication and token module</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item2Desc">Style palette management service</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item3Desc">Background data sync gateway</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item4Desc">Exception and crash handler</sys:String>
+    <sys:String x:Key="Controls_P1_ListBox_Item5Desc">System metrics and log collector</sys:String>
+
+    <sys:String x:Key="Controls_P1_Rtb_Header">Rich text editor (RichTextBox with FlowDocument):</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_Title">WPF FlowDocument with rich multi-element formatting</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Part1">The</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Part2">control in WPF implements flow content formatting. It supports:</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Bold">bold text for key emphasis</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Italic">italic style for quotes and definitions</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_And">, as well as</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P1_Underline">underlined text fragments</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_P2_Prefix">Color representation of key design-system statuses (sec. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListTitle">Bulleted list of FlowDocument capabilities:</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem1">Crisp vector font rendering on high-DPI displays without distortion</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem2">Embedding UIElement controls (buttons, indicators, images) directly inline</sys:String>
+    <sys:String x:Key="Controls_P1_Rtb_ListItem3">Saving and loading in XAML, RTF, and plain text formats</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 3 (1.3.1.3 TYPOGRAPHY) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp3_Title">1.3.1.3. TextBlock and Label (Typography)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp3_Subtitle">Headings 1–3, body text and caption for TextBlock and Label, plus Target access keys</sys:String>
+    <sys:String x:Key="Controls_P1_Exp3_Badge">Typography</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_Header">Font hierarchy and typography styles: Headings 1–3, body text, and caption:</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_TextBlockColTitle">Element: TextBlock (Inline flow text)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_LabelColTitle">Element: Label (ContentControl with Target support)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H1">Heading 1 (H1, 24pt, Bold)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H2">Heading 2 (H2, 20pt, SemiBold)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_H3">Heading 3 (H3, 16pt, Medium)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_Body">Body text (14pt, Regular)</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_TextBlockBodyNote">Lightweight rendering without ContentControl overhead.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_LabelBodyNote">ContentControl with template, border, and padding support.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_Caption">Caption / Small text (11pt, Muted)</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_AccessKeyHeader">Label elements (with AccessKey mnemonics and Target binding):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_UsernameLabel">_Username (press Alt+U):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_UsernameHint">Pressing Alt+U automatically moves keyboard focus to this input field.</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_PasswordLabel">Account _password (press Alt+P):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_PasswordHint">Pressing Alt+P moves keyboard focus directly to the password box.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Typo_BadgesHeader">Styled Label badges (for every palette color from sec. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgePrimary">Primary: Main status</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeAccent">Accent: Priority highlight</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeSuccess">Success: Completed state</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeError">Error: Critical alert</sys:String>
+    <sys:String x:Key="Controls_P1_Typo_BadgeInfo">Info: Information marker</sys:String>
+
+    <!-- ==================== PART 1: EXPANDER 4 (1.3.1.7 TOOLTIPS) ==================== -->
+    <sys:String x:Key="Controls_P1_Exp4_Title">1.3.1.7. Tooltips (ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp4_Subtitle">Standard, custom rich icon/description tooltips, and status ToolTips (Success, Info, Warning, Error)</sys:String>
+    <sys:String x:Key="Controls_P1_Exp4_Badge">ToolTips</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_Intro">Hover the mouse cursor over any element below to display its tooltip:</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleTitle">1. Standard string tooltip</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleDesc">Plain text ToolTip without complex markup (ToolTip='...' attribute).</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimpleBtn">Hover here (Standard ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SimplePopup">This is a standard tooltip with plain text.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_CustomTitle">2. Custom formatted ToolTip</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomDesc">Rich layout featuring a vector icon, title, description, and keyboard shortcut.</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomBtn">Cloud Sync (Custom ToolTip)</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupTitle">Cloud Synchronization</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupDesc">Automatic backup of application state to secure cloud storage. All sessions are encrypted.</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_CustomPopupHotkey">Shortcut: Ctrl + Shift + S</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_StatusHeader">3. Status tooltips for key system indicators (sec. 1.2.2):</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessCard">Success</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessBtn">Ready</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessTitle">Operation Succeeded</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_SuccessDesc">All interface validation checks completed with zero issues.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_InfoCard">Info</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoBtn">Help</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoTitle">System Information</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_InfoDesc">Platform: WPF / .NET 8 / C#. Two-way data binding enabled.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_WarningCard">Warning</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningBtn">Warning</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningTitle">Warning</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_WarningDesc">Changing the font family will require restarting the application window.</sys:String>
+
+    <sys:String x:Key="Controls_P1_Tip_ErrorCard">Error</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorBtn">Network Failure</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorTitle">Network Failure</sys:String>
+    <sys:String x:Key="Controls_P1_Tip_ErrorDesc">Timeout contacting remote RPC server (error code 0x80072EE2).</sys:String>
+
+    <!-- ==================== PART 2: STATUS BAR ==================== -->
+    <sys:String x:Key="Controls_P2_EventsBadge">⚡ EVENTS</sys:String>
+    <sys:String x:Key="Controls_P2_EventLogLabel">Interaction log:</sys:String>
+    <sys:String x:Key="Controls_P2_Part2Active">Part 2 active</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.4 (TREEVIEW) ==================== -->
+    <sys:String x:Key="Controls_P2_Tree_Title">1.3.1.4. Hierarchical Data Tree (TreeView)</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Subtitle">Multi-level project structure, HierarchicalDataTemplate, type badges, and node selection</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Badge">File Catalog</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Desc">Hierarchical project structure tree: root solution, source code (.cs), UI markup (.xaml), styles and themes, resources and assets (.png, .ico), and configuration (.csproj, .json). Supports icons, typed badges, expanding/collapsing branches, node selection, and a right-click context menu.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_ExpandAll">📂 Expand all</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CollapseAll">📁 Collapse all</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxExpand">📂 Expand branch</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxCollapse">📁 Collapse branch</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CtxCopyName">📋 Copy node name</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_PropsTitle">Selected node properties</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_CurrentItem">Current item:</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_FeaturesTitle">WPF TreeView implementation highlights:</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature1">• HierarchicalDataTemplate: binds nested child collections (Children) to arbitrary depth.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature2">• Recursive binding: nodes support two-way binding for IsExpanded and IsSelected.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature3">• Context menu (RMB): expand/collapse branches and copy the node name to the clipboard.</sys:String>
+    <sys:String x:Key="Controls_P2_Tree_Feature4">• Styled containers: custom badges for each resource type (C#, XAML, media, configuration).</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.5 (DATAGRID) ==================== -->
+    <sys:String x:Key="Controls_P2_Grid_Title">1.3.1.5. Data Table (DataGrid)</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Subtitle">Columns (ID, name, category, status, date, checkbox), sorting, row styling, and badge palette</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Badge">Data Table</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_Desc">Full-featured data grid with styled column headers, alternating rows (AlternatingRowBackground), column sorting, active row highlight, color-coded status badges (Primary, Accent, Success, Error, Info, Warning), interactive activity checkboxes, and per-row context menus.</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnCopy">📋 Copy</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnPaste">📥 Paste</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnReset">🔄 Reset</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CountMain">Main:</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CountTarget">Target:</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_FieldName">Name</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldCategory">Category</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldStatus">Status</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldBadgeType">Badge type</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_FieldActive">Active</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnAdd">➕ Add</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnUpdate">✏️ Update</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnDelete">🗑️ Delete</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_MainTableTitle">Main table</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxCopyRow">📋 Copy row</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxToggleActive">🔄 Toggle active state</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_CtxDeleteRow">🗑️ Delete record</sys:String>
+
+    <sys:String x:Key="Controls_Col_Id">ID</sys:String>
+    <sys:String x:Key="Controls_Col_Name">Component Name</sys:String>
+    <sys:String x:Key="Controls_Col_Category">Category</sys:String>
+    <sys:String x:Key="Controls_Col_Status">Execution Status</sys:String>
+    <sys:String x:Key="Controls_Col_Date">Date &amp; Time</sys:String>
+    <sys:String x:Key="Controls_Col_Active">Active</sys:String>
+
+    <sys:String x:Key="Controls_P2_Grid_InspectorLabel">Row inspector:</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_TargetTableTitle">Target table (paste buffer)</sys:String>
+    <sys:String x:Key="Controls_P2_Grid_BtnDeleteTarget">🗑️ Remove from target</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.6 (PROGRESSBAR) ==================== -->
+    <sys:String x:Key="Controls_P2_Prog_Title">1.3.1.6. Progress Indicators (ProgressBar)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Subtitle">Determinate with numeric value, IsIndeterminate, and indicators in all theme colors</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Badge">Progress Indicators</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_Desc">Demonstration of ProgressBar types and states: an interactive determinate bar showing the current percentage, an animated indeterminate bar (IsIndeterminate=True) for background jobs, and both determinate and indeterminate rows across all theme palette colors (Primary, Accent, Success, Error, Info).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_DetTitle">Determinate indicator with numeric percentage display</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_CompletedFormat">{0:F0}% completed</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_DoneFormat">Completed: {0:F0}%</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SliderLabel">Value slider:</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_IndetTitle">Animated indeterminate indicator (IsIndeterminate=&quot;True&quot;)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_EnableAnim">Enable animation</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_IndetDesc">Used for asynchronous operations of unknown duration (downloading from a remote server, background database indexing).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_AllColorsTitle">Progress indicators in all application theme colors (sec. 1.2.2)</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_DetColHeader">Determinate indicators (% filled):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_PrimaryLabel">Primary (Main):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_AccentLabel">Accent (Highlight):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SuccessLabel">Success:</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_ErrorLabel">Error:</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_InfoLabel">Info:</sys:String>
+
+    <sys:String x:Key="Controls_P2_Prog_IndetColHeader">Indeterminate animated indicators:</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_PrimaryBg">Primary (Background):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_AccentBg">Accent (Background):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_SuccessBg">Success (Background):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_ErrorBg">Error (Background):</sys:String>
+    <sys:String x:Key="Controls_P2_Prog_InfoBg">Info (Background):</sys:String>
+
+    <!-- ==================== PART 2: EXPANDER 1.3.1.8 (MENU & CONTEXTMENU) ==================== -->
+    <sys:String x:Key="Controls_P2_Menu_Title">1.3.1.8. Main Menu and Context Menu (Menu &amp; ContextMenu)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Subtitle">Navigation, submenus, hotkeys, separators, and right-click context menus</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Badge">Menus &amp; Navigation</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_Desc">Complete main menu (Menu) with File, Edit, View, and Help menus, icons, submenus, separators, and keyboard shortcuts. Plus an interactive demo card with a right-click ContextMenu (copy, edit, delete).</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_File">📁 File</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileNew">📄 New</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileOpen">📂 Open...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileSave">💾 Save</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileSaveAs">💾 Save As...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileExportPdf">🖨️ Export to PDF...</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_FileExit">🚪 Exit</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_Edit">✏️ Edit</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditUndo">↩️ Undo</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditRedo">↪️ Redo</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditCut">✂️ Cut</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditCopy">📋 Copy</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditPaste">📥 Paste</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_EditSelectAll">☑️ Select All</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_View">👁️ View</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewZoom">🔍 Zoom</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewZoom100">100% (Default)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewTheme">🎨 Theme</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeDark">Dark (Dark Slate)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeLight">Light</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewThemeContrast">High Contrast</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccent">🌈 Color Accent</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentPrimary">🔵 Primary (Blue)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentAccent">🟣 Accent (Purple)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentSuccess">🟢 Success (Green)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentError">🔴 Error (Red)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewAccentInfo">🌐 Info (Cyan)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_ViewFullscreen">🖥️ Fullscreen mode</sys:String>
+
+    <sys:String x:Key="Controls_P2_Menu_Help">❓ Help</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpGuide">📖 User Guide</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpHotkeys">⌨️ Keyboard Shortcuts</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpDocs">🌐 WPF Documentation (.NET 8)</sys:String>
+    <sys:String x:Key="Controls_P2_Menu_HelpAbout">ℹ️ About WPF Lab 1</sys:String>
+
+    <sys:String x:Key="Controls_P2_Ctx_CopyRecord">📋 Copy record</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_EditParams">✏️ Edit parameters</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_Duplicate">📑 Duplicate entity</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_RefreshStatus">🔄 Refresh status</sys:String>
+    <sys:String x:Key="Controls_P2_Ctx_DeleteRecord">🗑️ Delete record</sys:String>
+
+    <sys:String x:Key="Controls_P2_CtxCard_Title">Catalog Item #NET-9021</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Badge">Right-click</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Desc">Interactive data object card. Right-click anywhere inside this area to open a context menu with copy, edit, and delete operations.</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Meta">Size: 1.4 MB • Access: Full</sys:String>
+    <sys:String x:Key="Controls_P2_CtxCard_Status">ContextMenu attached</sys:String>
+
+    <sys:String x:Key="Controls_P2_CtxInfo_Title">💡 ContextMenu features in WPF:</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item1">• FrameworkElement.ContextMenu lets you attach a context menu to any WPF markup element.</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item2">• Supports Separator items to group related actions (read / edit / delete).</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item3">• InputGestureText displays keyboard shortcuts (Ctrl+C, F2, Del).</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item4">• Context menus are also attached to DataGrid rows and TreeView nodes above!</sys:String>
+    <sys:String x:Key="Controls_P2_CtxInfo_Item5">• Clicking any menu item logs the action in the top interaction bar.</sys:String>
+
+    <!-- ==================== MENU ACTION LOG LABELS ==================== -->
+    <sys:String x:Key="Controls_MenuParam_FileNew">File → New</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileOpen">File → Open</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileSave">File → Save</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileSaveAs">File → Save As</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileExportPdf">File → Export to PDF</sys:String>
+    <sys:String x:Key="Controls_MenuParam_FileExit">File → Exit</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditUndo">Edit → Undo</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditRedo">Edit → Redo</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditCut">Edit → Cut</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditCopy">Edit → Copy</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditPaste">Edit → Paste</sys:String>
+    <sys:String x:Key="Controls_MenuParam_EditSelectAll">Edit → Select All</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom75">View → Zoom 75%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom100">View → Zoom 100%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom125">View → Zoom 125%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewZoom150">View → Zoom 150%</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeDark">View → Theme: Dark</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeLight">View → Theme: Light</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewThemeContrast">View → Theme: High Contrast</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentPrimary">View → Accent: Primary</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentAccent">View → Accent: Accent</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentSuccess">View → Accent: Success</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentError">View → Accent: Error</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewAccentInfo">View → Accent: Info</sys:String>
+    <sys:String x:Key="Controls_MenuParam_ViewFullscreen">View → Fullscreen mode</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpGuide">Help → User Guide</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpHotkeys">Help → Keyboard Shortcuts</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpDocs">Help → WPF Documentation</sys:String>
+    <sys:String x:Key="Controls_MenuParam_HelpAbout">Help → About</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxCopy">ContextMenu → Copy record</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxEdit">ContextMenu → Edit parameters</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxDuplicate">ContextMenu → Duplicate entity</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxRefresh">ContextMenu → Refresh status</sys:String>
+    <sys:String x:Key="Controls_MenuParam_CtxDelete">ContextMenu → Delete record</sys:String>
+
+    <!-- ==================== VIEWMODEL RUNTIME & LOG STRINGS ==================== -->
+    <sys:String x:Key="Controls_VM_EventLogInitial">Ready • Perform an action in the menu, table, or tree to log an event</sys:String>
+    <sys:String x:Key="Controls_VM_TreeInitial">WpfLabApp (Solution) — Root .NET 8 Project</sys:String>
+    <sys:String x:Key="Controls_VM_GridSelectHint">Select a row in the table above to view detailed information</sys:String>
+    <sys:String x:Key="Controls_VM_InspectorFormat">[#{0}] {1} | Category: {2} | Status: {3} | Active: {4}</sys:String>
+    <sys:String x:Key="Controls_VM_Yes">Yes</sys:String>
+    <sys:String x:Key="Controls_VM_No">No</sys:String>
+    <sys:String x:Key="Controls_VM_Active">Active</sys:String>
+    <sys:String x:Key="Controls_VM_Inactive">Inactive</sys:String>
+    <sys:String x:Key="Controls_VM_DefaultTaskName">New Service Task #{0}</sys:String>
+    <sys:String x:Key="Controls_VM_DefaultCategory">Processing Queue</sys:String>
+
+    <sys:String x:Key="Controls_Status_Success">Succeeded</sys:String>
+    <sys:String x:Key="Controls_Status_InProgress">In Progress</sys:String>
+    <sys:String x:Key="Controls_Status_MainThread">Main Thread</sys:String>
+    <sys:String x:Key="Controls_Status_AccentTask">Priority Task</sys:String>
+    <sys:String x:Key="Controls_Status_PendingApproval">Pending Approval</sys:String>
+    <sys:String x:Key="Controls_Status_SyncFailed">Sync Failed</sys:String>
+    <sys:String x:Key="Controls_Status_ChecksumFailed">Checksum Mismatch</sys:String>
+
+    <sys:String x:Key="Controls_Log_TreeNodeSelected">Selected tree node: '{0}' ({1})</sys:String>
+    <sys:String x:Key="Controls_Log_GridRowSelected">Selected table row: #{0} {1} [{2}]</sys:String>
+    <sys:String x:Key="Controls_Log_MenuAction">Executed menu action: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_RowAdded">Added new record #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_RowUpdated">Updated record #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_RowDeletedInspector">Record #{0} was deleted from the table</sys:String>
+    <sys:String x:Key="Controls_Log_RowDeleted">Deleted record #{0} - '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_GridResetInspector">Table reset to the initial 8 sample rows</sys:String>
+    <sys:String x:Key="Controls_Log_GridReset">Main table reset to 8 rows, target table cleared</sys:String>
+    <sys:String x:Key="Controls_Log_RowCopied">Copied record #{0}: '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_RowPasted">Pasted record into target table: #{0} '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_TargetRowDeleted">Deleted record from target table: #{0} '{1}'</sys:String>
+    <sys:String x:Key="Controls_Log_ActiveToggled">Activity status for record #{0}: {1}</sys:String>
+    <sys:String x:Key="Controls_Log_ProgressSet">Progress value set to: {0:F0}%</sys:String>
+    <sys:String x:Key="Controls_Log_TreeExpandAll">All tree nodes expanded</sys:String>
+    <sys:String x:Key="Controls_Log_TreeCollapseAll">All nested tree branches collapsed</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeExpanded">Expanded node: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeCollapsed">Collapsed node: '{0}'</sys:String>
+    <sys:String x:Key="Controls_Log_TreeNodeCopied">Copied node name: '{0}'</sys:String>
+
+    <!-- ==================== SAMPLE TREE & DATAGRID DATA ==================== -->
+    <sys:String x:Key="Controls_Tree_RootName">WpfLabApp (Solution)</sys:String>
+    <sys:String x:Key="Controls_Tree_RootInfo">Root .NET 8 Project</sys:String>
+    <sys:String x:Key="Controls_Tree_SrcName">Source Code (.cs)</sys:String>
+    <sys:String x:Key="Controls_Tree_SrcInfo">5 C# files</sys:String>
+    <sys:String x:Key="Controls_Tree_AppCsInfo">Entry point &amp; initialization</sys:String>
+    <sys:String x:Key="Controls_Tree_MainWinCsInfo">Navigation logic</sys:String>
+    <sys:String x:Key="Controls_Tree_ModelsInfo">Data models</sys:String>
+    <sys:String x:Key="Controls_Tree_DataModelsInfo">Node and record classes</sys:String>
+    <sys:String x:Key="Controls_Tree_ViewsInfo">View code-behind</sys:String>
+    <sys:String x:Key="Controls_Tree_P1CsInfo">Part 1 events</sys:String>
+    <sys:String x:Key="Controls_Tree_P2CsInfo">Part 2 events</sys:String>
+    <sys:String x:Key="Controls_Tree_XamlName">Markup (.xaml)</sys:String>
+    <sys:String x:Key="Controls_Tree_XamlInfo">WPF user interface</sys:String>
+    <sys:String x:Key="Controls_Tree_AppXamlInfo">Application style dictionary</sys:String>
+    <sys:String x:Key="Controls_Tree_MainWinXamlInfo">Window shell &amp; tabs</sys:String>
+    <sys:String x:Key="Controls_Tree_P1XamlInfo">Basic UI controls</sys:String>
+    <sys:String x:Key="Controls_Tree_P2XamlInfo">Tree, grid, progress, menu</sys:String>
+    <sys:String x:Key="Controls_Tree_StylesName">Styles &amp; Themes</sys:String>
+    <sys:String x:Key="Controls_Tree_StylesXamlInfo">Color scheme &amp; styles</sys:String>
+    <sys:String x:Key="Controls_Tree_ResName">Resources (.png, .ico)</sys:String>
+    <sys:String x:Key="Controls_Tree_ResInfo">Media &amp; assets</sys:String>
+    <sys:String x:Key="Controls_Tree_LogoInfo">Application logo (48 KB)</sys:String>
+    <sys:String x:Key="Controls_Tree_FaviconInfo">Window icon (16 KB)</sys:String>
+    <sys:String x:Key="Controls_Tree_FontInfo">UI typeface</sys:String>
+    <sys:String x:Key="Controls_Tree_ConfigName">Configuration</sys:String>
+    <sys:String x:Key="Controls_Tree_ConfigInfo">Build parameters</sys:String>
+    <sys:String x:Key="Controls_Tree_CsprojInfo">MSBuild project configuration</sys:String>
+    <sys:String x:Key="Controls_Tree_AppSettingsInfo">Environment settings</sys:String>
+
+    <sys:String x:Key="Controls_Sample_101_Name">OAuth 2.0 Authorization Module</sys:String>
+    <sys:String x:Key="Controls_Sample_101_Cat">Security</sys:String>
+    <sys:String x:Key="Controls_Sample_102_Name">TCP/IP Network Packet Parser</sys:String>
+    <sys:String x:Key="Controls_Sample_102_Cat">Networking</sys:String>
+    <sys:String x:Key="Controls_Sample_103_Name">GraphQL Gateway API Integration</sys:String>
+    <sys:String x:Key="Controls_Sample_103_Cat">Integration</sys:String>
+    <sys:String x:Key="Controls_Sample_104_Name">DirectX 12 Shader Compiler</sys:String>
+    <sys:String x:Key="Controls_Sample_104_Cat">Rendering</sys:String>
+    <sys:String x:Key="Controls_Sample_105_Name">Message Queue Service Core</sys:String>
+    <sys:String x:Key="Controls_Sample_105_Cat">Infrastructure</sys:String>
+    <sys:String x:Key="Controls_Sample_106_Name">Redis Cluster Cache Provider</sys:String>
+    <sys:String x:Key="Controls_Sample_106_Cat">Database</sys:String>
+    <sys:String x:Key="Controls_Sample_107_Name">Analytics PDF Report Generator</sys:String>
+    <sys:String x:Key="Controls_Sample_107_Cat">Documents</sys:String>
+    <sys:String x:Key="Controls_Sample_108_Name">Background Storage Backup Service</sys:String>
+    <sys:String x:Key="Controls_Sample_108_Cat">Backup</sys:String>
+
+</ResourceDictionary>

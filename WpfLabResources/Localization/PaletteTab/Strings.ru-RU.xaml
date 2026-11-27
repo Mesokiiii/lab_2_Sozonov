@@ -1,0 +1,184 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Section 1.2.1: Theme & Header -->
+    <sys:String x:Key="Palette_Sec1_Title">1.2.1. Наименование текущей темы приложения</sys:String>
+    <sys:String x:Key="Palette_Sec1_Badge">Активная дизайн-система</sys:String>
+    <sys:String x:Key="Palette_Sec1_ModeLabel">Режим:</sys:String>
+    <sys:String x:Key="Palette_Sec1_ModeValue">Slate Dark (WCAG AA)</sys:String>
+    <sys:String x:Key="Palette_Sec1_PaletteLabel">Палитра:</sys:String>
+    <sys:String x:Key="Palette_Sec1_PaletteValue">5 категорий • 50 оттенков</sys:String>
+    <sys:String x:Key="Palette_Sec1_ClipboardActive">Буфер обмена активен</sys:String>
+    <sys:String x:Key="Palette_Theme_Name">Современная тёмная палитра (Modern Slate &amp; Violet Accent)</sys:String>
+    <sys:String x:Key="Palette_Theme_Description">Сбалансированная высококонтрастная тёмная дизайн-система на базе палитр Slate и Material/Tailwind с 10 градуированными оттенками на каждую цветовую категорию.</sys:String>
+
+    <!-- Section 1.2.2: Grouped Key Colors -->
+    <sys:String x:Key="Palette_Sec2_Title">1.2.2. Ключевые сгруппированные цвета интерфейса</sys:String>
+    <sys:String x:Key="Palette_Sec2_Subtitle">(Основной, акцентный и индикаторные цвета)</sys:String>
+
+    <sys:String x:Key="Palette_Card_Primary_Header">Основной цвет (Primary)</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_HeaderSub">• Синий Royal</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Title">Primary (Синий Royal)</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Tag">Главный CTA</sys:String>
+    <sys:String x:Key="Palette_Card_Primary_Role">Роль: Основной цвет приложения. Применяется для активных вкладок, главных кнопок действий, рамок фокуса ввода и брендовых заголовков.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Accent_Header">Акцентный цвет (Accent)</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_HeaderSub">• Фиолетовый Indigo/Violet</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Title">Accent (Фиолетовый Indigo/Violet)</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Tag">Акценты &amp; Теги</sys:String>
+    <sys:String x:Key="Palette_Card_Accent_Role">Роль: Акцентный цвет для вторичных интерактивных элементов, бейджей категорий, переключателей, декоративных градиентов и тегов.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Indicators_Header">Индикаторные цвета состояния (Indicator Colors)</sys:String>
+    <sys:String x:Key="Palette_Card_Indicators_HeaderSub">• Успех (Success), Ошибка (Error), Информация (Info)</sys:String>
+
+    <sys:String x:Key="Palette_Card_Success_Title">Успех (Success)</sys:String>
+    <sys:String x:Key="Palette_Card_Success_Sub">Изумрудный Green</sys:String>
+    <sys:String x:Key="Palette_Card_Success_Role">Роль: Подтверждение действий, валидные поля формы, положительный статус выполнения и бейджи готовности.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Error_Title">Ошибка (Error)</sys:String>
+    <sys:String x:Key="Palette_Card_Error_Sub">Красный Rose</sys:String>
+    <sys:String x:Key="Palette_Card_Error_Role">Роль: Критические предупреждения, ошибки валидации, деструктивные действия (удаление) и аварийные алерты.</sys:String>
+
+    <sys:String x:Key="Palette_Card_Info_Title">Информация (Info)</sys:String>
+    <sys:String x:Key="Palette_Card_Info_Sub">Голубой Cyan</sys:String>
+    <sys:String x:Key="Palette_Card_Info_Role">Роль: Информационные сообщения, всплывающие подсказки (тултипы), справочные карточки и системные уведомления.</sys:String>
+
+    <sys:String x:Key="Palette_Btn_CopyHex">Копировать HEX</sys:String>
+    <sys:String x:Key="Palette_Btn_CopyRgb">Копировать RGB</sys:String>
+
+    <!-- Section 1.2.3: Shade Tables & Tabs -->
+    <sys:String x:Key="Palette_Sec3_Title">1.2.3. Таблицы палитры оттенков (10 градаций яркости)</sys:String>
+    <sys:String x:Key="Palette_Sec3_ColumnsHint">Образец • Наименование • HEX • RGB • Роль</sys:String>
+
+    <sys:String x:Key="Palette_Tab_Primary">1. Primary (Основной)</sys:String>
+    <sys:String x:Key="Palette_Tab_Accent">2. Accent (Акцентный)</sys:String>
+    <sys:String x:Key="Palette_Tab_Success">3. Success (Успех)</sys:String>
+    <sys:String x:Key="Palette_Tab_Error">4. Error (Ошибка)</sys:String>
+    <sys:String x:Key="Palette_Tab_Info">5. Info (Информация)</sys:String>
+    <sys:String x:Key="Palette_Tab_AllTables">Все 5 таблиц вместе</sys:String>
+
+    <sys:String x:Key="Palette_Ramp_Primary">Шкала яркости Primary (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Accent">Шкала яркости Accent (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Success">Шкала яркости Success (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Error">Шкала яркости Error (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Info">Шкала яркости Info (50 - 900)</sys:String>
+    <sys:String x:Key="Palette_Ramp_Hint">Нажмите на оттенок для быстрой инспекции</sys:String>
+
+    <sys:String x:Key="Palette_Col_Swatch">Образец цвета</sys:String>
+    <sys:String x:Key="Palette_Col_ShadeName">Наименование оттенка</sys:String>
+    <sys:String x:Key="Palette_Col_NameShort">Наименование</sys:String>
+    <sys:String x:Key="Palette_Col_Hex">HEX-код</sys:String>
+    <sys:String x:Key="Palette_Col_Rgb">RGB-код</sys:String>
+    <sys:String x:Key="Palette_Col_RoleFull">Рекомендуемая роль в интерфейсе</sys:String>
+    <sys:String x:Key="Palette_Col_RoleShort">Рекомендуемая роль</sys:String>
+
+    <sys:String x:Key="Palette_AllTable_Primary">Таблица 1. Оттенки основного цвета (Primary)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Accent">Таблица 2. Оттенки акцентного цвета (Accent)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Success">Таблица 3. Оттенки индикатора успеха (Success)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Error">Таблица 4. Оттенки индикатора ошибки (Error)</sys:String>
+    <sys:String x:Key="Palette_AllTable_Info">Таблица 5. Оттенки индикатора информации (Info)</sys:String>
+
+    <!-- Live Shade Inspector -->
+    <sys:String x:Key="Palette_Inspector_Title">Инспектор выбранного оттенка:</sys:String>
+    <sys:String x:Key="Palette_Inspector_GroupLabel">Группа:</sys:String>
+    <sys:String x:Key="Palette_Inspector_DesignRoleFormat">Роль в дизайне: {0}</sys:String>
+    <sys:String x:Key="Palette_Inspector_ButtonExample">Пример UI кнопки:</sys:String>
+    <sys:String x:Key="Palette_Inspector_ActionButton">Кнопка действия</sys:String>
+    <sys:String x:Key="Palette_Inspector_ReadabilityTest">Тест читаемости текста:</sys:String>
+    <sys:String x:Key="Palette_Inspector_WhiteText">Белый текст (White)</sys:String>
+    <sys:String x:Key="Palette_Inspector_DarkText">Тёмный текст (Slate)</sys:String>
+    <sys:String x:Key="Palette_Inspector_Version">WPF Color Swatch Inspector v1.2</sys:String>
+
+    <!-- Status & Notifications -->
+    <sys:String x:Key="Palette_Status_Initial">Нажмите на любой оттенок в таблице или карточке для инспекции и копирования</sys:String>
+    <sys:String x:Key="Palette_Status_SelectedShade">Выбран оттенок: {0} ({1})</sys:String>
+    <sys:String x:Key="Palette_Status_HexCopied">HEX-код {0} скопирован в буфер обмена!</sys:String>
+    <sys:String x:Key="Palette_Status_RgbCopied">RGB-код {0} скопирован в буфер обмена!</sys:String>
+    <sys:String x:Key="Palette_Clipboard_HexLabel">HEX-код</sys:String>
+    <sys:String x:Key="Palette_Clipboard_RgbLabel">RGB-код</sys:String>
+
+    <!-- Shade Base Suffix & Group Metadata -->
+    <sys:String x:Key="Palette_Shade_BaseFormat">{0} 500 (Базовый)</sys:String>
+
+    <sys:String x:Key="Palette_Group_Primary_Name">Основной цвет (Primary)</sys:String>
+    <sys:String x:Key="Palette_Group_Primary_Subtitle">Синий Royal</sys:String>
+    <sys:String x:Key="Palette_Group_Primary_Role">Основной цвет интерфейса: активные вкладки, главные кнопки (CTA), фокус ввода и выделения</sys:String>
+
+    <sys:String x:Key="Palette_Group_Accent_Name">Акцентный цвет (Accent)</sys:String>
+    <sys:String x:Key="Palette_Group_Accent_Subtitle">Фиолетовый Indigo/Violet</sys:String>
+    <sys:String x:Key="Palette_Group_Accent_Role">Акцентный цвет: второстепенные интерактивные элементы, бейджи, теги и декоративные градиенты</sys:String>
+
+    <sys:String x:Key="Palette_Group_Success_Name">Успех (Success)</sys:String>
+    <sys:String x:Key="Palette_Group_Success_Subtitle">Изумрудный Green</sys:String>
+    <sys:String x:Key="Palette_Group_Success_Role">Индикатор успешных действий: подтверждение операций, валидный ввод, успешный статус</sys:String>
+
+    <sys:String x:Key="Palette_Group_Error_Name">Ошибка (Error)</sys:String>
+    <sys:String x:Key="Palette_Group_Error_Subtitle">Красный Rose</sys:String>
+    <sys:String x:Key="Palette_Group_Error_Role">Индикатор ошибок: некорректный ввод данных, сбои, деструктивные действия (удаление/отмена)</sys:String>
+
+    <sys:String x:Key="Palette_Group_Info_Name">Информация (Info)</sys:String>
+    <sys:String x:Key="Palette_Group_Info_Subtitle">Голубой Cyan</sys:String>
+    <sys:String x:Key="Palette_Group_Info_Role">Информационный индикатор: подсказки, справочная информация, системные уведомления</sys:String>
+
+    <!-- Primary Shades -->
+    <sys:String x:Key="Palette_Shade_Primary_50">Сверхсветлый фон, подсветка строк таблицы при наведении</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_100">Фон выделенных элементов в светлых контейнерах, мягкие бейджи</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_200">Вспомогательные границы и разделители активных секций</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_300">Светлые синие иконки, индикаторы состояния hover</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_400">Рамка фокуса ввода в тёмной теме, вторичные кнопки</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_500">Ключевой брендовый цвет приложения (активные кнопки, выделение)</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_600">Состояние наведения (hover) для основных кнопок и вкладок</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_700">Состояние нажатия (pressed / active) основных элементов</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_800">Глубокие подложки контейнеров и карточек в тёмном режиме</sys:String>
+    <sys:String x:Key="Palette_Shade_Primary_900">Тёмно-синий фон панелей навигации и акцентных блоков</sys:String>
+
+    <!-- Accent Shades -->
+    <sys:String x:Key="Palette_Shade_Accent_50">Сверхсветлое фиолетовое свечение, фон подсказок</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_100">Подложка информационных тегов и чипов фиолетовой группы</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_200">Границы и разделители акцентных карточек</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_300">Вспомогательный акцентный текст, иконки в тёмной теме</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_400">Иконки и переключатели в тёмной теме, лёгкие акценты</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_500">Ключевой акцентный цвет (второстепенные кнопки, чипы)</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_600">Состояние наведения (hover) для акцентных кнопок</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_700">Состояние нажатия (pressed) акцентных элементов</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_800">Тёмный акцентный фон баннеров и карточек</sys:String>
+    <sys:String x:Key="Palette_Shade_Accent_900">Глубокая фиолетовая подложка с максимальным контрастом</sys:String>
+
+    <!-- Success Shades -->
+    <sys:String x:Key="Palette_Shade_Success_50">Фон оповещений об успешном завершении операции</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_100">Подложка бейджей «Готово / Успешно» в интерфейсе</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_200">Граница карточек успешного завершения</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_300">Индикатор заполнения полосы прогресса (светлая фаза)</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_400">Иконки валидности и успеха на тёмном фоне</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_500">Ключевой индикатор успеха и валидности в приложении</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_600">Наведение (hover) на кнопки подтверждения и согласия</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_700">Нажатие (pressed) на кнопки подтверждения</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_800">Тёмный фон плашек успешного выполнения</sys:String>
+    <sys:String x:Key="Palette_Shade_Success_900">Глубокая изумрудная рамка для карточек статуса</sys:String>
+
+    <!-- Error Shades -->
+    <sys:String x:Key="Palette_Shade_Error_50">Фон критических алертов и сообщений об ошибках</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_100">Подложка бейджей ошибок валидации формы</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_200">Рамка некорректно заполненных текстовых полей</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_300">Текст ошибок в светлой теме, вторичные иконки</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_400">Текст ошибок валидации на тёмном фоне интерфейса</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_500">Ключевой индикатор ошибок и опасных действий (кнопка «Удалить»)</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_600">Наведение (hover) на деструктивные кнопки</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_700">Нажатие (pressed) деструктивных кнопок</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_800">Тёмный фон диалогов подтверждения удаления</sys:String>
+    <sys:String x:Key="Palette_Shade_Error_900">Глубокая красная подложка аварийных предупреждений</sys:String>
+
+    <!-- Info Shades -->
+    <sys:String x:Key="Palette_Shade_Info_50">Фон справочных баннеров и обучающих карточек</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_100">Подложка информационных бейджей и тегов версии</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_200">Граница информационных диалоговых панелей</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_300">Светлые бирюзовые иконки справки и помощи</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_400">Информационный текст ссылок и сносок в тёмной теме</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_500">Ключевой информационный цвет в системе уведомлений</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_600">Наведение (hover) на информационные кнопки и ссылки</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_700">Нажатие (pressed) на информационные элементы</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_800">Тёмный фон тултипов и всплывающих подсказок</sys:String>
+    <sys:String x:Key="Palette_Shade_Info_900">Глубокая бирюзовая подложка статусных панелей</sys:String>
+
+</ResourceDictionary>

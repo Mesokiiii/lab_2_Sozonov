@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Main_SectionBadge">SECTION 1.1</sys:String>
+    <sys:String x:Key="Main_HeaderTitle">General Configuration &amp; Appearance</sys:String>
+    <sys:String x:Key="Main_HeaderSubtitle">Configure visual style, regional settings, and interface typography</sys:String>
+    <sys:String x:Key="Main_StatusBadge">WPF Data Binding Active</sys:String>
+
+    <sys:String x:Key="Main_GroupPersonalization">Personalization / Appearance</sys:String>
+    <sys:String x:Key="Main_ThemeLabel">Application Theme</sys:String>
+    <sys:String x:Key="Main_ThemeDescription">Select a color palette for visual interface elements</sys:String>
+    <sys:String x:Key="Main_ThemeDark">Dark (Dark Slate)</sys:String>
+    <sys:String x:Key="Main_ThemeLight">Light (Modern Light)</sys:String>
+    <sys:String x:Key="Main_ThemeCyberpunk">Cyberpunk (Neon)</sys:String>
+    <sys:String x:Key="Main_ThemeSystem">System</sys:String>
+
+    <sys:String x:Key="Main_LanguageLabel">Interface Language (Localization)</sys:String>
+    <sys:String x:Key="Main_LanguageDescription">Select a regional language pack to localize interface labels</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">Theme selection demonstrates WPF ComboBox behavior, while switching the language dynamically translates the entire application interface on the fly via ResourceDictionaries.</sys:String>
+
+    <sys:String x:Key="Main_GroupFonts">Font Settings</sys:String>
+    <sys:String x:Key="Main_FontFamilyLabel">Font Family</sys:String>
+    <sys:String x:Key="Main_FontFamilyDescription">Choose a typeface from the list of standard system fonts</sys:String>
+    <sys:String x:Key="Main_FontSizeLabel">Application Font Size</sys:String>
+    <sys:String x:Key="Main_FontSizeDescription">Range from 10 to 28 pt, step 1, tick marks every 2 pt</sys:String>
+    <sys:String x:Key="Main_QuickSelectLabel">Quick select:</sys:String>
+    <sys:String x:Key="Main_PresetDefaultSize">14 pt (Default)</sys:String>
+    <sys:String x:Key="Main_BoldCheckBox">Bold</sys:String>
+    <sys:String x:Key="Main_ItalicCheckBox">Italic</sys:String>
+
+    <sys:String x:Key="Main_LiveBadge">LIVE</sys:String>
+    <sys:String x:Key="Main_LivePreviewHeader">Interactive Typography Preview</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedFont">Selected Font (1.1.2.1):</sys:String>
+    <sys:String x:Key="Main_PreviewCurrentSize">Current Font Size (1.1.2.2):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedTheme">Application Theme (1.1.1.1):</sys:String>
+    <sys:String x:Key="Main_PreviewSelectedLanguage">Interface Language (1.1.1.2):</sys:String>
+    <sys:String x:Key="Main_PreviewHeading">WPF Typeface Showcase</sys:String>
+    <sys:String x:Key="Main_PreviewRussianPangramLabel">Russian Pangram:</sys:String>
+    <sys:String x:Key="Main_PreviewEnglishPangramLabel">English Pangram:</sys:String>
+    <sys:String x:Key="Main_PreviewNumeralsLabel">Numerals &amp; Symbols:</sys:String>
+    <sys:String x:Key="Main_PreviewCustomTextLabel">Test Custom Text:</sys:String>
+    <sys:String x:Key="Main_CustomPreviewDefault">The quick brown fox jumps over the lazy dog. 1234567890!@#$%^&amp;*()</sys:String>
+    <sys:String x:Key="Main_PreviewControlsLabel">Preview in Buttons &amp; Controls:</sys:String>
+    <sys:String x:Key="Main_PreviewPrimaryButton">Sample Button</sys:String>
+    <sys:String x:Key="Main_PreviewSecondaryButton">Secondary Action</sys:String>
+</ResourceDictionary>

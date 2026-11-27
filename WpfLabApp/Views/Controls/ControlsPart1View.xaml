@@ -514,105 +514,105 @@
                         <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource PrimaryBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.1. Кнопки, пиктограммы и переключатели" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Обычные кнопки (все стили палитры), пиктограммы, ToggleButton, CheckBox и RadioButton" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="Кнопки и переключатели" FontSize="11" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Badge}" FontSize="11" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- 1. Solid Buttons across all palette colors from 1.2.2 -->
-                <TextBlock Text="Обычные кнопки во всех цветовых отображениях из п. 1.2.2 (Solid / Залитые с Hover-эффектами):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_SolidButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                 <WrapPanel Margin="0,0,0,16">
-                    <Button Content="Primary" Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="Основная кнопка (Primary)"/>
-                    <Button Content="Accent" Style="{StaticResource BtnAccent}" Margin="0,0,10,8" ToolTip="Акцентная кнопка (Accent)"/>
-                    <Button Content="Success" Style="{StaticResource BtnSuccess}" Margin="0,0,10,8" ToolTip="Кнопка успешного действия (Success)"/>
-                    <Button Content="Error" Style="{StaticResource BtnError}" Margin="0,0,10,8" ToolTip="Кнопка деструктивного действия (Error)"/>
-                    <Button Content="Info" Style="{StaticResource BtnInfo}" Margin="0,0,10,8" ToolTip="Информационная кнопка (Info)"/>
-                    <Button Content="Disabled" Style="{StaticResource BtnPrimary}" IsEnabled="False" Margin="0,0,10,8" ToolTip="Отключенная кнопка"/>
+                    <Button Content="Primary" Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Primary_Tip}"/>
+                    <Button Content="Accent" Style="{StaticResource BtnAccent}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Accent_Tip}"/>
+                    <Button Content="Success" Style="{StaticResource BtnSuccess}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Success_Tip}"/>
+                    <Button Content="Error" Style="{StaticResource BtnError}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Error_Tip}"/>
+                    <Button Content="Info" Style="{StaticResource BtnInfo}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Info_Tip}"/>
+                    <Button Content="Disabled" Style="{StaticResource BtnPrimary}" IsEnabled="False" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Disabled_Tip}"/>
                 </WrapPanel>
 
                 <!-- 2. Outlined Buttons across all palette colors from 1.2.2 -->
-                <TextBlock Text="Контурные кнопки (Outlined во всех цветах палитры темы):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_OutlinedButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel Margin="0,0,0,16">
-                    <Button Content="Outlined Primary" Style="{StaticResource BtnOutlinedPrimary}" Margin="0,0,10,8" ToolTip="Контурная основная кнопка"/>
-                    <Button Content="Outlined Accent" Style="{StaticResource BtnOutlinedAccent}" Margin="0,0,10,8" ToolTip="Контурная акцентная кнопка"/>
-                    <Button Content="Outlined Success" Style="{StaticResource BtnOutlinedSuccess}" Margin="0,0,10,8" ToolTip="Контурная кнопка успеха"/>
-                    <Button Content="Outlined Error" Style="{StaticResource BtnOutlinedError}" Margin="0,0,10,8" ToolTip="Контурная кнопка ошибки"/>
-                    <Button Content="Outlined Info" Style="{StaticResource BtnOutlinedInfo}" Margin="0,0,10,8" ToolTip="Контурная инфо кнопка"/>
-                    <Button Content="Outlined Disabled" Style="{StaticResource BtnOutlinedPrimary}" IsEnabled="False" Margin="0,0,10,8" ToolTip="Отключенная контурная кнопка"/>
+                    <Button Content="Outlined Primary" Style="{StaticResource BtnOutlinedPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Primary_Tip}"/>
+                    <Button Content="Outlined Accent" Style="{StaticResource BtnOutlinedAccent}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Accent_Tip}"/>
+                    <Button Content="Outlined Success" Style="{StaticResource BtnOutlinedSuccess}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Success_Tip}"/>
+                    <Button Content="Outlined Error" Style="{StaticResource BtnOutlinedError}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Error_Tip}"/>
+                    <Button Content="Outlined Info" Style="{StaticResource BtnOutlinedInfo}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Info_Tip}"/>
+                    <Button Content="Outlined Disabled" Style="{StaticResource BtnOutlinedPrimary}" IsEnabled="False" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Disabled_Tip}"/>
                 </WrapPanel>
 
                 <!-- 3. Icon Buttons (Pictograms) -->
-                <TextBlock Text="Пиктограммы (Кнопки с векторными иконками Path):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_IconButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel Margin="0,0,0,12">
                     <!-- Сохранить -->
-                    <Button Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="Пиктограмма: Сохранить (Primary)">
+                    <Button Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Save_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource GeoSave}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Сохранить" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_IconBtn_Save}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <!-- Настройки -->
-                    <Button Style="{StaticResource BtnAccent}" Margin="0,0,10,8" ToolTip="Пиктограмма: Настройки (Accent)">
+                    <Button Style="{StaticResource BtnAccent}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Settings_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource GeoSettings}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_IconBtn_Settings}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <!-- Воспроизведение -->
-                    <Button Style="{StaticResource BtnSuccess}" Margin="0,0,10,8" ToolTip="Пиктограмма: Запуск (Success)">
+                    <Button Style="{StaticResource BtnSuccess}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Play_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource GeoPlay}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Воспроизведение" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_IconBtn_Play}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <!-- Удалить -->
-                    <Button Style="{StaticResource BtnError}" Margin="0,0,10,8" ToolTip="Пиктограмма: Удалить (Error)">
+                    <Button Style="{StaticResource BtnError}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Delete_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource GeoDelete}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Удалить" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_IconBtn_Delete}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <!-- Поиск -->
-                    <Button Style="{StaticResource BtnInfo}" Margin="0,0,10,8" ToolTip="Пиктограмма: Поиск (Info)">
+                    <Button Style="{StaticResource BtnInfo}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Search_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource GeoSearch}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Поиск" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_IconBtn_Search}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </WrapPanel>
 
                 <!-- Icon-Only Quick Action Buttons across all 5 colors -->
-                <TextBlock Text="Быстрые действия (Icon-only круглые кнопки во всех цветах темы):" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
+                <TextBlock Text="{DynamicResource Controls_P1_QuickActions_Header}" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
-                    <Button Style="{StaticResource BtnPrimary}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="Сохранить файл (Primary)">
+                    <Button Style="{StaticResource BtnPrimary}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Save_Tip}">
                         <Path Data="{StaticResource GeoSave}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
-                    <Button Style="{StaticResource BtnAccent}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="Открыть параметры системы (Accent)">
+                    <Button Style="{StaticResource BtnAccent}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Settings_Tip}">
                         <Path Data="{StaticResource GeoSettings}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
-                    <Button Style="{StaticResource BtnSuccess}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="Запустить воспроизведение (Success)">
+                    <Button Style="{StaticResource BtnSuccess}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Play_Tip}">
                         <Path Data="{StaticResource GeoPlay}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
-                    <Button Style="{StaticResource BtnError}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="Удалить выбранный элемент (Error)">
+                    <Button Style="{StaticResource BtnError}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Delete_Tip}">
                         <Path Data="{StaticResource GeoDelete}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
-                    <Button Style="{StaticResource BtnInfo}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="Найти в документе (Info)">
+                    <Button Style="{StaticResource BtnInfo}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Search_Tip}">
                         <Path Data="{StaticResource GeoSearch}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
                 </StackPanel>
 
                 <!-- 4. Switches & Toggles in all states and colors -->
                 <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,16"/>
-                <TextBlock Text="Переключатели (ToggleButton, CheckBox во всех состояниях и RadioButton):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Toggles_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
                 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -624,55 +624,55 @@
                     <!-- Column 1: Modern ToggleSwitches (States & Palette Colors) -->
                     <Border Grid.Column="0" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Переключатели (ToggleButton):" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" Content="Активный переключатель (ON)" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" Content="Неактивный переключатель (OFF)" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" IsEnabled="False" Content="Заблокирован (Disabled ON)" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" IsEnabled="False" Content="Заблокирован (Disabled OFF)" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_On}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" Content="{DynamicResource Controls_P1_Toggle_Off}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOn}" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOff}" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
                             
                             <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,6"/>
-                            <TextBlock Text="Цвета переключателей (п. 1.2.2):" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchAccent}" IsChecked="True" Content="Accent Переключатель" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchSuccess}" IsChecked="True" Content="Success Переключатель" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchError}" IsChecked="True" Content="Error Переключатель" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchInfo}" IsChecked="True" Content="Info Переключатель" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColorsHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchAccent}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Accent}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchSuccess}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Success}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchError}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Error}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchInfo}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Info}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Column 2: CheckBoxes (All States & Colors) -->
                     <Border Grid.Column="1" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Флажки (CheckBox состояния):" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" Content="Отмечен (Checked)"/>
-                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" Content="Не отмечен (Unchecked)"/>
-                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="{x:Null}" IsThreeState="True" Content="Неопределенный (Indeterminate)"/>
-                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" IsEnabled="False" Content="Отключен отмеченный"/>
-                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" IsEnabled="False" Content="Отключен неотмеченный"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Checked}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" Content="{DynamicResource Controls_P1_Check_Unchecked}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="{x:Null}" IsThreeState="True" Content="{DynamicResource Controls_P1_Check_Indeterminate}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" IsEnabled="False" Content="{DynamicResource Controls_P1_Check_DisabledChecked}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" IsEnabled="False" Content="{DynamicResource Controls_P1_Check_DisabledUnchecked}"/>
                             
                             <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,6"/>
-                            <TextBlock Text="Цвета флажков (п. 1.2.2):" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
-                            <CheckBox Style="{StaticResource ModernCheckBoxAccent}" IsChecked="True" Content="Accent Флажок"/>
-                            <CheckBox Style="{StaticResource ModernCheckBoxSuccess}" IsChecked="True" Content="Success Флажок"/>
-                            <CheckBox Style="{StaticResource ModernCheckBoxError}" IsChecked="True" Content="Error Флажок"/>
-                            <CheckBox Style="{StaticResource ModernCheckBoxInfo}" IsChecked="True" Content="Info Флажок"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColorsHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <CheckBox Style="{StaticResource ModernCheckBoxAccent}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Accent}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBoxSuccess}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Success}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBoxError}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Error}"/>
+                            <CheckBox Style="{StaticResource ModernCheckBoxInfo}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Info}"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Column 3: RadioButtons (Grouped & Colored) -->
                     <Border Grid.Column="2" Background="#162032" CornerRadius="6" Padding="12" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Переключатели (RadioButtons):" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsChecked="True" Content="Основной режим (Primary)"/>
-                            <RadioButton Style="{StaticResource ModernRadioButtonAccent}" GroupName="OptionGroup1" Content="Приоритетный режим (Accent)"/>
-                            <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup1" Content="Фоновый процесс (Success)"/>
-                            <RadioButton Style="{StaticResource ModernRadioButtonError}" GroupName="OptionGroup1" Content="Критический аудит (Error)"/>
-                            <RadioButton Style="{StaticResource ModernRadioButtonInfo}" GroupName="OptionGroup1" Content="Информационный лог (Info)"/>
-                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsEnabled="False" Content="Недоступная опция (Disabled)"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Radio_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsChecked="True" Content="{DynamicResource Controls_P1_Radio_Primary}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButtonAccent}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Accent}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Success}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButtonError}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Error}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButtonInfo}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Info}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsEnabled="False" Content="{DynamicResource Controls_P1_Radio_Disabled}"/>
 
                             <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,8,0,6"/>
-                            <TextBlock Text="Независимая подгруппа Radio:" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
-                            <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup2" IsChecked="True" Content="Активный статус"/>
-                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup2" Content="Спящий статус"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Radio_SubgroupHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup2" IsChecked="True" Content="{DynamicResource Controls_P1_Radio_ActiveStatus}"/>
+                            <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup2" Content="{DynamicResource Controls_P1_Radio_SleepStatus}"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -694,18 +694,18 @@
                         <Path Data="{StaticResource GeoSearch}" Fill="{StaticResource AccentBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.2. Поля ввода и списки" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="TextBox, PasswordBox, ComboBox, ListBox с поддержкой выбора и RichTextBox с FlowDocument" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="Ввод и списки" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Badge}" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- Row 1: TextBoxes & PasswordBox -->
-                <TextBlock Text="Поля ввода (TextBox и PasswordBox во всех ключевых состояниях):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Inputs_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
                 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -715,13 +715,13 @@
 
                     <!-- Left Column: Standard, Placeholder, ReadOnly, Success -->
                     <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                        <TextBlock Text="Обычное текстовое поле (TextBox):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                        <TextBox Style="{StaticResource ModernTextBox}" Text="Пример редактируемого текста в WPF" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_NormalLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox Style="{StaticResource ModernTextBox}" Text="{DynamicResource Controls_P1_Input_NormalSample}" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="Текстовое поле с подсказкой (Placeholder / Watermark):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <TextBox x:Name="SearchInputBox" Style="{StaticResource ModernTextBox}"/>
-                            <TextBlock Text="🔍 Введите поисковый запрос или фильтр..." Foreground="{StaticResource TextMutedBrush}"
+                            <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderHint}" Foreground="{StaticResource TextMutedBrush}"
                                        Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" FontSize="13">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
@@ -736,10 +736,10 @@
                             </TextBlock>
                         </Grid>
 
-                        <TextBlock Text="Поле только для чтения (ReadOnly):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_ReadOnlyLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox Style="{StaticResource ModernTextBox}" IsReadOnly="True" Text="SYS-RECORD-#904128-READONLY" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="Поле с индикацией успешной валидации (Success State):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_SuccessLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1.5" Foreground="{StaticResource SuccessBrush}" Text="admin.profile@corp.local"/>
                             <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
@@ -748,19 +748,19 @@
 
                     <!-- Right Column: Disabled, PasswordBox (Enabled/Disabled), Validated Error -->
                     <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="Отключенное поле (Disabled):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
-                        <TextBox Style="{StaticResource ModernTextBox}" IsEnabled="False" Text="Системное поле заблокировано для ввода" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox Style="{StaticResource ModernTextBox}" IsEnabled="False" Text="{DynamicResource Controls_P1_Input_DisabledSample}" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="Поле ввода пароля (PasswordBox со стилизацией):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_PasswordLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <PasswordBox Style="{StaticResource ModernPasswordBox}" Password="SuperSecretMasterKey2026!"/>
                             <Path Data="{StaticResource GeoLock}" Fill="{StaticResource TextMutedBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                         </Grid>
 
-                        <TextBlock Text="Отключенное поле пароля (Disabled PasswordBox):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledPasswordLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <PasswordBox Style="{StaticResource ModernPasswordBox}" IsEnabled="False" Password="InactiveSecureVaultPin" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="Поле с индикацией ошибки (Error State):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_ErrorLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1.5" Foreground="{StaticResource ErrorBrush}" Text="invalid_user_format@@domain"/>
                             <Path Data="{StaticResource GeoAlertCircle}" Fill="{StaticResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
@@ -770,7 +770,7 @@
 
                 <!-- Row 2: ComboBox & ListBox -->
                 <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,4,0,16"/>
-                <TextBlock Text="Списки выбора (ComboBox и ListBox):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Lists_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -780,39 +780,39 @@
 
                     <!-- Left: ComboBox Examples -->
                     <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                        <TextBlock Text="Выпадающий список статусов (ComboBox по всем цветам палитры 1.2.2):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_StatusLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="0" Margin="0,0,0,14">
-                            <ComboBoxItem Content="🔵 Основной поток обработки (Primary)"/>
-                            <ComboBoxItem Content="🟣 Акцентная приоритетная задача (Accent)"/>
-                            <ComboBoxItem Content="🟢 Успешно синхронизировано (Success)"/>
-                            <ComboBoxItem Content="🔴 Ошибка выполнения скрипта (Error)"/>
-                            <ComboBoxItem Content="🟡 Информационное уведомление (Info)"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusPrimary}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusAccent}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusSuccess}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusError}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusInfo}"/>
                         </ComboBox>
 
-                        <TextBlock Text="Выбор роли пользователя (ComboBox):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_RoleLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="1" Margin="0,0,0,14">
-                            <ComboBoxItem Content="Администратор системы (Полный доступ)"/>
-                            <ComboBoxItem Content="Ведущий разработчик WPF"/>
-                            <ComboBoxItem Content="Инженер по качеству (QA)"/>
-                            <ComboBoxItem Content="Гостевой наблюдатель (Только чтение)"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleAdmin}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleDev}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleQa}"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleGuest}"/>
                         </ComboBox>
 
-                        <TextBlock Text="Отключенный выпадающий список (Disabled ComboBox):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_DisabledLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" IsEnabled="False" SelectedIndex="0" Margin="0,0,0,14">
-                            <ComboBoxItem Content="Заблокированный режим конфигурации"/>
+                            <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_DisabledItem}"/>
                         </ComboBox>
 
                         <Border Background="#162032" CornerRadius="6" Padding="12" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="💡 Свойства ComboBox в WPF:" FontWeight="Bold" FontSize="12" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,4"/>
-                                <TextBlock Text="Поддерживает двусторонний биндинг SelectedItem, фильтрацию через ICollectionView, виртуализацию элементов и кастомные DataTemplate." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
                     <!-- Right: Rich ListBox with 5 Theme Badges -->
                     <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="Элементы списка ListBox (с поддержкой выбора и бейджами по всем 5 цветам):" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Label}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ListBox Style="{StaticResource ModernListBox}" SelectedIndex="0" Height="250">
                             <!-- Item 1: Primary -->
                             <ListBoxItem>
@@ -827,7 +827,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="AuthController.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Модуль аутентификации и токенов" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item1Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2" Background="#1E3A8A" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
                                         <TextBlock Text="Primary" FontSize="10" Foreground="White" FontWeight="Bold"/>
@@ -848,7 +848,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="ThemeManager.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Служба управления палитрой стилей" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item2Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2" Background="#311B92" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
                                         <TextBlock Text="Accent" FontSize="10" Foreground="White" FontWeight="Bold"/>
@@ -869,7 +869,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="NetworkService.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Шлюз фоновой синхронизации данных" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item3Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2" Background="#064E3B" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
                                         <TextBlock Text="Success" FontSize="10" Foreground="White" FontWeight="Bold"/>
@@ -890,7 +890,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="CrashDiagnostics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Обработчик исключений и сбоев" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item4Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2" Background="#450A0A" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
                                         <TextBlock Text="Error" FontSize="10" Foreground="White" FontWeight="Bold"/>
@@ -911,7 +911,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="TelemetryMetrics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Служба сбора системных метрик и логов" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item5Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2" Background="#083344" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
                                         <TextBlock Text="Info" FontSize="10" Foreground="White" FontWeight="Bold"/>
@@ -924,7 +924,7 @@
 
                 <!-- Row 3: RichTextBox with FlowDocument -->
                 <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,4,0,16"/>
-                <TextBlock Text="Форматированный текстовый редактор (RichTextBox с FlowDocument):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Rtb_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                 
                 <RichTextBox Background="#0F172A" Foreground="{StaticResource TextPrimaryBrush}"
                              BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1"
@@ -932,16 +932,16 @@
                              MinHeight="160">
                     <FlowDocument PagePadding="0">
                         <Paragraph Margin="0,0,0,8" FontSize="15" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}">
-                            Документ WPF FlowDocument с поддержкой многокомпонентного форматирования
+                            <Run Text="{DynamicResource Controls_P1_Rtb_Title}"/>
                         </Paragraph>
                         <Paragraph Margin="0,0,0,8" LineHeight="20" Foreground="{StaticResource TextPrimaryBrush}">
-                            Компонент <Bold>RichTextBox</Bold> в WPF реализует потоковое форматирование содержимого. В нем доступны: 
-                            <Bold>полужирный шрифт для выделения сути</Bold>, 
-                            <Italic>курсивное начертание для цитат и определений</Italic>, а также 
-                            <Underline>подчеркнутые фрагменты текста</Underline>.
+                            <Run Text="{DynamicResource Controls_P1_Rtb_P1_Part1}"/> <Bold>RichTextBox</Bold> <Run Text="{DynamicResource Controls_P1_Rtb_P1_Part2}"/>
+                            <Bold><Run Text="{DynamicResource Controls_P1_Rtb_P1_Bold}"/></Bold>,
+                            <Italic><Run Text="{DynamicResource Controls_P1_Rtb_P1_Italic}"/></Italic><Run Text="{DynamicResource Controls_P1_Rtb_P1_And}"/>
+                            <Underline><Run Text="{DynamicResource Controls_P1_Rtb_P1_Underline}"/></Underline>.
                         </Paragraph>
                         <Paragraph Margin="0,0,0,8">
-                            Цветовое отображение ключевых статусов дизайн-системы (п. 1.2.2):
+                            <Run Text="{DynamicResource Controls_P1_Rtb_P2_Prefix}"/>
                             <Span Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold"> [Primary: #3B82F6] </Span>
                             <Span Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"> [Accent: #8B5CF6] </Span>
                             <Span Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"> [Success: #10B981] </Span>
@@ -949,17 +949,17 @@
                             <Span Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold"> [Info: #06B6D4] </Span>
                         </Paragraph>
                         <Paragraph Margin="0,0,0,4" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}">
-                            Маркированный список возможностей FlowDocument:
+                            <Run Text="{DynamicResource Controls_P1_Rtb_ListTitle}"/>
                         </Paragraph>
                         <List MarkerStyle="Disc" Margin="16,0,0,0">
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}">Векторный рендеринг шрифтов без искажений на дисплеях с высоким DPI</Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem1}"/></Paragraph>
                             </ListItem>
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}">Встраивание элементов UIElement (кнопки, индикаторы, изображения) прямо в текст</Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem2}"/></Paragraph>
                             </ListItem>
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}">Сохранение и загрузка в форматах XAML, RTF и обычном тексте</Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem3}"/></Paragraph>
                             </ListItem>
                         </List>
                     </FlowDocument>
@@ -982,18 +982,18 @@
                         <TextBlock Text="Tt" Foreground="{StaticResource SuccessBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.3. TextBlock и Label (Типографика)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Заголовки 1-3, обычный текст и подпись для TextBlock и Label, привязка мнемоник Target" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="Типографика" FontSize="11" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Badge}" FontSize="11" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- Part A: Comparison Grid - TextBlock vs Label Typography Hierarchy -->
-                <TextBlock Text="Иерархия шрифтов и стили типографики: Заголовки 1-3, обычный текст и подпись:" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -1005,13 +1005,13 @@
                     <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <Border Background="#1E3A8A" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
-                                <TextBlock Text="Элемент: TextBlock (Потоковый вывод текста)" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockColTitle}" FontWeight="Bold" FontSize="12" Foreground="White"/>
                             </Border>
 
                             <!-- Heading 1 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="Заголовок 1 (H1, 24pt, Bold)" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     <TextBlock Text="TextBlock: 24 pt • Bold" FontSize="11" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1019,7 +1019,7 @@
                             <!-- Heading 2 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="Заголовок 2 (H2, 20pt, SemiBold)" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     <TextBlock Text="TextBlock: 20 pt • SemiBold" FontSize="11" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1027,7 +1027,7 @@
                             <!-- Heading 3 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="Заголовок 3 (H3, 16pt, Medium)" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     <TextBlock Text="TextBlock: 16 pt • Medium" FontSize="11" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1035,14 +1035,14 @@
                             <!-- Body Text -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="Обычный текст (Body text, 14pt, Regular)" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Легковесный рендеринг без накладных расходов ContentControl." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockBodyNote}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Caption -->
                             <StackPanel>
-                                <TextBlock Text="Подпись (Caption / Small text, 11pt, Muted)" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal"/>
                                 <TextBlock Text="TextBlock: 11 pt • Muted" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
                             </StackPanel>
                         </StackPanel>
@@ -1052,13 +1052,13 @@
                     <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <Border Background="#311B92" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
-                                <TextBlock Text="Элемент: Label (ContentControl с поддержкой Target)" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelColTitle}" FontWeight="Bold" FontSize="12" Foreground="White"/>
                             </Border>
 
                             <!-- Label Heading 1 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="Заголовок 1 (H1, 24pt, Bold)" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
                                     <TextBlock Text="Label: 24 pt • Bold" FontSize="11" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1066,7 +1066,7 @@
                             <!-- Label Heading 2 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="Заголовок 2 (H2, 20pt, SemiBold)" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
                                     <TextBlock Text="Label: 20 pt • SemiBold" FontSize="11" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1074,7 +1074,7 @@
                             <!-- Label Heading 3 -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="Заголовок 3 (H3, 16pt, Medium)" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
                                     <TextBlock Text="Label: 16 pt • Medium" FontSize="11" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
@@ -1082,14 +1082,14 @@
                             <!-- Label Body Text -->
                             <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="Обычный текст (Body text, 14pt, Regular)" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
-                                    <TextBlock Text="ContentControl с поддержкой шаблонов, рамки и отступов." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelBodyNote}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Label Caption -->
                             <StackPanel>
-                                <Label Content="Подпись (Caption / Small text, 11pt, Muted)" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal" Padding="0"/>
+                                <Label Content="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal" Padding="0"/>
                                 <TextBlock Text="Label: 11 pt • Muted" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
                             </StackPanel>
                         </StackPanel>
@@ -1097,7 +1097,7 @@
                 </Grid>
 
                 <!-- Part B: Labels with AccessKey (Alt+Hotkey) and Target -->
-                <TextBlock Text="Элементы Label (с поддержкой мнемоник AccessKey и связи Target):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_AccessKeyHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -1108,39 +1108,39 @@
                     <Border Grid.Column="0" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <!-- Label pointing to Target TextBox -->
-                            <Label Content="_Имя пользователя (нажмите Alt+И):" Target="{Binding ElementName=DemoUsernameBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                            <Label Content="{DynamicResource Controls_P1_Typo_UsernameLabel}" Target="{Binding ElementName=DemoUsernameBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
                             <TextBox x:Name="DemoUsernameBox" Style="{StaticResource ModernTextBox}" Text="alexander.sozontov" Margin="0,0,0,8"/>
-                            <TextBlock Text="Нажатие комбинации Alt+И автоматически переводит фокус в данное поле ввода." FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Typo_UsernameHint}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
                     <Border Grid.Column="1" Background="#162032" CornerRadius="6" Padding="12" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <!-- Label pointing to Target PasswordBox -->
-                            <Label Content="_Пароль учетной записи (нажмите Alt+П):" Target="{Binding ElementName=DemoTargetPwdBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                            <Label Content="{DynamicResource Controls_P1_Typo_PasswordLabel}" Target="{Binding ElementName=DemoTargetPwdBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
                             <PasswordBox x:Name="DemoTargetPwdBox" Style="{StaticResource ModernPasswordBox}" Password="UserSecurePass123" Margin="0,0,0,8"/>
-                            <TextBlock Text="Нажатие комбинации Alt+П переводит клавиатурный фокус ввода в поле пароля." FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Typo_PasswordHint}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>
 
                 <!-- Part C: Label Badges across all 5 Theme Colors from 1.2.2 -->
-                <TextBlock Text="Стилизованные Label-бейджи (для каждого цветового отображения из п. 1.2.2):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_BadgesHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel>
                     <Border Background="#1E3A8A" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="Primary: Основной статус" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgePrimary}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                     <Border Background="#311B92" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="Accent: Приоритетный акцент" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeAccent}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                     <Border Background="#064E3B" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="Success: Успешное состояние" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeSuccess}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                     <Border Background="#450A0A" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="Error: Критическое оповещение" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeError}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                     <Border Background="#083344" BorderBrush="{StaticResource InfoBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="Info: Информационный маркер" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeInfo}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                 </WrapPanel>
             </StackPanel>
@@ -1161,17 +1161,17 @@
                         <Path Data="{StaticResource GeoInfoCircle}" Fill="{StaticResource InfoBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="1.3.1.7. Всплывающие подсказки (ToolTip)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Стандартный, кастомный с иконкой/описанием и статусные ToolTip (Успех, Инфо, Предупреждение, Ошибка)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="ToolTips" FontSize="11" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Badge}" FontSize="11" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
-                <TextBlock Text="Наведите курсор мыши на любой из элементов ниже для отображения всплывающей подсказки:" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Tip_Intro}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
 
                 <!-- Row 1: Simple & Rich Custom ToolTips -->
                 <Grid Margin="0,0,0,14">
@@ -1183,21 +1183,21 @@
                     <!-- ToolTip 1: Simple String -->
                     <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="1. Стандартная строковая подсказка" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
-                            <TextBlock Text="Стандартный текстовый ToolTip без сложной разметки (атрибут ToolTip='...')." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleTitle}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                             
-                            <Button Style="{StaticResource BtnOutlinedPrimary}" Content="Наведите курсор сюда (Стандартный ToolTip)" Padding="12,8"
-                                    ToolTip="Это стандартная всплывающая подсказка с простым текстом."/>
+                            <Button Style="{StaticResource BtnOutlinedPrimary}" Content="{DynamicResource Controls_P1_Tip_SimpleBtn}" Padding="12,8"
+                                    ToolTip="{DynamicResource Controls_P1_Tip_SimplePopup}"/>
                         </StackPanel>
                     </Border>
 
                     <!-- ToolTip 2: Custom Rich ToolTip -->
                     <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="2. Кастомный форматированный ToolTip" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
-                            <TextBlock Text="Богатая верстка с векторной иконкой, заголовком, описанием и хоткеем." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomTitle}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                             
-                            <Button Style="{StaticResource BtnPrimary}" Content="Облачная синхронизация (Кастомный ToolTip)">
+                            <Button Style="{StaticResource BtnPrimary}" Content="{DynamicResource Controls_P1_Tip_CustomBtn}">
                                 <Button.ToolTip>
                                     <ToolTip Background="#1E293B" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1.5" Padding="12">
                                         <StackPanel MaxWidth="300">
@@ -1205,12 +1205,12 @@
                                                 <Border Background="#1E3A8A" CornerRadius="4" Width="26" Height="26" Margin="0,0,8,0">
                                                     <Path Data="{StaticResource GeoCloud}" Fill="{StaticResource PrimaryBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
-                                                <TextBlock Text="Облачная синхронизация" FontWeight="Bold" FontSize="13" Foreground="White" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupTitle}" FontWeight="Bold" FontSize="13" Foreground="White" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="Автоматическое резервное копирование состояния приложения в защищенное облачное хранилище. Все сессии зашифрованы." 
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupDesc}" 
                                                        TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,8"/>
                                             <Border Background="#0F172A" CornerRadius="4" Padding="6,3" HorizontalAlignment="Left">
-                                                <TextBlock Text="Горячая клавиша: Ctrl + Shift + S" Foreground="{StaticResource TextMutedBrush}" FontSize="10"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupHotkey}" Foreground="{StaticResource TextMutedBrush}" FontSize="10"/>
                                             </Border>
                                         </StackPanel>
                                     </ToolTip>
@@ -1221,7 +1221,7 @@
                 </Grid>
 
                 <!-- Row 2: Status-Based ToolTips (Success, Info, Warning, Error) -->
-                <TextBlock Text="3. Статусные подсказки по ключевым индикаторам системы (п. 1.2.2):" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Tip_StatusHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -1234,16 +1234,16 @@
                     <!-- Success ToolTip -->
                     <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="12" Margin="0,0,6,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Успех (Success)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,0,0,8"/>
-                            <Button Style="{StaticResource BtnSuccess}" Content="Готовность" Padding="10,8">
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,0,0,8"/>
+                            <Button Style="{StaticResource BtnSuccess}" Content="{DynamicResource Controls_P1_Tip_SuccessBtn}" Padding="10,8">
                                 <Button.ToolTip>
                                     <ToolTip Background="#1E293B" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                 <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Операция успешна" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="Все контрольные проверки интерфейса завершены без замечаний." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1254,16 +1254,16 @@
                     <!-- Info ToolTip -->
                     <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Инфо (Info)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" Margin="0,0,0,8"/>
-                            <Button Style="{StaticResource BtnInfo}" Content="Справка" Padding="10,8">
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" Margin="0,0,0,8"/>
+                            <Button Style="{StaticResource BtnInfo}" Content="{DynamicResource Controls_P1_Tip_InfoBtn}" Padding="10,8">
                                 <Button.ToolTip>
                                     <ToolTip Background="#1E293B" BorderBrush="{StaticResource InfoBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                 <Path Data="{StaticResource GeoInfoCircle}" Fill="{StaticResource InfoBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Инфо о системе" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="Платформа: WPF / .NET 8 / C#. Двустороннее связывание данных." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1274,16 +1274,16 @@
                     <!-- Warning ToolTip -->
                     <Border Grid.Column="2" Background="#162032" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Внимание (Warning)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,8"/>
-                            <Button Style="{StaticResource BtnOutlinedInfo}" BorderBrush="{StaticResource WarningBrush}" Foreground="{StaticResource WarningBrush}" Content="Предупреждение" Padding="10,8">
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,8"/>
+                            <Button Style="{StaticResource BtnOutlinedInfo}" BorderBrush="{StaticResource WarningBrush}" Foreground="{StaticResource WarningBrush}" Content="{DynamicResource Controls_P1_Tip_WarningBtn}" Padding="10,8">
                                 <Button.ToolTip>
                                     <ToolTip Background="#1E293B" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                 <Path Data="{StaticResource GeoAlertTriangle}" Fill="{StaticResource WarningBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Предупреждение" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="Изменение гарнитуры шрифта потребует перезапуска окна приложения." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1294,16 +1294,16 @@
                     <!-- Error ToolTip -->
                     <Border Grid.Column="3" Background="#162032" CornerRadius="8" Padding="12" Margin="6,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="Ошибка (Error)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" Margin="0,0,0,8"/>
-                            <Button Style="{StaticResource BtnError}" Content="Сбой сети" Padding="10,8">
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" Margin="0,0,0,8"/>
+                            <Button Style="{StaticResource BtnError}" Content="{DynamicResource Controls_P1_Tip_ErrorBtn}" Padding="10,8">
                                 <Button.ToolTip>
                                     <ToolTip Background="#1E293B" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                 <Path Data="{StaticResource GeoAlertCircle}" Fill="{StaticResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Сетевой сбой" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="Таймаут обращения к удаленному RPC-серверу (код 0x80072EE2)." TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>

@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Bindings_HeaderTitle">Привязка данных (Data Binding) и режимы обновления</sys:String>
+    <sys:String x:Key="Bindings_HeaderSubtitle">Интерактивная демонстрация всех значений Binding.Mode и UpdateSourceTrigger в WPF</sys:String>
+
+    <sys:String x:Key="Bindings_Section1Title">1. Типы привязки (Binding.Mode)</sys:String>
+    <sys:String x:Key="Bindings_Section1Description">Управляйте свойством ModeSourceText из ViewModel или через поля ввода, чтобы увидеть разницу в направлении потока данных.</sys:String>
+    <sys:String x:Key="Bindings_SourceLabel">Источник ViewModel (ModeSourceText):</sys:String>
+    <sys:String x:Key="Bindings_ChangeFromVmButton">Изменить из ViewModel</sys:String>
+    <sys:String x:Key="Bindings_ResetButton">Сбросить</sys:String>
+    <sys:String x:Key="Bindings_OneWayDescription">Только Источник → Цель. Ввод текста в это поле НЕ меняет ViewModel, но кнопка «Изменить из ViewModel» обновит его.</sys:String>
+    <sys:String x:Key="Bindings_TwoWayDescription">Двусторонняя синхронизация (Источник ↔ Цель). Изменения в поле сразу обновляют ViewModel и все связанные элементы.</sys:String>
+    <sys:String x:Key="Bindings_OneTimeDescription">Однократная загрузка при инициализации. После создания вкладки значение больше никогда не обновляется от ViewModel.</sys:String>
+    <sys:String x:Key="Bindings_OneWayToSourceDescription">Только Цель → Источник. Поле стартует пустым, но ввод передаёт данные в ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_ValueInViewModelLabel">Значение в ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_DefaultModeDescription">Режим зависит от свойства-цели: для TextBox.Text по умолчанию используется TwoWay, а для TextBlock.Text — OneWay.</sys:String>
+
+    <sys:String x:Key="Bindings_Section2Title">2. Режимы обновления источника (UpdateSourceTrigger)</sys:String>
+    <sys:String x:Key="Bindings_Section2Description">Определяют момент отправки нового значения из UI-элемента обратно в свойство ViewModel.</sys:String>
+    <sys:String x:Key="Bindings_InViewModelLabel">В ViewModel:</sys:String>
+    <sys:String x:Key="Bindings_PropertyChangedDescription">Обновляет источник мгновенно при каждом нажатии клавиши.</sys:String>
+    <sys:String x:Key="Bindings_LostFocusDescription">Обновляет источник только после потери фокуса (нажмите Tab или кликните в другое место).</sys:String>
+    <sys:String x:Key="Bindings_UpdateExplicitButton">Обновить (UpdateSource)</sys:String>
+    <sys:String x:Key="Bindings_ExplicitDescription">Источник обновляется только при явном вызове BindingExpression.UpdateSource().</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerDescription">Для TextBox.Text значением по умолчанию является LostFocus (для большинства других свойств — PropertyChanged).</sys:String>
+
+    <sys:String x:Key="Bindings_InitialModeText">Начальное значение</sys:String>
+    <sys:String x:Key="Bindings_DefaultPropertyChangedText">Печатайте здесь...</sys:String>
+    <sys:String x:Key="Bindings_DefaultLostFocusText">Нажмите Tab после ввода</sys:String>
+    <sys:String x:Key="Bindings_DefaultExplicitText">Нажмите кнопку обновления</sys:String>
+    <sys:String x:Key="Bindings_DefaultTriggerText">Поведение по умолчанию</sys:String>
+    <sys:String x:Key="Bindings_WaitingForChanges">Ожидание изменений...</sys:String>
+    <sys:String x:Key="Bindings_ChangedFromVmFormat">Изменено из ViewModel #{0} ({1})</sys:String>
+    <sys:String x:Key="Bindings_PropertyUpdatedFormat">[{0}] Обновлено свойство {1} → &quot;{2}&quot;</sys:String>
+</ResourceDictionary>

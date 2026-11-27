@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Common_WindowTitle">Laborarbeit Nr. 2 - WPF, MVVM, Bindungen &amp; Befehle</sys:String>
+    <sys:String x:Key="Common_HeaderTitle">Laborarbeit Nr. 2</sys:String>
+    <sys:String x:Key="Common_HeaderSubtitle">WPF • Ressourcenbibliothek • Datenbindung (Binding), Befehle (ICommand) &amp; MVVM-Muster</sys:String>
+    <sys:String x:Key="Common_LanguageLabel">Sprache:</sys:String>
+    <sys:String x:Key="Common_TabMain">1.1. Allgemein</sys:String>
+    <sys:String x:Key="Common_TabPalette">1.2. Farbpalette</sys:String>
+    <sys:String x:Key="Common_TabControls">1.3. Steuerelemente</sys:String>
+    <sys:String x:Key="Common_TabLayout">1.4. Layout-Container</sys:String>
+    <sys:String x:Key="Common_TabBindings">2.1. Bindungen &amp; Modi</sys:String>
+    <sys:String x:Key="Common_StatusReady">Bereit • Wählen Sie eine Registerkarte, um die Komponenten der Laborarbeit anzuzeigen</sys:String>
+    <sys:String x:Key="Common_StatusRight">Status: MVVM + WpfLabResources aktiv</sys:String>
+    <sys:String x:Key="Common_StatusLanguageChanged">Oberflächensprache geändert: {0}</sys:String>
+    <sys:String x:Key="Common_ClipboardCopied">In die Zwischenablage kopiert: {0} ({1})</sys:String>
+    <sys:String x:Key="Common_ClipboardError">Kopieren von {0} fehlgeschlagen: {1}</sys:String>
+</ResourceDictionary>

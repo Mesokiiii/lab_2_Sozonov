@@ -1,0 +1,118 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Intro Header & Navigation -->
+    <sys:String x:Key="Layout_Intro_Title">1.4. Conteneurs de mise en page (Layout Panels) en WPF</sys:String>
+    <sys:String x:Key="Layout_Intro_Subtitle">Exploration visuelle des 6 panneaux de mise en page essentiels : StackPanel, Grid, WrapPanel, DockPanel, Canvas et UniformGrid à l'aide des blocs colorés de la palette du thème.</sys:String>
+    <sys:String x:Key="Layout_Pill_MeasureArrange">⚡ Modèle en deux passes : Measure &amp; Arrange</sys:String>
+    <sys:String x:Key="Layout_Pill_ThemeColors">🎨 Couleurs du thème : Primary, Accent, Success, Error, Info</sys:String>
+    <sys:String x:Key="Layout_Pill_Positioning">📐 Positionnement relatif et absolu</sys:String>
+    <sys:String x:Key="Layout_Pill_Interactive">🎛️ Interrupteurs et curseurs interactifs</sys:String>
+    <sys:String x:Key="Layout_QuickJump">Accès rapide :</sys:String>
+
+    <!-- Shared Theory Headers -->
+    <sys:String x:Key="Layout_Theory_HowItWorks">Principe de fonctionnement</sys:String>
+    <sys:String x:Key="Layout_Theory_MeasureArrange">Modèle Measure &amp; Arrange</sys:String>
+    <sys:String x:Key="Layout_Theory_XamlExample">Exemple XAML</sys:String>
+
+    <!-- 1. StackPanel -->
+    <sys:String x:Key="Layout_Stack_Title">StackPanel (Disposition linéaire)</sys:String>
+    <sys:String x:Key="Layout_Stack_OrientationLabel">Orientation :</sys:String>
+    <sys:String x:Key="Layout_Stack_OrientationVertical">Verticale (Vertical)</sys:String>
+    <sys:String x:Key="Layout_Stack_OrientationHorizontal">Horizontale (Horizontal)</sys:String>
+    <sys:String x:Key="Layout_Stack_FixedSizes">Fixer la taille des blocs</sys:String>
+    <sys:String x:Key="Layout_Stack_Block1Desc">Premier élément (Top / Left)</sys:String>
+    <sys:String x:Key="Layout_Stack_Block2Desc">Deuxième élément dans l'ordre</sys:String>
+    <sys:String x:Key="Layout_Stack_Block3Desc">Troisième élément (Success State)</sys:String>
+    <sys:String x:Key="Layout_Stack_Block4Desc">Quatrième élément (Info State)</sys:String>
+    <sys:String x:Key="Layout_Stack_Block5Desc">Cinquième élément (Error State)</sys:String>
+    <sys:String x:Key="Layout_Stack_Theory_HowItWorks">Aligne les éléments enfants séquentiellement le long d'un seul axe (vertical ou horizontal) sans retour à la ligne.</sys:String>
+    <sys:String x:Key="Layout_Stack_Theory_MeasureArrange">• Measure : le conteneur transmet une taille infinie (Infinity) aux enfants selon l'axe d'empilement et la largeur/hauteur disponible sur l'axe transversal. Les éléments demandent l'espace nécessaire.&#x0a;• Arrange : les éléments sont placés les uns à la suite des autres. Sur l'axe transversal, chaque élément s'étire (Stretch) sauf alignement explicite.</sys:String>
+    <sys:String x:Key="Layout_Stack_Theory_CaveatsHeader">Particularités et précautions</sys:String>
+    <sys:String x:Key="Layout_Stack_Theory_Caveats">Si les éléments dépassent la taille du conteneur, ils sont simplement rognés ou débordent sans ScrollViewer. Pour de longues listes, utilisez VirtualizingStackPanel.</sys:String>
+
+    <!-- 2. Grid -->
+    <sys:String x:Key="Layout_Grid_Title">Grid (Grille tabulaire)</sys:String>
+    <sys:String x:Key="Layout_Grid_SettingsLabel">Paramètres de la grille :</sys:String>
+    <sys:String x:Key="Layout_Grid_ShowGridLines">Afficher les lignes de grille (ShowGridLines)</sys:String>
+    <sys:String x:Key="Layout_Grid_SizeTypesHint">Modes de taille : Auto (selon le contenu), * (proportionnel), px (absolu)</sys:String>
+    <sys:String x:Key="Layout_Grid_Cell01_Title">ColumnSpan="2" • Fusion de deux colonnes (2* + 1*)</sys:String>
+    <sys:String x:Key="Layout_Grid_Cell01_Sub">Row 0 (Auto) | Column 1 + Column 2 [Primary Color]</sys:String>
+    <sys:String x:Key="Layout_Grid_CellSidebar_Desc">Barre latérale&#x0a;W: 110px&#x0a;Row 1 (1*) +&#x0a;Row 2 (65px)&#x0a;[Accent]</sys:String>
+    <sys:String x:Key="Layout_Grid_CellMain_Title">Contenu principal [Row 1, Col 1]</sys:String>
+    <sys:String x:Key="Layout_Grid_CellMain_Desc">Largeur : 2* (deux fois plus large que la colonne 2)&#x0a;Hauteur : 1* (occupe tout l'espace libre)</sys:String>
+    <sys:String x:Key="Layout_Grid_CellInfo_Title">Panneau d'info [1, 2]</sys:String>
+    <sys:String x:Key="Layout_Grid_CellFooter_Title">Pied de page [Row 2: Fixed H=65px, ColumnSpan="2"]</sys:String>
+    <sys:String x:Key="Layout_Grid_CellFooter_Desc">Hauteur fixe de 65px couvrant Col 1 et Col 2 [Error Color]</sys:String>
+    <sys:String x:Key="Layout_Grid_Theory_HowItWorks">Divise l'espace en lignes (RowDefinitions) et colonnes (ColumnDefinitions). Le conteneur WPF le plus puissant et polyvalent.</sys:String>
+    <sys:String x:Key="Layout_Grid_Theory_SizeTypesHeader">Modes de dimensionnement des cellules</sys:String>
+    <sys:String x:Key="Layout_Grid_Theory_SizeTypes">1. Absolu (ex. Width="110") : taille fixe en pixels indépendants du périphérique (DIP).&#x0a;2. Auto : calculé exactement selon la taille maximale requise par le contenu.&#x0a;3. Étoile (1*, 2*) : répartit l'espace libre restant proportionnellement aux poids (ex. 2* reçoit deux fois plus d'espace que 1*).</sys:String>
+    <sys:String x:Key="Layout_Grid_Theory_MeasureArrange">• Measure : 1) les cellules fixes et Auto sont mesurées ; 2) l'espace restant est réparti entre les cellules Star ; 3) le DesiredSize total est calculé.&#x0a;• Arrange : les enfants sont placés à l'intersection des lignes et colonnes en tenant compte de ColumnSpan et RowSpan.</sys:String>
+
+    <!-- 3. WrapPanel -->
+    <sys:String x:Key="Layout_Wrap_Title">WrapPanel (Retour à la ligne)</sys:String>
+    <sys:String x:Key="Layout_Wrap_Badge">Retour automatique en lignes / colonnes</sys:String>
+    <sys:String x:Key="Layout_Wrap_WidthLabel">Largeur du conteneur :</sys:String>
+    <sys:String x:Key="Layout_Wrap_OrientationLabel">Orientation :</sys:String>
+    <sys:String x:Key="Layout_Wrap_OrientationHorizontal">Horizontale</sys:String>
+    <sys:String x:Key="Layout_Wrap_OrientationVertical">Verticale</sys:String>
+    <sys:String x:Key="Layout_Wrap_SliderHint">Déplacez le curseur ci-dessus pour ajuster la largeur du cadre et observer le retour à la ligne en direct :</sys:String>
+    <sys:String x:Key="Layout_Wrap_Theory_HowItWorks">Dispose les éléments séquentiellement sur une ligne. Dès que la largeur disponible devient insuffisante pour l'élément suivant, celui-ci passe à la ligne suivante (ou colonne avec Orientation="Vertical").</sys:String>
+    <sys:String x:Key="Layout_Wrap_Theory_MeasureArrange">• Measure : les enfants retournent leur DesiredSize. Le panneau suit la longueur cumulée sur la ligne courante. Si availableSize.Width est dépassée, la hauteur de ligne est figée et une nouvelle ligne démarre.&#x0a;• Arrange : les éléments sont disposés ligne par ligne, alignés sur le bord supérieur ou gauche.</sys:String>
+    <sys:String x:Key="Layout_Wrap_Theory_ItemSizeHeader">Propriétés ItemWidth et ItemHeight</sys:String>
+    <sys:String x:Key="Layout_Wrap_Theory_ItemSize">Si ItemWidth/ItemHeight sont définies, WrapPanel impose des dimensions identiques à toutes les cellules, créant une grille fluide uniforme (par ex. galeries photos ou catalogues).</sys:String>
+
+    <!-- 4. DockPanel -->
+    <sys:String x:Key="Layout_Dock_Title">DockPanel (Panneau d'ancrage)</sys:String>
+    <sys:String x:Key="Layout_Dock_LastChildFillLabel">Contrôle de LastChildFill :</sys:String>
+    <sys:String x:Key="Layout_Dock_LastChildFillCheck">LastChildFill="True" (Le dernier élément remplit tout l'espace restant)</sys:String>
+    <sys:String x:Key="Layout_Dock_TopLabel">DockPanel.Dock="Top" • Menu supérieur / En-tête</sys:String>
+    <sys:String x:Key="Layout_Dock_BottomLabel">DockPanel.Dock="Bottom" • Barre d'état (Status Bar)</sys:String>
+    <sys:String x:Key="Layout_Dock_LeftDesc">Navigation / Menu gauche&#x0a;Width: 110</sys:String>
+    <sys:String x:Key="Layout_Dock_RightDesc">Propriétés / Volet droit&#x0a;Width: 115</sys:String>
+    <sys:String x:Key="Layout_Dock_CenterTitle">Last Child : Centre de l'application</sys:String>
+    <sys:String x:Key="Layout_Dock_CenterDesc">Avec LastChildFill="True", remplit automatiquement tout l'espace libre restant de la fenêtre !</sys:String>
+    <sys:String x:Key="Layout_Dock_Theory_HowItWorks">Ancre les éléments enfants sur les bords (Top, Bottom, Left, Right) via la propriété attachée DockPanel.Dock.</sys:String>
+    <sys:String x:Key="Layout_Dock_Theory_OrderHeader">Importance de l'ordre (Order of Docking)</sys:String>
+    <sys:String x:Key="Layout_Dock_Theory_Order">L'ordre de déclaration en XAML est déterminant : chaque élément suivant s'ancre dans l'espace libre restant. Un premier Dock.Top occupe toute la largeur en haut, tandis qu'un Dock.Left suivant occupe la hauteur entre Top et Bottom.</sys:String>
+    <sys:String x:Key="Layout_Dock_Theory_MeasureArrange">• Measure : le rectangle disponible diminue de la taille de chaque élément ancré.&#x0a;• Arrange : les enfants sont fixés le long de leurs bords respectifs et, avec LastChildFill="True", le dernier enfant remplit toute la zone centrale restante.</sys:String>
+
+    <!-- 5. Canvas -->
+    <sys:String x:Key="Layout_Canvas_Title">Canvas (Positionnement absolu)</sys:String>
+    <sys:String x:Key="Layout_Canvas_PosXLabel">Position X (Left) :</sys:String>
+    <sys:String x:Key="Layout_Canvas_PosYLabel">Position Y (Top) :</sys:String>
+    <sys:String x:Key="Layout_Canvas_CoordsPrefix">Coordonnées du bloc : X=</sys:String>
+    <sys:String x:Key="Layout_Canvas_PlaneHint">Plan de coordonnées : l'origine (0,0) se situe dans le coin supérieur gauche</sys:String>
+    <sys:String x:Key="Layout_Canvas_ControlledTitle">🎮 Bloc piloté</sys:String>
+    <sys:String x:Key="Layout_Canvas_ControlledZIndex">ZIndex="10" (Au-dessus)</sys:String>
+    <sys:String x:Key="Layout_Canvas_ControlledHint">Déplacez les curseurs ci-dessus !</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_HowItWorks">Fournit un positionnement explicite par coordonnées (X, Y) via les propriétés attachées : Canvas.Left, Top, Right et Bottom.</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_MeasureArrange">• Measure : Canvas renvoie (0,0) comme DesiredSize car il ne s'adapte pas automatiquement à la taille de ses enfants !&#x0a;• Arrange : chaque enfant reçoit exactement la taille demandée et est placé strictement aux coordonnées indiquées sans retour automatique.</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_ZIndexHeader">Propriété Panel.ZIndex</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_ZIndex">Définit l'ordre d'empilement sur l'axe Z. Un élément avec un ZIndex plus élevé recouvre ceux ayant une valeur inférieure.</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_WhenToUseHeader">Quand l'utiliser</sys:String>
+    <sys:String x:Key="Layout_Canvas_Theory_WhenToUse">Idéal pour les éditeurs vectoriels, diagrammes, jeux, scènes graphiques ou badges flottants. Inadapté aux formulaires responsifs.</sys:String>
+
+    <!-- 6. UniformGrid -->
+    <sys:String x:Key="Layout_Uniform_Title">UniformGrid (Grille uniforme)</sys:String>
+    <sys:String x:Key="Layout_Uniform_Badge">Taille identique pour toutes les cellules | Columns &amp; Rows</sys:String>
+    <sys:String x:Key="Layout_Uniform_ColumnsLabel">Nombre de colonnes (Columns) :</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cols2">2 colonnes</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cols3">3 colonnes</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cols4">4 colonnes</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cols6">6 colonnes</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell01">Cellule 01</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell02">Cellule 02</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell03">Cellule 03</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell04">Cellule 04</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell05">Cellule 05</sys:String>
+    <sys:String x:Key="Layout_Uniform_Cell06">Cellule 06</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_HowItWorks">Crée une grille où absolument toutes les cellules ont exactement la même largeur et la même hauteur, quel que soit leur contenu.</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_DiffHeader">Différence avec le Grid standard</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_Diff">Ne nécessite pas de déclarer RowDefinitions ni ColumnDefinitions. Il suffit d'indiquer Columns="N" ou Rows="M" pour répartir automatiquement les cellules.</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_MeasureArrange">• Measure : UniformGrid mesure tous les enfants, détermine la largeur et la hauteur maximales requises et les multiplie par le nombre de lignes/colonnes.&#x0a;• Arrange : chaque enfant reçoit une part strictement égale de l'espace total : TotalWidth / Columns et TotalHeight / Rows.</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_UseCasesHeader">Cas d'utilisation</sys:String>
+    <sys:String x:Key="Layout_Uniform_Theory_UseCases">Claviers de calculatrice, échiquiers, barres de boutons, grilles de calendrier (jours de la semaine) et vitrines de produits de taille uniforme.</sys:String>
+
+</ResourceDictionary>

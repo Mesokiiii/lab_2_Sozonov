@@ -221,9 +221,9 @@
                     <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Vertical">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
                             <Border Background="#3B82F6" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                            <TextBlock Text="1.2.1. Наименование текущей темы приложения" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="{DynamicResource Palette_Sec1_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <Border Background="#1E1B4B" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
-                                <TextBlock Text="Активная дизайн-система" Foreground="#A78BFA" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_Badge}" Foreground="#A78BFA" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                         </StackPanel>
 
@@ -235,14 +235,14 @@
                     <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Orientation="Vertical" HorizontalAlignment="Right">
                         <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,0,6">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Режим:" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
-                                <TextBlock Text="Slate Dark (WCAG AA)" Foreground="#10B981" FontWeight="Bold" FontSize="12"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_ModeLabel}" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_ModeValue}" Foreground="#10B981" FontWeight="Bold" FontSize="12"/>
                             </StackPanel>
                         </Border>
                         <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="12,6">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Палитра:" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
-                                <TextBlock Text="5 категорий • 50 оттенков" Foreground="#F8FAFC" FontWeight="SemiBold" FontSize="12"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteLabel}" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteValue}" Foreground="#F8FAFC" FontWeight="SemiBold" FontSize="12"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -254,7 +254,7 @@
                                 <TextBlock Text="ℹ" Foreground="#3B82F6" FontWeight="Bold" FontSize="13" Margin="0,0,8,0"/>
                                 <TextBlock Text="{Binding StatusNotification}" Foreground="#E2E8F0" FontSize="12"/>
                             </StackPanel>
-                            <TextBlock HorizontalAlignment="Right" Text="Буфер обмена активен" Foreground="#64748B" FontSize="11" FontStyle="Italic"/>
+                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Sec1_ClipboardActive}" Foreground="#64748B" FontSize="11" FontStyle="Italic"/>
                         </Grid>
                     </Border>
                 </Grid>
@@ -266,8 +266,8 @@
             <StackPanel Orientation="Vertical" Margin="0,0,0,8">
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <Border Background="#8B5CF6" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                    <TextBlock Text="1.2.2. Ключевые сгруппированные цвета интерфейса" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                    <TextBlock Text="(Основной, акцентный и индикаторные цвета)" FontSize="14" Foreground="#94A3B8" Margin="8,2,0,0"/>
+                    <TextBlock Text="{DynamicResource Palette_Sec2_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="{DynamicResource Palette_Sec2_Subtitle}" FontSize="14" Foreground="#94A3B8" Margin="8,2,0,0"/>
                 </StackPanel>
 
                 <!-- Grid for Primary and Accent (2 Columns) -->
@@ -282,8 +282,8 @@
                         <GroupBox.Header>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Background="#3B82F6" Width="10" Height="10" CornerRadius="5" Margin="0,0,8,0"/>
-                                <TextBlock Text="Основной цвет (Primary)" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
-                                <TextBlock Text="• Синий Royal" FontSize="12" Foreground="#93C5FD" Margin="6,1,0,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_HeaderSub}" FontSize="12" Foreground="#93C5FD" Margin="6,1,0,0"/>
                             </StackPanel>
                         </GroupBox.Header>
 
@@ -305,7 +305,7 @@
 
                             <!-- Color Details -->
                             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="Primary (Синий Royal)" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Title}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 
                                 <WrapPanel Margin="0,6,0,6">
                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
@@ -315,15 +315,15 @@
                                         <TextBlock Text="RGB: 59, 130, 246" FontFamily="Consolas" FontSize="12" Foreground="#94A3B8"/>
                                     </Border>
                                     <Border Background="#1E3A8A" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
-                                        <TextBlock Text="Главный CTA" FontSize="11" Foreground="#DBEAFE"/>
+                                        <TextBlock Text="{DynamicResource Palette_Card_Primary_Tag}" FontSize="11" Foreground="#DBEAFE"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="Роль: Основной цвет приложения. Применяется для активных вкладок, главных кнопок действий, рамок фокуса ввода и брендовых заголовков." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Role}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#3B82F6"/>
-                                    <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать RGB" Command="{Binding CopyRgbCommand}" CommandParameter="rgb(59, 130, 246)"/>
+                                    <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyHex}" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#3B82F6"/>
+                                    <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyRgb}" Command="{Binding CopyRgbCommand}" CommandParameter="rgb(59, 130, 246)"/>
                                 </StackPanel>
                             </StackPanel>
                         </Grid>
@@ -334,8 +334,8 @@
                         <GroupBox.Header>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Background="#8B5CF6" Width="10" Height="10" CornerRadius="5" Margin="0,0,8,0"/>
-                                <TextBlock Text="Акцентный цвет (Accent)" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
-                                <TextBlock Text="• Фиолетовый Indigo/Violet" FontSize="12" Foreground="#C4B5FD" Margin="6,1,0,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_HeaderSub}" FontSize="12" Foreground="#C4B5FD" Margin="6,1,0,0"/>
                             </StackPanel>
                         </GroupBox.Header>
 
@@ -357,7 +357,7 @@
 
                             <!-- Color Details -->
                             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="Accent (Фиолетовый Indigo/Violet)" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Title}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
                                 
                                 <WrapPanel Margin="0,6,0,6">
                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
@@ -367,15 +367,15 @@
                                         <TextBlock Text="RGB: 139, 92, 246" FontFamily="Consolas" FontSize="12" Foreground="#94A3B8"/>
                                     </Border>
                                     <Border Background="#4C1D95" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
-                                        <TextBlock Text="Акценты &amp; Теги" FontSize="11" Foreground="#EDE9FE"/>
+                                        <TextBlock Text="{DynamicResource Palette_Card_Accent_Tag}" FontSize="11" Foreground="#EDE9FE"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="Роль: Акцентный цвет для вторичных интерактивных элементов, бейджей категорий, переключателей, декоративных градиентов и тегов." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Role}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#8B5CF6"/>
-                                    <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать RGB" Command="{Binding CopyRgbCommand}" CommandParameter="rgb(139, 92, 246)"/>
+                                    <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyHex}" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#8B5CF6"/>
+                                    <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyRgb}" Command="{Binding CopyRgbCommand}" CommandParameter="rgb(139, 92, 246)"/>
                                 </StackPanel>
                             </StackPanel>
                         </Grid>
@@ -391,8 +391,8 @@
                                 <Border Background="#EF4444" Width="8" Height="8" CornerRadius="4" Margin="0,0,3,0"/>
                                 <Border Background="#06B6D4" Width="8" Height="8" CornerRadius="4"/>
                             </StackPanel>
-                            <TextBlock Text="Индикаторные цвета состояния (Indicator Colors)" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
-                            <TextBlock Text="• Успех (Success), Ошибка (Error), Информация (Info)" FontSize="12" Foreground="#94A3B8" Margin="8,1,0,0"/>
+                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
+                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_HeaderSub}" FontSize="12" Foreground="#94A3B8" Margin="8,1,0,0"/>
                         </StackPanel>
                     </GroupBox.Header>
 
@@ -413,8 +413,8 @@
                                     </Grid>
                                 </Border>
 
-                                <TextBlock Text="Успех (Success)" FontSize="15" FontWeight="Bold" Foreground="#10B981"/>
-                                <TextBlock Text="Изумрудный Green" FontSize="12" Foreground="#6EE7B7" Margin="0,1,0,6"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Success_Title}" FontSize="15" FontWeight="Bold" Foreground="#10B981"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Success_Sub}" FontSize="12" Foreground="#6EE7B7" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
@@ -425,7 +425,7 @@
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="Роль: Подтверждение действий, валидные поля формы, положительный статус выполнения и бейджи готовности." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Success_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#10B981"/>
@@ -444,8 +444,8 @@
                                     </Grid>
                                 </Border>
 
-                                <TextBlock Text="Ошибка (Error)" FontSize="15" FontWeight="Bold" Foreground="#EF4444"/>
-                                <TextBlock Text="Красный Rose" FontSize="12" Foreground="#FCA5A5" Margin="0,1,0,6"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Error_Title}" FontSize="15" FontWeight="Bold" Foreground="#EF4444"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Error_Sub}" FontSize="12" Foreground="#FCA5A5" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
@@ -456,7 +456,7 @@
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="Роль: Критические предупреждения, ошибки валидации, деструктивные действия (удаление) и аварийные алерты." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Error_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#EF4444"/>
@@ -475,8 +475,8 @@
                                     </Grid>
                                 </Border>
 
-                                <TextBlock Text="Информация (Info)" FontSize="15" FontWeight="Bold" Foreground="#06B6D4"/>
-                                <TextBlock Text="Голубой Cyan" FontSize="12" Foreground="#67E8F9" Margin="0,1,0,6"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Info_Title}" FontSize="15" FontWeight="Bold" Foreground="#06B6D4"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Info_Sub}" FontSize="12" Foreground="#67E8F9" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
@@ -487,7 +487,7 @@
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="Роль: Информационные сообщения, всплывающие подсказки (тултипы), справочные карточки и системные уведомления." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Info_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#06B6D4"/>
@@ -506,9 +506,9 @@
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <Border Background="#10B981" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                        <TextBlock Text="1.2.3. Таблицы палитры оттенков (10 градаций яркости)" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock Text="{DynamicResource Palette_Sec3_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
-                            <TextBlock Text="Образец • Наименование • HEX • RGB • Роль" Foreground="#94A3B8" FontSize="11"/>
+                            <TextBlock Text="{DynamicResource Palette_Sec3_ColumnsHint}" Foreground="#94A3B8" FontSize="11"/>
                         </Border>
                     </StackPanel>
 
@@ -524,7 +524,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Background="#3B82F6" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"/>
-                                    <TextBlock Text="1. Primary (Основной)"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_Primary}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -533,8 +533,8 @@
                                 <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
-                                            <TextBlock Text="Шкала яркости Primary (50 - 900)" FontWeight="SemiBold" Foreground="#93C5FD" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="Нажмите на оттенок для быстрой инспекции" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Palette_Ramp_Primary}" FontWeight="SemiBold" Foreground="#93C5FD" FontSize="13"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding PrimaryGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -558,7 +558,10 @@
                                 <!-- Table 1 DataGrid -->
                                 <DataGrid ItemsSource="{Binding PrimaryGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                        <DataGridTemplateColumn Width="120">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
@@ -566,7 +569,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Наименование оттенка" Width="200">
+                                        <DataGridTemplateColumn Width="200">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_ShadeName}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -576,7 +582,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="HEX-код" Width="130">
+                                        <DataGridTemplateColumn Width="130">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -586,7 +595,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="RGB-код" Width="170">
+                                        <DataGridTemplateColumn Width="170">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -596,7 +608,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Рекомендуемая роль в интерфейсе" Width="*">
+                                        <DataGridTemplateColumn Width="*">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_RoleFull}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -613,7 +628,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Background="#8B5CF6" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"/>
-                                    <TextBlock Text="2. Accent (Акцентный)"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_Accent}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -622,8 +637,8 @@
                                 <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
-                                            <TextBlock Text="Шкала яркости Accent (50 - 900)" FontWeight="SemiBold" Foreground="#C4B5FD" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="Нажмите на оттенок для быстрой инспекции" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Palette_Ramp_Accent}" FontWeight="SemiBold" Foreground="#C4B5FD" FontSize="13"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding AccentGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -647,7 +662,10 @@
                                 <!-- Table 2 DataGrid -->
                                 <DataGrid ItemsSource="{Binding AccentGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                        <DataGridTemplateColumn Width="120">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
@@ -655,7 +673,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Наименование оттенка" Width="200">
+                                        <DataGridTemplateColumn Width="200">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_ShadeName}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
@@ -663,7 +684,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="HEX-код" Width="130">
+                                        <DataGridTemplateColumn Width="130">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -673,7 +697,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="RGB-код" Width="170">
+                                        <DataGridTemplateColumn Width="170">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -683,7 +710,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Рекомендуемая роль в интерфейсе" Width="*">
+                                        <DataGridTemplateColumn Width="*">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_RoleFull}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -700,7 +730,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Background="#10B981" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"/>
-                                    <TextBlock Text="3. Success (Успех)"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_Success}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -709,8 +739,8 @@
                                 <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
-                                            <TextBlock Text="Шкала яркости Success (50 - 900)" FontWeight="SemiBold" Foreground="#6EE7B7" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="Нажмите на оттенок для быстрой инспекции" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Palette_Ramp_Success}" FontWeight="SemiBold" Foreground="#6EE7B7" FontSize="13"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding SuccessGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -734,7 +764,10 @@
                                 <!-- Table 3 DataGrid -->
                                 <DataGrid ItemsSource="{Binding SuccessGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                        <DataGridTemplateColumn Width="120">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
@@ -742,7 +775,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Наименование оттенка" Width="200">
+                                        <DataGridTemplateColumn Width="200">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_ShadeName}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
@@ -750,7 +786,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="HEX-код" Width="130">
+                                        <DataGridTemplateColumn Width="130">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -760,7 +799,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="RGB-код" Width="170">
+                                        <DataGridTemplateColumn Width="170">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -770,7 +812,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Рекомендуемая роль в интерфейсе" Width="*">
+                                        <DataGridTemplateColumn Width="*">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_RoleFull}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -787,7 +832,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Background="#EF4444" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"/>
-                                    <TextBlock Text="4. Error (Ошибка)"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_Error}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -796,8 +841,8 @@
                                 <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
-                                            <TextBlock Text="Шкала яркости Error (50 - 900)" FontWeight="SemiBold" Foreground="#FCA5A5" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="Нажмите на оттенок для быстрой инспекции" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Palette_Ramp_Error}" FontWeight="SemiBold" Foreground="#FCA5A5" FontSize="13"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding ErrorGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -821,7 +866,10 @@
                                 <!-- Table 4 DataGrid -->
                                 <DataGrid ItemsSource="{Binding ErrorGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                        <DataGridTemplateColumn Width="120">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
@@ -829,7 +877,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Наименование оттенка" Width="200">
+                                        <DataGridTemplateColumn Width="200">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_ShadeName}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
@@ -837,7 +888,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="HEX-код" Width="130">
+                                        <DataGridTemplateColumn Width="130">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -847,7 +901,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="RGB-код" Width="170">
+                                        <DataGridTemplateColumn Width="170">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -857,7 +914,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Рекомендуемая роль в интерфейсе" Width="*">
+                                        <DataGridTemplateColumn Width="*">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_RoleFull}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -874,7 +934,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <Border Background="#06B6D4" Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"/>
-                                    <TextBlock Text="5. Info (Информация)"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_Info}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -883,8 +943,8 @@
                                 <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
-                                            <TextBlock Text="Шкала яркости Info (50 - 900)" FontWeight="SemiBold" Foreground="#67E8F9" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="Нажмите на оттенок для быстрой инспекции" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Palette_Ramp_Info}" FontWeight="SemiBold" Foreground="#67E8F9" FontSize="13"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding InfoGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -908,7 +968,10 @@
                                 <!-- Table 5 DataGrid -->
                                 <DataGrid ItemsSource="{Binding InfoGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                        <DataGridTemplateColumn Width="120">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
@@ -916,7 +979,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Наименование оттенка" Width="200">
+                                        <DataGridTemplateColumn Width="200">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_ShadeName}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
@@ -924,7 +990,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="HEX-код" Width="130">
+                                        <DataGridTemplateColumn Width="130">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -934,7 +1003,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="RGB-код" Width="170">
+                                        <DataGridTemplateColumn Width="170">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
@@ -944,7 +1016,10 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="Рекомендуемая роль в интерфейсе" Width="*">
+                                        <DataGridTemplateColumn Width="*">
+                                            <DataGridTemplateColumn.Header>
+                                                <TextBlock Text="{DynamicResource Palette_Col_RoleFull}"/>
+                                            </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
@@ -961,7 +1036,7 @@
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="☰" FontSize="12" Margin="0,0,6,0" Foreground="#F8FAFC"/>
-                                    <TextBlock Text="Все 5 таблиц вместе"/>
+                                    <TextBlock Text="{DynamicResource Palette_Tab_AllTables}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
@@ -969,17 +1044,23 @@
                                 <!-- Group 1: Primary -->
                                 <Border Background="#151F30" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Таблица 1. Оттенки основного цвета (Primary)" FontWeight="Bold" FontSize="14" Foreground="#60A5FA" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{DynamicResource Palette_AllTable_Primary}" FontWeight="Bold" FontSize="14" Foreground="#60A5FA" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding PrimaryGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                             <DataGrid.Columns>
-                                                <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                                <DataGridTemplateColumn Width="120">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="180">
+                                                <DataGridTextColumn Binding="{Binding Name}" Width="180">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_NameShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -988,7 +1069,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="HEX-код" Binding="{Binding HexCode}" Width="120">
+                                                <DataGridTextColumn Binding="{Binding HexCode}" Width="120">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -997,7 +1081,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="RGB-код" Binding="{Binding RgbCode}" Width="160">
+                                                <DataGridTextColumn Binding="{Binding RgbCode}" Width="160">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1006,7 +1093,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="Рекомендуемая роль" Binding="{Binding Description}" Width="*">
+                                                <DataGridTextColumn Binding="{Binding Description}" Width="*">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_RoleShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="#CBD5E1"/>
@@ -1023,17 +1113,23 @@
                                 <!-- Group 2: Accent -->
                                 <Border Background="#151F30" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Таблица 2. Оттенки акцентного цвета (Accent)" FontWeight="Bold" FontSize="14" Foreground="#A78BFA" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{DynamicResource Palette_AllTable_Accent}" FontWeight="Bold" FontSize="14" Foreground="#A78BFA" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding AccentGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                             <DataGrid.Columns>
-                                                <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                                <DataGridTemplateColumn Width="120">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="180">
+                                                <DataGridTextColumn Binding="{Binding Name}" Width="180">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_NameShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -1042,7 +1138,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="HEX-код" Binding="{Binding HexCode}" Width="120">
+                                                <DataGridTextColumn Binding="{Binding HexCode}" Width="120">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1051,7 +1150,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="RGB-код" Binding="{Binding RgbCode}" Width="160">
+                                                <DataGridTextColumn Binding="{Binding RgbCode}" Width="160">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1060,7 +1162,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="Рекомендуемая роль" Binding="{Binding Description}" Width="*">
+                                                <DataGridTextColumn Binding="{Binding Description}" Width="*">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_RoleShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="#CBD5E1"/>
@@ -1077,17 +1182,23 @@
                                 <!-- Group 3: Success -->
                                 <Border Background="#151F30" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Таблица 3. Оттенки индикатора успеха (Success)" FontWeight="Bold" FontSize="14" Foreground="#34D399" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{DynamicResource Palette_AllTable_Success}" FontWeight="Bold" FontSize="14" Foreground="#34D399" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding SuccessGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                             <DataGrid.Columns>
-                                                <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                                <DataGridTemplateColumn Width="120">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="180">
+                                                <DataGridTextColumn Binding="{Binding Name}" Width="180">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_NameShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -1096,7 +1207,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="HEX-код" Binding="{Binding HexCode}" Width="120">
+                                                <DataGridTextColumn Binding="{Binding HexCode}" Width="120">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1105,7 +1219,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="RGB-код" Binding="{Binding RgbCode}" Width="160">
+                                                <DataGridTextColumn Binding="{Binding RgbCode}" Width="160">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1114,7 +1231,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="Рекомендуемая роль" Binding="{Binding Description}" Width="*">
+                                                <DataGridTextColumn Binding="{Binding Description}" Width="*">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_RoleShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="#CBD5E1"/>
@@ -1131,17 +1251,23 @@
                                 <!-- Group 4: Error -->
                                 <Border Background="#151F30" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Таблица 4. Оттенки индикатора ошибки (Error)" FontWeight="Bold" FontSize="14" Foreground="#F87171" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{DynamicResource Palette_AllTable_Error}" FontWeight="Bold" FontSize="14" Foreground="#F87171" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding ErrorGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                             <DataGrid.Columns>
-                                                <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                                <DataGridTemplateColumn Width="120">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="180">
+                                                <DataGridTextColumn Binding="{Binding Name}" Width="180">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_NameShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -1150,7 +1276,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="HEX-код" Binding="{Binding HexCode}" Width="120">
+                                                <DataGridTextColumn Binding="{Binding HexCode}" Width="120">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1159,7 +1288,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="RGB-код" Binding="{Binding RgbCode}" Width="160">
+                                                <DataGridTextColumn Binding="{Binding RgbCode}" Width="160">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1168,7 +1300,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="Рекомендуемая роль" Binding="{Binding Description}" Width="*">
+                                                <DataGridTextColumn Binding="{Binding Description}" Width="*">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_RoleShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="#CBD5E1"/>
@@ -1185,17 +1320,23 @@
                                 <!-- Group 5: Info -->
                                 <Border Background="#151F30" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Таблица 5. Оттенки индикатора информации (Info)" FontWeight="Bold" FontSize="14" Foreground="#22D3EE" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{DynamicResource Palette_AllTable_Info}" FontWeight="Bold" FontSize="14" Foreground="#22D3EE" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding InfoGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
                                             <DataGrid.Columns>
-                                                <DataGridTemplateColumn Header="Образец цвета" Width="120">
+                                                <DataGridTemplateColumn Width="120">
+                                                    <DataGridTemplateColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Swatch}"/>
+                                                    </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
-                                                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="180">
+                                                <DataGridTextColumn Binding="{Binding Name}" Width="180">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_NameShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -1204,7 +1345,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="HEX-код" Binding="{Binding HexCode}" Width="120">
+                                                <DataGridTextColumn Binding="{Binding HexCode}" Width="120">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Hex}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1213,7 +1357,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="RGB-код" Binding="{Binding RgbCode}" Width="160">
+                                                <DataGridTextColumn Binding="{Binding RgbCode}" Width="160">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_Rgb}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="FontFamily" Value="Consolas"/>
@@ -1222,7 +1369,10 @@
                                                         </Style>
                                                     </DataGridTextColumn.ElementStyle>
                                                 </DataGridTextColumn>
-                                                <DataGridTextColumn Header="Рекомендуемая роль" Binding="{Binding Description}" Width="*">
+                                                <DataGridTextColumn Binding="{Binding Description}" Width="*">
+                                                    <DataGridTextColumn.Header>
+                                                        <TextBlock Text="{DynamicResource Palette_Col_RoleShort}"/>
+                                                    </DataGridTextColumn.Header>
                                                     <DataGridTextColumn.ElementStyle>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="#CBD5E1"/>
@@ -1271,7 +1421,7 @@
                         <!-- Selected Color Details -->
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <TextBlock Text="Инспектор выбранного оттенка:" Foreground="#94A3B8" FontSize="13" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_Title}" Foreground="#94A3B8" FontSize="13" Margin="0,0,6,0"/>
                                 <TextBlock Text="{Binding SelectedColor.Name}" Foreground="#F8FAFC" FontWeight="Bold" FontSize="15"/>
                             </StackPanel>
 
@@ -1283,17 +1433,20 @@
                                     <TextBlock Text="{Binding SelectedColor.RgbCode, StringFormat='RGB: {0}'}" FontFamily="Consolas" Foreground="#CBD5E1" FontSize="12"/>
                                 </Border>
                                 <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
-                                    <TextBlock Text="{Binding SelectedColor.Category, StringFormat='Группа: {0}'}" Foreground="#C4B5FD" FontSize="12"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{DynamicResource Palette_Inspector_GroupLabel}" Foreground="#C4B5FD" FontSize="12" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{Binding SelectedColor.Category}" Foreground="#C4B5FD" FontSize="12"/>
+                                    </StackPanel>
                                 </Border>
                             </WrapPanel>
 
-                            <TextBlock Text="{Binding SelectedColor.Description, StringFormat='Роль в дизайне: {0}'}" Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                            <TextBlock Text="{Binding SelectedColorRoleText}" Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                         </StackPanel>
 
                         <!-- Copy and Action Buttons -->
                         <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Vertical">
-                            <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать HEX" Margin="0,0,0,6" Width="140" Command="{Binding CopyHexCommand}"/>
-                            <Button Style="{StaticResource ActionButtonStyle}" Content="Копировать RGB" Width="140" Command="{Binding CopyRgbCommand}"/>
+                            <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyHex}" Margin="0,0,0,6" Width="140" Command="{Binding CopyHexCommand}"/>
+                            <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyRgb}" Width="140" Command="{Binding CopyRgbCommand}"/>
                         </StackPanel>
                     </Grid>
 
@@ -1307,23 +1460,23 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock Text="Пример UI кнопки:" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_ButtonExample}" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Border Background="{Binding SelectedColor.Brush}" CornerRadius="4" Padding="10,4">
-                                    <TextBlock Text="Кнопка действия" Foreground="{Binding SelectedColor.TextBrush}" FontWeight="SemiBold" FontSize="11"/>
+                                    <TextBlock Text="{DynamicResource Palette_Inspector_ActionButton}" Foreground="{Binding SelectedColor.TextBrush}" FontWeight="SemiBold" FontSize="11"/>
                                 </Border>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Тест читаемости текста:" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_ReadabilityTest}" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Border Background="{Binding SelectedColor.Brush}" CornerRadius="4" Padding="10,4" Margin="0,0,8,0">
-                                    <TextBlock Text="Белый текст (White)" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{DynamicResource Palette_Inspector_WhiteText}" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
                                 </Border>
                                 <Border Background="{Binding SelectedColor.Brush}" CornerRadius="4" Padding="10,4">
-                                    <TextBlock Text="Тёмный текст (Slate)" Foreground="#0F172A" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock Text="{DynamicResource Palette_Inspector_DarkText}" Foreground="#0F172A" FontSize="11" FontWeight="Bold"/>
                                 </Border>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="WPF Color Swatch Inspector v1.2" Foreground="#475569" FontSize="11" FontStyle="Italic"/>
+                            <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{DynamicResource Palette_Inspector_Version}" Foreground="#475569" FontSize="11" FontStyle="Italic"/>
                         </Grid>
                     </Border>
                 </Grid>
