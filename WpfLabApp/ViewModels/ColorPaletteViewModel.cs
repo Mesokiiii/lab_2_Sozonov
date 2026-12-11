@@ -145,6 +145,13 @@ public class ColorPaletteViewModel : ObservableObject
         });
 
         LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
+        ThemeService.Instance.ThemeChanged += OnThemeChanged;
+    }
+
+    private void OnThemeChanged(ThemeOption _)
+    {
+        OnPropertyChanged(nameof(CurrentThemeName));
+        OnPropertyChanged(nameof(ThemeDescription));
     }
 
     private void OnLanguageChanged(LanguageOption _)

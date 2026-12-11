@@ -14,10 +14,10 @@
     <UserControl.Resources>
         <!-- Modern GroupBox Style -->
         <Style TargetType="GroupBox">
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="Padding" Value="14"/>
             <Setter Property="Margin" Value="0,0,0,16"/>
             <Setter Property="Template">
@@ -33,7 +33,7 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.Row="0"
-                                        Background="#151F30"
+                                        Background="{DynamicResource BgHeaderBrush}"
                                         BorderBrush="{TemplateBinding BorderBrush}"
                                         BorderThickness="0,0,0,1"
                                         CornerRadius="7,7,0,0"
@@ -55,9 +55,9 @@
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Padding" Value="14,8"/>
-            <Setter Property="Foreground" Value="#94A3B8"/>
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="Margin" Value="0,0,6,0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -73,30 +73,34 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#334155"/>
-                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="#60A5FA"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="White"/>
                             </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="#243247"/>
-                                <Setter Property="Foreground" Value="#F8FAFC"/>
-                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsSelected" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource BgCardHoverBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                            </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <!-- Dark Styled DataGrid -->
+        <!-- Themed DataGrid -->
         <Style TargetType="DataGrid">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#2A384C"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLinesBrush}"/>
             <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
-            <Setter Property="RowBackground" Value="#172234"/>
-            <Setter Property="AlternatingRowBackground" Value="#121B2A"/>
+            <Setter Property="RowBackground" Value="{DynamicResource BgRowBrush}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource BgRowAltBrush}"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
             <Setter Property="CanUserAddRows" Value="False"/>
             <Setter Property="CanUserDeleteRows" Value="False"/>
@@ -104,19 +108,19 @@
             <Setter Property="AutoGenerateColumns" Value="False"/>
             <Setter Property="RowHeight" Value="38"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="SelectionMode" Value="Single"/>
             <Setter Property="SelectionUnit" Value="FullRow"/>
             <Setter Property="ColumnHeaderStyle">
                 <Setter.Value>
                     <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="#1E293B"/>
-                        <Setter Property="Foreground" Value="#CBD5E1"/>
+                        <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
                         <Setter Property="FontWeight" Value="SemiBold"/>
                         <Setter Property="FontSize" Value="12"/>
                         <Setter Property="Padding" Value="12,8"/>
                         <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                        <Setter Property="BorderBrush" Value="#334155"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
                     </Style>
                 </Setter.Value>
             </Setter>
@@ -137,8 +141,8 @@
                         </Setter>
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="#2E2563EB"/>
-                                <Setter Property="Foreground" Value="#93C5FD"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextRowSelectedBrush}"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -150,11 +154,12 @@
                         <Setter Property="Cursor" Value="Hand"/>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#24334A"/>
+                                <Setter Property="Background" Value="{DynamicResource BgRowHoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Background" Value="#1E3A8A"/>
-                                <Setter Property="BorderBrush" Value="#3B82F6"/>
+                                <Setter Property="Background" Value="{DynamicResource BgRowSelectedBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextRowSelectedBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -164,9 +169,9 @@
 
         <!-- Modern Mini Button Style -->
         <Style x:Key="ActionButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="Foreground" Value="#E2E8F0"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,5"/>
             <Setter Property="FontSize" Value="12"/>
@@ -184,13 +189,13 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#334155"/>
-                                <Setter Property="BorderBrush" Value="#60A5FA"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Background" Value="{DynamicResource BgCardHoverBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" Value="#2563EB"/>
-                                <Setter Property="BorderBrush" Value="#2563EB"/>
+                                <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryHoverBrush}"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -207,7 +212,7 @@
             <!-- ============================================================== -->
             <!-- 1.2.1. ВЫВОД НАИМЕНОВАНИЯ ТЕКУЩЕЙ ТЕМЫ ПРИЛОЖЕНИЯ              -->
             <!-- ============================================================== -->
-            <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="20,16" Margin="0,0,0,18">
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="10" Padding="20,16" Margin="0,0,0,18">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -221,40 +226,40 @@
                     <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Vertical">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
                             <Border Background="#3B82F6" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                            <TextBlock Text="{DynamicResource Palette_Sec1_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="{DynamicResource Palette_Sec1_Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                             <Border Background="#1E1B4B" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
                                 <TextBlock Text="{DynamicResource Palette_Sec1_Badge}" Foreground="#A78BFA" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                         </StackPanel>
 
                         <TextBlock Text="{Binding CurrentThemeName}" FontSize="15" FontWeight="SemiBold" Foreground="#60A5FA" Margin="18,0,0,4"/>
-                        <TextBlock Text="{Binding ThemeDescription}" FontSize="13" Foreground="#94A3B8" TextWrapping="Wrap" Margin="18,0,0,0" MaxWidth="820"/>
+                        <TextBlock Text="{Binding ThemeDescription}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="18,0,0,0" MaxWidth="820"/>
                     </StackPanel>
 
                     <!-- Theme Specs / Badges -->
                     <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Orientation="Vertical" HorizontalAlignment="Right">
-                        <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,0,6">
+                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,0,6">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Palette_Sec1_ModeLabel}" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_ModeLabel}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,0,6,0"/>
                                 <TextBlock Text="{DynamicResource Palette_Sec1_ModeValue}" Foreground="#10B981" FontWeight="Bold" FontSize="12"/>
                             </StackPanel>
                         </Border>
-                        <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="12,6">
+                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,6">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteLabel}" Foreground="#64748B" FontSize="12" Margin="0,0,6,0"/>
-                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteValue}" Foreground="#F8FAFC" FontWeight="SemiBold" FontSize="12"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteLabel}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Sec1_PaletteValue}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="12"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
                     <!-- Real-Time Notification Toast Bar -->
-                    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#0F172A" BorderBrush="#2563EB" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,12,0,0">
+                    <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="#2563EB" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,12,0,0">
                         <Grid>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="ℹ" Foreground="#3B82F6" FontWeight="Bold" FontSize="13" Margin="0,0,8,0"/>
                                 <TextBlock Text="{Binding StatusNotification}" Foreground="#E2E8F0" FontSize="12"/>
                             </StackPanel>
-                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Sec1_ClipboardActive}" Foreground="#64748B" FontSize="11" FontStyle="Italic"/>
+                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Sec1_ClipboardActive}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontStyle="Italic"/>
                         </Grid>
                     </Border>
                 </Grid>
@@ -266,8 +271,8 @@
             <StackPanel Orientation="Vertical" Margin="0,0,0,8">
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                     <Border Background="#8B5CF6" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                    <TextBlock Text="{DynamicResource Palette_Sec2_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                    <TextBlock Text="{DynamicResource Palette_Sec2_Subtitle}" FontSize="14" Foreground="#94A3B8" Margin="8,2,0,0"/>
+                    <TextBlock Text="{DynamicResource Palette_Sec2_Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource Palette_Sec2_Subtitle}" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" Margin="8,2,0,0"/>
                 </StackPanel>
 
                 <!-- Grid for Primary and Accent (2 Columns) -->
@@ -282,7 +287,7 @@
                         <GroupBox.Header>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Background="#3B82F6" Width="10" Height="10" CornerRadius="5" Margin="0,0,8,0"/>
-                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Header}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 <TextBlock Text="{DynamicResource Palette_Card_Primary_HeaderSub}" FontSize="12" Foreground="#93C5FD" Margin="6,1,0,0"/>
                             </StackPanel>
                         </GroupBox.Header>
@@ -305,21 +310,21 @@
 
                             <!-- Color Details -->
                             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Title}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 
                                 <WrapPanel Margin="0,6,0,6">
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="HEX: #3B82F6" FontFamily="Consolas" FontSize="12" Foreground="#60A5FA"/>
                                     </Border>
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
-                                        <TextBlock Text="RGB: 59, 130, 246" FontFamily="Consolas" FontSize="12" Foreground="#94A3B8"/>
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                        <TextBlock Text="RGB: 59, 130, 246" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </Border>
-                                    <Border Background="#1E3A8A" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
-                                        <TextBlock Text="{DynamicResource Palette_Card_Primary_Tag}" FontSize="11" Foreground="#DBEAFE"/>
+                                    <Border Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                        <TextBlock Text="{DynamicResource Palette_Card_Primary_Tag}" FontSize="11" Foreground="{DynamicResource PrimaryBrush}"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Role}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Primary_Role}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyHex}" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#3B82F6"/>
@@ -334,7 +339,7 @@
                         <GroupBox.Header>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Border Background="#8B5CF6" Width="10" Height="10" CornerRadius="5" Margin="0,0,8,0"/>
-                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Header}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 <TextBlock Text="{DynamicResource Palette_Card_Accent_HeaderSub}" FontSize="12" Foreground="#C4B5FD" Margin="6,1,0,0"/>
                             </StackPanel>
                         </GroupBox.Header>
@@ -357,21 +362,21 @@
 
                             <!-- Color Details -->
                             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Title}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 
                                 <WrapPanel Margin="0,6,0,6">
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="HEX: #8B5CF6" FontFamily="Consolas" FontSize="12" Foreground="#A78BFA"/>
                                     </Border>
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
-                                        <TextBlock Text="RGB: 139, 92, 246" FontFamily="Consolas" FontSize="12" Foreground="#94A3B8"/>
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                        <TextBlock Text="RGB: 139, 92, 246" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </Border>
                                     <Border Background="#4C1D95" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="{DynamicResource Palette_Card_Accent_Tag}" FontSize="11" Foreground="#EDE9FE"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Role}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Accent_Role}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="{DynamicResource Palette_Btn_CopyHex}" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#8B5CF6"/>
@@ -391,8 +396,8 @@
                                 <Border Background="#EF4444" Width="8" Height="8" CornerRadius="4" Margin="0,0,3,0"/>
                                 <Border Background="#06B6D4" Width="8" Height="8" CornerRadius="4"/>
                             </StackPanel>
-                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_Header}" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC"/>
-                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_HeaderSub}" FontSize="12" Foreground="#94A3B8" Margin="8,1,0,0"/>
+                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_Header}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Palette_Card_Indicators_HeaderSub}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="8,1,0,0"/>
                         </StackPanel>
                     </GroupBox.Header>
 
@@ -404,7 +409,7 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Card 1: Success -->
-                        <Border Grid.Column="0" Background="#151E2E" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                        <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
                             <StackPanel Orientation="Vertical">
                                 <Border Height="64" Background="#10B981" CornerRadius="6" BorderBrush="#34D399" BorderThickness="1" Margin="0,0,0,10">
                                     <Grid>
@@ -417,15 +422,15 @@
                                 <TextBlock Text="{DynamicResource Palette_Card_Success_Sub}" FontSize="12" Foreground="#6EE7B7" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="HEX: #10B981" FontFamily="Consolas" FontSize="11" Foreground="#34D399"/>
                                     </Border>
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
-                                        <TextBlock Text="RGB: 16, 185, 129" FontFamily="Consolas" FontSize="11" Foreground="#94A3B8"/>
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
+                                        <TextBlock Text="RGB: 16, 185, 129" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="{DynamicResource Palette_Card_Success_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Success_Role}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#10B981"/>
@@ -435,7 +440,7 @@
                         </Border>
 
                         <!-- Card 2: Error -->
-                        <Border Grid.Column="1" Background="#151E2E" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="12" Margin="4,0,4,0">
+                        <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="12" Margin="4,0,4,0">
                             <StackPanel Orientation="Vertical">
                                 <Border Height="64" Background="#EF4444" CornerRadius="6" BorderBrush="#F87171" BorderThickness="1" Margin="0,0,0,10">
                                     <Grid>
@@ -448,15 +453,15 @@
                                 <TextBlock Text="{DynamicResource Palette_Card_Error_Sub}" FontSize="12" Foreground="#FCA5A5" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="HEX: #EF4444" FontFamily="Consolas" FontSize="11" Foreground="#F87171"/>
                                     </Border>
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
-                                        <TextBlock Text="RGB: 239, 68, 68" FontFamily="Consolas" FontSize="11" Foreground="#94A3B8"/>
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
+                                        <TextBlock Text="RGB: 239, 68, 68" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="{DynamicResource Palette_Card_Error_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Error_Role}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#EF4444"/>
@@ -466,7 +471,7 @@
                         </Border>
 
                         <!-- Card 3: Info -->
-                        <Border Grid.Column="2" Background="#151E2E" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="12" Margin="8,0,0,0">
+                        <Border Grid.Column="2" Background="{DynamicResource BgHeaderBrush}" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="12" Margin="8,0,0,0">
                             <StackPanel Orientation="Vertical">
                                 <Border Height="64" Background="#06B6D4" CornerRadius="6" BorderBrush="#22D3EE" BorderThickness="1" Margin="0,0,0,10">
                                     <Grid>
@@ -479,15 +484,15 @@
                                 <TextBlock Text="{DynamicResource Palette_Card_Info_Sub}" FontSize="12" Foreground="#67E8F9" Margin="0,1,0,6"/>
 
                                 <WrapPanel Margin="0,0,0,8">
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,6,4">
                                         <TextBlock Text="HEX: #06B6D4" FontFamily="Consolas" FontSize="11" Foreground="#22D3EE"/>
                                     </Border>
-                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
-                                        <TextBlock Text="RGB: 6, 182, 212" FontFamily="Consolas" FontSize="11" Foreground="#94A3B8"/>
+                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="0,0,0,4">
+                                        <TextBlock Text="RGB: 6, 182, 212" FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </Border>
                                 </WrapPanel>
 
-                                <TextBlock Text="{DynamicResource Palette_Card_Info_Role}" FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
+                                <TextBlock Text="{DynamicResource Palette_Card_Info_Role}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="48"/>
 
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource ActionButtonStyle}" Content="HEX" Margin="0,0,6,0" Command="{Binding CopyHexCommand}" CommandParameter="#06B6D4"/>
@@ -502,13 +507,13 @@
             <!-- ============================================================== -->
             <!-- 1.2.3. ТАБЛИЦЫ С ЦВЕТОВОЙ ПАЛИТРОЙ ОТТЕНКОВ (10 ОТТЕНКОВ)       -->
             <!-- ============================================================== -->
-            <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                         <Border Background="#10B981" Width="8" Height="22" CornerRadius="4" Margin="0,0,10,0"/>
-                        <TextBlock Text="{DynamicResource Palette_Sec3_Title}" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
-                            <TextBlock Text="{DynamicResource Palette_Sec3_ColumnsHint}" Foreground="#94A3B8" FontSize="11"/>
+                        <TextBlock Text="{DynamicResource Palette_Sec3_Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="8,2" Margin="12,0,0,0">
+                            <TextBlock Text="{DynamicResource Palette_Sec3_ColumnsHint}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </StackPanel>
 
@@ -530,11 +535,11 @@
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Strip Ramp Header -->
-                                <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{DynamicResource Palette_Ramp_Primary}" FontWeight="SemiBold" Foreground="#93C5FD" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding PrimaryGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -545,7 +550,7 @@
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Background="Transparent" BorderThickness="0" Padding="2" Command="{Binding DataContext.SelectShadeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTipService.ToolTip="{Binding Name}">
-                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="#334155" BorderThickness="1">
+                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                                                             <TextBlock Text="{Binding Shade}" Foreground="{Binding TextBrush}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                     </Button>
@@ -564,7 +569,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -576,7 +581,7 @@
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -588,7 +593,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding HexCode}" FontFamily="Consolas" Foreground="#60A5FA" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
@@ -601,8 +606,8 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="#94A3B8" FontSize="12"/>
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -614,7 +619,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -634,11 +639,11 @@
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Strip Ramp Header -->
-                                <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{DynamicResource Palette_Ramp_Accent}" FontWeight="SemiBold" Foreground="#C4B5FD" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding AccentGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -649,7 +654,7 @@
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Background="Transparent" BorderThickness="0" Padding="2" Command="{Binding DataContext.SelectShadeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTipService.ToolTip="{Binding Name}">
-                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="#334155" BorderThickness="1">
+                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                                                             <TextBlock Text="{Binding Shade}" Foreground="{Binding TextBrush}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                     </Button>
@@ -668,7 +673,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -679,7 +684,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -690,7 +695,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding HexCode}" FontFamily="Consolas" Foreground="#A78BFA" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
@@ -703,8 +708,8 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="#94A3B8" FontSize="12"/>
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -716,7 +721,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -736,11 +741,11 @@
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Strip Ramp Header -->
-                                <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{DynamicResource Palette_Ramp_Success}" FontWeight="SemiBold" Foreground="#6EE7B7" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding SuccessGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -751,7 +756,7 @@
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Background="Transparent" BorderThickness="0" Padding="2" Command="{Binding DataContext.SelectShadeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTipService.ToolTip="{Binding Name}">
-                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="#334155" BorderThickness="1">
+                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                                                             <TextBlock Text="{Binding Shade}" Foreground="{Binding TextBrush}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                     </Button>
@@ -770,7 +775,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -781,7 +786,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -792,7 +797,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding HexCode}" FontFamily="Consolas" Foreground="#34D399" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
@@ -805,8 +810,8 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="#94A3B8" FontSize="12"/>
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -818,7 +823,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -838,11 +843,11 @@
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Strip Ramp Header -->
-                                <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{DynamicResource Palette_Ramp_Error}" FontWeight="SemiBold" Foreground="#FCA5A5" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding ErrorGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -853,7 +858,7 @@
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Background="Transparent" BorderThickness="0" Padding="2" Command="{Binding DataContext.SelectShadeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTipService.ToolTip="{Binding Name}">
-                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="#334155" BorderThickness="1">
+                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                                                             <TextBlock Text="{Binding Shade}" Foreground="{Binding TextBrush}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                     </Button>
@@ -872,7 +877,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -883,7 +888,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -894,7 +899,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding HexCode}" FontFamily="Consolas" Foreground="#F87171" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
@@ -907,8 +912,8 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="#94A3B8" FontSize="12"/>
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -920,7 +925,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -940,11 +945,11 @@
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Strip Ramp Header -->
-                                <Border Background="#151F30" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
                                     <StackPanel Orientation="Vertical">
                                         <Grid Margin="0,0,0,8">
                                             <TextBlock Text="{DynamicResource Palette_Ramp_Info}" FontWeight="SemiBold" Foreground="#67E8F9" FontSize="13"/>
-                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="#64748B" FontSize="11"/>
+                                            <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Palette_Ramp_Hint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{Binding InfoGroup.Shades}">
                                             <ItemsControl.ItemsPanel>
@@ -955,7 +960,7 @@
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Button Background="Transparent" BorderThickness="0" Padding="2" Command="{Binding DataContext.SelectShadeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTipService.ToolTip="{Binding Name}">
-                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="#334155" BorderThickness="1">
+                                                        <Border Background="{Binding Brush}" CornerRadius="5" Height="42" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                                                             <TextBlock Text="{Binding Shade}" Foreground="{Binding TextBrush}" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                     </Button>
@@ -974,7 +979,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                    <Border Background="{Binding Brush}" CornerRadius="5" Width="70" Height="26" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -985,7 +990,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -996,7 +1001,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
                                                         <TextBlock Text="{Binding HexCode}" FontFamily="Consolas" Foreground="#22D3EE" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
@@ -1009,8 +1014,8 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="#94A3B8" FontSize="12"/>
+                                                    <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding RgbCode}" FontFamily="Consolas" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12"/>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -1022,7 +1027,7 @@
                                             </DataGridTemplateColumn.Header>
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Description}" Foreground="#CBD5E1" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
@@ -1035,14 +1040,14 @@
                         <TabItem>
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="☰" FontSize="12" Margin="0,0,6,0" Foreground="#F8FAFC"/>
+                                    <TextBlock Text="☰" FontSize="12" Margin="0,0,6,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="{DynamicResource Palette_Tab_AllTables}"/>
                                 </StackPanel>
                             </TabItem.Header>
 
                             <StackPanel Margin="0,12,0,0" Orientation="Vertical">
                                 <!-- Group 1: Primary -->
-                                <Border Background="#151F30" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
                                         <TextBlock Text="{DynamicResource Palette_AllTable_Primary}" FontWeight="Bold" FontSize="14" Foreground="#60A5FA" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding PrimaryGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
@@ -1053,7 +1058,7 @@
                                                     </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
@@ -1111,7 +1116,7 @@
                                 </Border>
 
                                 <!-- Group 2: Accent -->
-                                <Border Background="#151F30" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
                                         <TextBlock Text="{DynamicResource Palette_AllTable_Accent}" FontWeight="Bold" FontSize="14" Foreground="#A78BFA" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding AccentGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
@@ -1122,7 +1127,7 @@
                                                     </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
@@ -1180,7 +1185,7 @@
                                 </Border>
 
                                 <!-- Group 3: Success -->
-                                <Border Background="#151F30" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
                                         <TextBlock Text="{DynamicResource Palette_AllTable_Success}" FontWeight="Bold" FontSize="14" Foreground="#34D399" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding SuccessGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
@@ -1191,7 +1196,7 @@
                                                     </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
@@ -1249,7 +1254,7 @@
                                 </Border>
 
                                 <!-- Group 4: Error -->
-                                <Border Background="#151F30" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
                                         <TextBlock Text="{DynamicResource Palette_AllTable_Error}" FontWeight="Bold" FontSize="14" Foreground="#F87171" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding ErrorGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
@@ -1260,7 +1265,7 @@
                                                     </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
@@ -1318,7 +1323,7 @@
                                 </Border>
 
                                 <!-- Group 5: Info -->
-                                <Border Background="#151F30" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                                <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
                                     <StackPanel Orientation="Vertical">
                                         <TextBlock Text="{DynamicResource Palette_AllTable_Info}" FontWeight="Bold" FontSize="14" Foreground="#22D3EE" Margin="0,0,0,8"/>
                                         <DataGrid ItemsSource="{Binding InfoGroup.Shades}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" MaxHeight="430">
@@ -1329,7 +1334,7 @@
                                                     </DataGridTemplateColumn.Header>
                                                     <DataGridTemplateColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="#475569" BorderThickness="1" HorizontalAlignment="Left"/>
+                                                            <Border Background="{Binding Brush}" CornerRadius="4" Width="70" Height="24" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" HorizontalAlignment="Left"/>
                                                         </DataTemplate>
                                                     </DataGridTemplateColumn.CellTemplate>
                                                 </DataGridTemplateColumn>
@@ -1394,7 +1399,7 @@
             <!-- ============================================================== -->
             <!-- ИНСПЕКТОР ВЫБРАННОГО ОТТЕНКА (LIVE SHADE INSPECTOR)            -->
             <!-- ============================================================== -->
-            <Border Background="#151F30" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="10" Padding="18" Margin="0,0,0,16">
+            <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="10" Padding="18" Margin="0,0,0,16">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -1409,7 +1414,7 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Large Selected Color Preview -->
-                        <Border Grid.Column="0" Width="130" Height="100" Background="{Binding SelectedColor.Brush}" CornerRadius="8" BorderBrush="#475569" BorderThickness="1.5" Margin="0,0,18,0" VerticalAlignment="Center">
+                        <Border Grid.Column="0" Width="130" Height="100" Background="{Binding SelectedColor.Brush}" CornerRadius="8" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1.5" Margin="0,0,18,0" VerticalAlignment="Center">
                             <Grid>
                                 <TextBlock Text="{Binding SelectedColor.Shade}" Foreground="{Binding SelectedColor.TextBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 <Border Background="#25000000" CornerRadius="0,0,7,7" VerticalAlignment="Bottom" Height="22">
@@ -1421,18 +1426,18 @@
                         <!-- Selected Color Details -->
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                <TextBlock Text="{DynamicResource Palette_Inspector_Title}" Foreground="#94A3B8" FontSize="13" Margin="0,0,6,0"/>
-                                <TextBlock Text="{Binding SelectedColor.Name}" Foreground="#F8FAFC" FontWeight="Bold" FontSize="15"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_Title}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding SelectedColor.Name}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Bold" FontSize="15"/>
                             </StackPanel>
 
                             <WrapPanel Margin="0,2,0,6">
-                                <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
+                                <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
                                     <TextBlock Text="{Binding SelectedColor.HexCode, StringFormat='HEX: {0}'}" FontFamily="Consolas" Foreground="#60A5FA" FontWeight="Bold" FontSize="12"/>
                                 </Border>
-                                <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
-                                    <TextBlock Text="{Binding SelectedColor.RgbCode, StringFormat='RGB: {0}'}" FontFamily="Consolas" Foreground="#CBD5E1" FontSize="12"/>
+                                <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
+                                    <TextBlock Text="{Binding SelectedColor.RgbCode, StringFormat='RGB: {0}'}" FontFamily="Consolas" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12"/>
                                 </Border>
-                                <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
+                                <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,4">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{DynamicResource Palette_Inspector_GroupLabel}" Foreground="#C4B5FD" FontSize="12" Margin="0,0,4,0"/>
                                         <TextBlock Text="{Binding SelectedColor.Category}" Foreground="#C4B5FD" FontSize="12"/>
@@ -1440,7 +1445,7 @@
                                 </Border>
                             </WrapPanel>
 
-                            <TextBlock Text="{Binding SelectedColorRoleText}" Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                            <TextBlock Text="{Binding SelectedColorRoleText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
                         </StackPanel>
 
                         <!-- Copy and Action Buttons -->
@@ -1451,7 +1456,7 @@
                     </Grid>
 
                     <!-- Interactive Contrast & Component Preview -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,14,0,0">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,14,0,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -1460,14 +1465,14 @@
                             </Grid.ColumnDefinitions>
 
                             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock Text="{DynamicResource Palette_Inspector_ButtonExample}" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_ButtonExample}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Border Background="{Binding SelectedColor.Brush}" CornerRadius="4" Padding="10,4">
                                     <TextBlock Text="{DynamicResource Palette_Inspector_ActionButton}" Foreground="{Binding SelectedColor.TextBrush}" FontWeight="SemiBold" FontSize="11"/>
                                 </Border>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Palette_Inspector_ReadabilityTest}" Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{DynamicResource Palette_Inspector_ReadabilityTest}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Border Background="{Binding SelectedColor.Brush}" CornerRadius="4" Padding="10,4" Margin="0,0,8,0">
                                     <TextBlock Text="{DynamicResource Palette_Inspector_WhiteText}" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
                                 </Border>

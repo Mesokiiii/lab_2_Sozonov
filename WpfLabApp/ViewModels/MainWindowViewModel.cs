@@ -1,3 +1,4 @@
+using System.Windows.Media;
 using WpfLabApp.Common;
 using WpfLabApp.Models.Personalization;
 using WpfLabApp.Services.Implementations;
@@ -6,7 +7,7 @@ namespace WpfLabApp.ViewModels;
 
 /// <summary>
 /// Главная модель представления окна приложения (MainWindow).
-/// Инкапсулирует статусную строку, выбранную вкладку, смену языка и системные команды.
+/// Инкапсулирует статусную строку, выбранную вкладку, смену темы, языка и шрифта.
 /// </summary>
 public class MainWindowViewModel : ObservableObject
 {
@@ -27,6 +28,23 @@ public class MainWindowViewModel : ObservableObject
             }
         }
     }
+
+    public IReadOnlyList<ThemeOption> AvailableThemes => ThemeService.Instance.AvailableThemes;
+
+    public ThemeOption SelectedTheme
+    {
+        get => ThemeService.Instance.CurrentTheme;
+        set
+        {
+            if (value != null && !Equals(ThemeService.Instance.CurrentTheme, value))
+            {
+                ThemeService.Instance.SetTheme(value);
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public FontFamily CurrentFontFamily => ThemeService.Instance.CurrentFontFamily;
 
     public string StatusMessage
     {
@@ -55,6 +73,17 @@ public class MainWindowViewModel : ObservableObject
         {
             OnPropertyChanged(nameof(SelectedLanguage));
             StatusMessage = LocalizationService.Instance.Format("Common_StatusLanguageChanged", language.DisplayName);
+        };
+
+        ThemeService.Instance.ThemeChanged += theme =>
+        {
+            OnPropertyChanged(nameof(SelectedTheme));
+            StatusMessage = LocalizationService.Instance.Format("Common_StatusThemeChanged", theme.Name);
+        };
+
+        ThemeService.Instance.FontChanged += _ =>
+        {
+            OnPropertyChanged(nameof(CurrentFontFamily));
         };
     }
 }

@@ -8,11 +8,14 @@ namespace WpfLabApp.Models
         private const string DefaultThemeName = "Современная тёмная палитра (Modern Slate & Violet Accent)";
         private const string DefaultThemeDescription = "Сбалансированная высококонтрастная тёмная дизайн-система на базе палитр Slate и Material/Tailwind с 10 градуированными оттенками на каждую цветовую категорию.";
 
-        public static string CurrentThemeName =>
-            LocalizationService.Instance.GetString("Palette_Theme_Name", DefaultThemeName);
+        public static string CurrentThemeName => ThemeService.Instance.CurrentTheme.Name;
 
-        public static string ThemeDescription =>
-            LocalizationService.Instance.GetString("Palette_Theme_Description", DefaultThemeDescription);
+        public static string ThemeDescription => ThemeService.Instance.ResolvedThemeCode switch
+        {
+            "Light" => "Clean Modern Light palette with high-contrast slate typography and accessible primary/accent shades.",
+            "Cyberpunk" => "High-contrast Cyberpunk Neon dark palette with magenta primary and electric cyan accents.",
+            _ => LocalizationService.Instance.GetString("Palette_Theme_Description", DefaultThemeDescription)
+        };
 
         private static ColorItem CreateShade(
             string category,

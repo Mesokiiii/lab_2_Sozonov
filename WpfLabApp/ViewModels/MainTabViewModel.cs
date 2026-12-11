@@ -10,7 +10,7 @@ namespace WpfLabApp.ViewModels;
 
 /// <summary>
 /// Модель представления вкладки «1.1. Основное» (ТЗ 1.1).
-/// Управляет списками персонализации (темы, языки, шрифты, кегль), динамической локализацией и логикой Live Preview.
+/// Управляет списками персонализации (темы, языки, шрифты, кегль), динамической темой/локализацией и логикой Live Preview.
 /// </summary>
 public class MainTabViewModel : ObservableObject
 {
@@ -24,6 +24,7 @@ public class MainTabViewModel : ObservableObject
     private bool _isBold;
     private bool _isItalic;
     private string _customPreviewText;
+    private bool _isSyncingTheme;
     private bool _isSyncingLanguage;
     private bool _isUpdatingLocalization;
     private bool _isCustomPreviewModified;
@@ -35,7 +36,13 @@ public class MainTabViewModel : ObservableObject
     public ThemeOption? SelectedTheme
     {
         get => _selectedTheme;
-        set => SetProperty(ref _selectedTheme, value);
+        set
+        {
+            if (SetProperty(ref _selectedTheme, value) && value != null && !_isSyncingTheme)
+            {
+                ThemeService.Instance.SetTheme(value);
+            }
+        }
     }
 
     public LanguageOption? SelectedLanguage
@@ -53,7 +60,13 @@ public class MainTabViewModel : ObservableObject
     public FontOption? SelectedFont
     {
         get => _selectedFont;
-        set => SetProperty(ref _selectedFont, value);
+        set
+        {
+            if (SetProperty(ref _selectedFont, value) && value != null)
+            {
+                ThemeService.Instance.SetFontFamily(value.FontFamilyName);
+            }
+        }
     }
 
     public double FontSize
@@ -106,12 +119,25 @@ public class MainTabViewModel : ObservableObject
             }
         });
 
-        // Инициализация тем
-        AvailableThemes.Add(new ThemeOption("Тёмная (Dark Slate)", "Современная глубокая тёмная палитра Slate", "#3B82F6", "DarkSlate"));
-        AvailableThemes.Add(new ThemeOption("Светлая (Modern Light)", "Чистая светлая корпоративная тема", "#2563EB", "Light"));
-        AvailableThemes.Add(new ThemeOption("Киберпанк (Neon)", "Высококонтрастная неоновая палитра", "#8B5CF6", "Cyberpunk"));
-        AvailableThemes.Add(new ThemeOption("Системная", "Автоматическое следование настройкам Windows", "#64748B", "System"));
-        SelectedTheme = AvailableThemes[0];
+        // Инициализация тем из общего ThemeService
+        foreach (var theme in ThemeService.Instance.AvailableThemes)
+        {
+            AvailableThemes.Add(theme);
+        }
+
+        _isSyncingTheme = true;
+        try
+        {
+            SelectedTheme = AvailableThemes.FirstOrDefault(
+                t => string.Equals(t.Code, ThemeService.Instance.CurrentTheme.Code, StringComparison.OrdinalIgnoreCase))
+                ?? AvailableThemes.FirstOrDefault();
+        }
+        finally
+        {
+            _isSyncingTheme = false;
+        }
+
+        ThemeService.Instance.ThemeChanged += OnThemeChanged;
 
         // Инициализация языков из общего LocalizationService
         foreach (var language in LocalizationService.Instance.AvailableLanguages)
@@ -141,7 +167,27 @@ public class MainTabViewModel : ObservableObject
         AvailableFonts.Add(new FontOption("Times New Roman", "Serif", "Times New Roman — традиционная антиква с засечками"));
         AvailableFonts.Add(new FontOption("Trebuchet MS", "Sans-Serif", "Trebuchet MS — гуманистический гротеск"));
         AvailableFonts.Add(new FontOption("Verdana", "Sans-Serif", "Verdana — оптимизированный для экранов шрифт"));
-        SelectedFont = AvailableFonts[0];
+        SelectedFont = AvailableFonts.FirstOrDefault(
+            f => string.Equals(f.FontFamilyName, ThemeService.Instance.CurrentFontFamily.Source, StringComparison.OrdinalIgnoreCase))
+            ?? AvailableFonts[0];
+    }
+
+    private void OnThemeChanged(ThemeOption newTheme)
+    {
+        _isSyncingTheme = true;
+        try
+        {
+            var match = AvailableThemes.FirstOrDefault(
+                t => string.Equals(t.Code, newTheme.Code, StringComparison.OrdinalIgnoreCase));
+            if (match != null)
+            {
+                SelectedTheme = match;
+            }
+        }
+        finally
+        {
+            _isSyncingTheme = false;
+        }
     }
 
     private void OnLanguageChanged(LanguageOption newLanguage)

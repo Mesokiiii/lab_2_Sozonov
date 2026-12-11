@@ -16,8 +16,8 @@
         <conv:EqualityToBooleanConverter x:Key="EqualityToBoolConverter"/>
         <!-- Common Container Card Style -->
         <Style x:Key="ContainerCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource BgCardBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="20"/>
@@ -45,21 +45,21 @@
         <Style x:Key="CardHeaderTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         </Style>
 
         <!-- Theory Subtitle -->
         <Style x:Key="TheorySubHeader" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
             <Setter Property="Margin" Value="0,10,0,3"/>
         </Style>
 
         <!-- Theory Body -->
         <Style x:Key="TheoryBody" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="LineHeight" Value="18"/>
         </Style>
@@ -108,9 +108,9 @@
 
         <!-- Nav Button Style -->
         <Style x:Key="NavPillButton" TargetType="Button">
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,6"/>
             <Setter Property="Margin" Value="0,0,8,0"/>
@@ -123,9 +123,9 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="{StaticResource PrimaryHoverBrush}"/>
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource PrimaryHoverBrush}"/>
                                 <Setter Property="Foreground" Value="White"/>
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -138,7 +138,7 @@
         <StackPanel Orientation="Vertical" Margin="4">
 
             <!-- Intro Header & Quick Navigation -->
-            <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,0,20">
+            <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,0,20">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -147,30 +147,30 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0">
-                        <TextBlock Text="{DynamicResource Layout_Intro_Title}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Layout_Intro_Title}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                         <TextBlock Text="{DynamicResource Layout_Intro_Subtitle}" 
-                                   Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                   Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
 
                     <!-- Feature Pills -->
                     <WrapPanel Grid.Row="1" Margin="0,12,0,12">
-                        <Border Style="{StaticResource BadgeBorder}" Background="#1E1B4B" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="{DynamicResource Layout_Pill_MeasureArrange}" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgBadgeAccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" Margin="0,0,8,6">
+                            <TextBlock Text="{DynamicResource Layout_Pill_MeasureArrange}" Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
-                        <Border Style="{StaticResource BadgeBorder}" Background="#022C22" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="{DynamicResource Layout_Pill_ThemeColors}" Foreground="{StaticResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource BadgeBorder}" Background="#022C22" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1" Margin="0,0,8,6">
+                            <TextBlock Text="{DynamicResource Layout_Pill_ThemeColors}" Foreground="{DynamicResource SuccessBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
-                        <Border Style="{StaticResource BadgeBorder}" Background="#172554" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="{DynamicResource Layout_Pill_Positioning}" Foreground="{StaticResource PrimaryBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource BadgeBorder}" Background="#172554" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" Margin="0,0,8,6">
+                            <TextBlock Text="{DynamicResource Layout_Pill_Positioning}" Foreground="{DynamicResource PrimaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
-                        <Border Style="{StaticResource BadgeBorder}" Background="#3F1D1D" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1" Margin="0,0,8,6">
-                            <TextBlock Text="{DynamicResource Layout_Pill_Interactive}" Foreground="{StaticResource ErrorBrush}" FontSize="11" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource BadgeBorder}" Background="#3F1D1D" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" Margin="0,0,8,6">
+                            <TextBlock Text="{DynamicResource Layout_Pill_Interactive}" Foreground="{DynamicResource ErrorBrush}" FontSize="11" FontWeight="SemiBold"/>
                         </Border>
                     </WrapPanel>
 
                     <!-- Quick Jump Navigation Buttons -->
                     <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Layout_QuickJump}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
+                        <TextBlock Text="{DynamicResource Layout_QuickJump}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="12"/>
                         <Button Content="1. StackPanel" Style="{StaticResource NavPillButton}" Click="NavStackPanel_Click"/>
                         <Button Content="2. Grid" Style="{StaticResource NavPillButton}" Click="NavGrid_Click"/>
                         <Button Content="3. WrapPanel" Style="{StaticResource NavPillButton}" Click="NavWrapPanel_Click"/>
@@ -204,18 +204,18 @@
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Stack_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Orientation: Vertical / Horizontal" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="Orientation: Vertical / Horizontal" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Layout_Stack_OrientationLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <RadioButton x:Name="RbStackVertical" Content="{DynamicResource Layout_Stack_OrientationVertical}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                            <RadioButton x:Name="RbStackHorizontal" Content="{DynamicResource Layout_Stack_OrientationHorizontal}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="StackOrientation" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                            <CheckBox x:Name="CbStackFixedSizes" Content="{DynamicResource Layout_Stack_FixedSizes}" IsChecked="{Binding IsFixedStackSizes, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource Layout_Stack_OrientationLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <RadioButton x:Name="RbStackVertical" Content="{DynamicResource Layout_Stack_OrientationVertical}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="StackOrientation" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <RadioButton x:Name="RbStackHorizontal" Content="{DynamicResource Layout_Stack_OrientationHorizontal}" IsChecked="{Binding StackOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="StackOrientation" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                            <CheckBox x:Name="CbStackFixedSizes" Content="{DynamicResource Layout_Stack_FixedSizes}" IsChecked="{Binding IsFixedStackSizes, Mode=TwoWay}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                         </WrapPanel>
                     </Border>
 
@@ -232,7 +232,7 @@
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                                 <StackPanel x:Name="DemoStackPanel" Orientation="{Binding StackOrientation}">
                                     <!-- Block 1: Primary -->
-                                    <Border x:Name="StackBlock1" Background="{StaticResource PrimaryBrush}" Style="{StaticResource StackDemoBlockStyle}">
+                                    <Border x:Name="StackBlock1" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource StackDemoBlockStyle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -246,7 +246,7 @@
                                         </Grid>
                                     </Border>
                                     <!-- Block 2: Accent -->
-                                    <Border x:Name="StackBlock2" Background="{StaticResource AccentBrush}" Style="{StaticResource StackDemoBlockStyle}">
+                                    <Border x:Name="StackBlock2" Background="{DynamicResource AccentBrush}" Style="{StaticResource StackDemoBlockStyle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -260,7 +260,7 @@
                                         </Grid>
                                     </Border>
                                     <!-- Block 3: Success -->
-                                    <Border x:Name="StackBlock3" Background="{StaticResource SuccessBrush}" Style="{StaticResource StackDemoBlockStyle}">
+                                    <Border x:Name="StackBlock3" Background="{DynamicResource SuccessBrush}" Style="{StaticResource StackDemoBlockStyle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -274,7 +274,7 @@
                                         </Grid>
                                     </Border>
                                     <!-- Block 4: Info -->
-                                    <Border x:Name="StackBlock4" Background="{StaticResource InfoBrush}" Style="{StaticResource StackDemoBlockStyle}">
+                                    <Border x:Name="StackBlock4" Background="{DynamicResource InfoBrush}" Style="{StaticResource StackDemoBlockStyle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -288,7 +288,7 @@
                                         </Grid>
                                     </Border>
                                     <!-- Block 5: Error -->
-                                    <Border x:Name="StackBlock5" Background="{StaticResource ErrorBrush}" Style="{StaticResource StackDemoBlockStyle}">
+                                    <Border x:Name="StackBlock5" Background="{DynamicResource ErrorBrush}" Style="{StaticResource StackDemoBlockStyle}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -306,7 +306,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
@@ -320,7 +320,7 @@
 
                                     <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
-                                        <TextBlock Style="{StaticResource CodeText}" Text="&lt;StackPanel Orientation=&quot;Vertical&quot;&gt;&#x0a;    &lt;Border Background=&quot;{StaticResource PrimaryBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;    &lt;Border Background=&quot;{StaticResource AccentBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;&lt;/StackPanel&gt;"/>
+                                        <TextBlock Style="{StaticResource CodeText}" Text="&lt;StackPanel Orientation=&quot;Vertical&quot;&gt;&#x0a;    &lt;Border Background=&quot;{DynamicResource PrimaryBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;    &lt;Border Background=&quot;{DynamicResource AccentBrush}&quot; Height=&quot;40&quot;/&gt;&#x0a;&lt;/StackPanel&gt;"/>
                                     </Border>
                                 </StackPanel>
                             </ScrollViewer>
@@ -352,17 +352,17 @@
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Grid_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Auto, *, Absolute | RowSpan &amp; ColumnSpan" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="Auto, *, Absolute | RowSpan &amp; ColumnSpan" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Layout_Grid_SettingsLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <CheckBox x:Name="CbShowGridLines" Content="{DynamicResource Layout_Grid_ShowGridLines}" IsChecked="{Binding ShowGridLines, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                            <TextBlock Text="{DynamicResource Layout_Grid_SizeTypesHint}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Layout_Grid_SettingsLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="CbShowGridLines" Content="{DynamicResource Layout_Grid_ShowGridLines}" IsChecked="{Binding ShowGridLines, Mode=TwoWay}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Grid_SizeTypesHint}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" FontSize="12"/>
                         </WrapPanel>
                     </Border>
 
@@ -396,15 +396,15 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Cell (0,0): Fixed 110 x Auto -->
-                                <Border Grid.Row="0" Grid.Column="0" Background="#1E293B" BorderBrush="#475569" BorderThickness="1" Margin="2" Padding="6" CornerRadius="4">
+                                <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource BgCardBrush}" BorderBrush="#475569" BorderThickness="1" Margin="2" Padding="6" CornerRadius="4">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="[0, 0]" Foreground="White" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="W: 110px&#x0a;H: Auto" Foreground="{StaticResource TextSecondaryBrush}" FontSize="10"/>
+                                        <TextBlock Text="W: 110px&#x0a;H: Auto" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Cell (0, 1-2): ColumnSpan="2" -> Primary Color -->
-                                <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
+                                <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Layout_Grid_Cell01_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
@@ -417,7 +417,7 @@
                                 </Border>
 
                                 <!-- Cell (1-2, 0): RowSpan="2" -> Accent Color -->
-                                <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
+                                <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Background="{DynamicResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="RowSpan=&quot;2&quot;" Foreground="White" FontWeight="Bold" FontSize="12"/>
@@ -427,7 +427,7 @@
                                 </Border>
 
                                 <!-- Cell (1, 1): 2* x 1* -> Success Color -->
-                                <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
+                                <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Grid_CellMain_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
                                         <TextBlock Text="{DynamicResource Layout_Grid_CellMain_Desc}" Foreground="#D1FAE5" FontSize="11" Margin="0,4,0,0"/>
@@ -435,7 +435,7 @@
                                 </Border>
 
                                 <!-- Cell (1, 2): 1* x 1* -> Info Color -->
-                                <Border Grid.Row="1" Grid.Column="2" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
+                                <Border Grid.Row="1" Grid.Column="2" Background="{DynamicResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Grid_CellInfo_Title}" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="W: 1*&#x0a;H: 1*&#x0a;[Info Color]" Foreground="#CFFAFE" FontSize="10" Margin="0,2,0,0"/>
@@ -443,7 +443,7 @@
                                 </Border>
 
                                 <!-- Cell (2, 1-2): ColumnSpan="2" -> Error Color Footer -->
-                                <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
+                                <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="2" Padding="8">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Layout_Grid_CellFooter_Title}" Foreground="White" FontWeight="Bold" FontSize="12"/>
@@ -458,7 +458,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
@@ -504,13 +504,13 @@
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Wrap_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="{DynamicResource Layout_Wrap_Badge}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="{DynamicResource Layout_Wrap_Badge}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -518,14 +518,14 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Wrap_WidthLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Wrap_WidthLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
                             <Slider Grid.Column="1" x:Name="WrapWidthSlider" Minimum="200" Maximum="620" Value="{Binding WrapPanelWidth, Mode=TwoWay}" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="2" Text="{Binding WrapPanelWidth, StringFormat={}{0:0} px}" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,20,0" Width="55"/>
+                            <TextBlock Grid.Column="2" Text="{Binding WrapPanelWidth, StringFormat={}{0:0} px}" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,20,0" Width="55"/>
 
                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                <TextBlock Text="{DynamicResource Layout_Wrap_OrientationLabel}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <RadioButton x:Name="RbWrapHorizontal" Content="{DynamicResource Layout_Wrap_OrientationHorizontal}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <RadioButton x:Name="RbWrapVertical" Content="{DynamicResource Layout_Wrap_OrientationVertical}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="WrapOrient" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Layout_Wrap_OrientationLabel}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <RadioButton x:Name="RbWrapHorizontal" Content="{DynamicResource Layout_Wrap_OrientationHorizontal}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Horizontal}" GroupName="WrapOrient" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <RadioButton x:Name="RbWrapVertical" Content="{DynamicResource Layout_Wrap_OrientationVertical}" IsChecked="{Binding WrapOrientation, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Vertical}" GroupName="WrapOrient" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -541,10 +541,10 @@
                         <!-- Left: Visual Playground with dynamically sized border -->
                         <Border Grid.Column="0" Style="{StaticResource PlaygroundFrameStyle}" MinHeight="260">
                             <StackPanel VerticalAlignment="Top">
-                                <TextBlock Text="{DynamicResource Layout_Wrap_SliderHint}" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Layout_Wrap_SliderHint}" Foreground="{DynamicResource TextMutedBrush}" FontSize="11" Margin="0,0,0,8"/>
                                 
                                 <!-- Container whose width and orientation are bound to ViewModel -->
-                                <Border x:Name="WrapContainerBorder" Background="#162032" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5" CornerRadius="6" Padding="6" HorizontalAlignment="Left"
+                                <Border x:Name="WrapContainerBorder" Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1.5" CornerRadius="6" Padding="6" HorizontalAlignment="Left"
                                         Width="{Binding WrapPanelWidth}">
                                     <Border.Style>
                                         <Style TargetType="Border">
@@ -558,56 +558,56 @@
                                     </Border.Style>
                                     <WrapPanel x:Name="DemoWrapPanel" Orientation="{Binding WrapOrientation}">
                                         <!-- Item 1 Primary -->
-                                        <Border Width="110" Height="50" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="110" Height="50" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="1. Primary" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="110 x 50 px" Foreground="#DBEAFE" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 2 Accent -->
-                                        <Border Width="120" Height="50" Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="120" Height="50" Background="{DynamicResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="2. Accent" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="120 x 50 px" Foreground="#EDE9FE" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 3 Success -->
-                                        <Border Width="95" Height="50" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="95" Height="50" Background="{DynamicResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="3. Success" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="95 x 50 px" Foreground="#D1FAE5" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 4 Info -->
-                                        <Border Width="115" Height="50" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="115" Height="50" Background="{DynamicResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="4. Info" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="115 x 50 px" Foreground="#CFFAFE" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 5 Error -->
-                                        <Border Width="105" Height="50" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="105" Height="50" Background="{DynamicResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="5. Error" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="105 x 50 px" Foreground="#FEE2E2" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 6 Primary Light -->
-                                        <Border Width="130" Height="50" Background="{StaticResource PrimaryHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="130" Height="50" Background="{DynamicResource PrimaryHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="6. PrimaryDark" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="130 x 50 px" Foreground="#BFDBFE" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 7 Accent Light -->
-                                        <Border Width="100" Height="50" Background="{StaticResource AccentHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="100" Height="50" Background="{DynamicResource AccentHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="7. AccentDark" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="100 x 50 px" Foreground="#DDD6FE" FontSize="9"/>
                                             </StackPanel>
                                         </Border>
                                         <!-- Item 8 Success Light -->
-                                        <Border Width="110" Height="50" Background="{StaticResource SuccessHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
+                                        <Border Width="110" Height="50" Background="{DynamicResource SuccessHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="4" Padding="6">
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="8. SuccessDark" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                                 <TextBlock Text="110 x 50 px" Foreground="#A7F3D0" FontSize="9"/>
@@ -619,7 +619,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
@@ -665,16 +665,16 @@
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Dock_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Dock.Top, Bottom, Left, Right &amp; LastChildFill" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="Dock.Top, Bottom, Left, Right &amp; LastChildFill" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Layout_Dock_LastChildFillLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <CheckBox x:Name="CbLastChildFill" Content="{DynamicResource Layout_Dock_LastChildFillCheck}" IsChecked="{Binding LastChildFill, Mode=TwoWay}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Dock_LastChildFillLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="CbLastChildFill" Content="{DynamicResource Layout_Dock_LastChildFillCheck}" IsChecked="{Binding LastChildFill, Mode=TwoWay}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
                         </WrapPanel>
                     </Border>
 
@@ -691,7 +691,7 @@
                             <!-- DockPanel Demonstration -->
                             <DockPanel x:Name="DemoDockPanel" LastChildFill="{Binding LastChildFill}">
                                 <!-- Top Dock: Primary -->
-                                <Border DockPanel.Dock="Top" Height="44" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
+                                <Border DockPanel.Dock="Top" Height="44" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
                                     <Grid>
                                         <TextBlock Text="{DynamicResource Layout_Dock_TopLabel}" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#1E3A8A" CornerRadius="4" Padding="6,2">
@@ -701,7 +701,7 @@
                                 </Border>
 
                                 <!-- Bottom Dock: Error -->
-                                <Border DockPanel.Dock="Bottom" Height="38" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
+                                <Border DockPanel.Dock="Bottom" Height="38" Background="{DynamicResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="10,0">
                                     <Grid>
                                         <TextBlock Text="{DynamicResource Layout_Dock_BottomLabel}" Foreground="White" FontWeight="Bold" VerticalAlignment="Center"/>
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#991B1B" CornerRadius="4" Padding="6,2">
@@ -711,7 +711,7 @@
                                 </Border>
 
                                 <!-- Left Dock: Accent -->
-                                <Border DockPanel.Dock="Left" Width="110" Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border DockPanel.Dock="Left" Width="110" Background="{DynamicResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Dock.Left" Foreground="White" FontWeight="Bold" FontSize="12"/>
                                         <TextBlock Text="{DynamicResource Layout_Dock_LeftDesc}" Foreground="#EDE9FE" FontSize="10" Margin="0,4,0,0"/>
@@ -719,7 +719,7 @@
                                 </Border>
 
                                 <!-- Right Dock: Info -->
-                                <Border DockPanel.Dock="Right" Width="115" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border DockPanel.Dock="Right" Width="115" Background="{DynamicResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Dock.Right" Foreground="White" FontWeight="Bold" FontSize="12"/>
                                         <TextBlock Text="{DynamicResource Layout_Dock_RightDesc}" Foreground="#CFFAFE" FontSize="10" Margin="0,4,0,0"/>
@@ -727,7 +727,7 @@
                                 </Border>
 
                                 <!-- Last Child (Center): Success Color -->
-                                <Border x:Name="DockCenterChild" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="12">
+                                <Border x:Name="DockCenterChild" Background="{DynamicResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="12">
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Layout_Dock_CenterTitle}" Foreground="White" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"/>
@@ -742,7 +742,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
@@ -756,7 +756,7 @@
 
                                     <TextBlock Text="{DynamicResource Layout_Theory_XamlExample}" Style="{StaticResource TheorySubHeader}"/>
                                     <Border Style="{StaticResource CodeBoxBorder}">
-                                        <TextBlock Style="{StaticResource CodeText}" Text="&lt;DockPanel LastChildFill=&quot;True&quot;&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Top&quot; Height=&quot;40&quot;/&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Left&quot; Width=&quot;100&quot;/&gt;&#x0a;  &lt;Border Background=&quot;{StaticResource SuccessBrush}&quot;/&gt;&#x0a;&lt;/DockPanel&gt;"/>
+                                        <TextBlock Style="{StaticResource CodeText}" Text="&lt;DockPanel LastChildFill=&quot;True&quot;&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Top&quot; Height=&quot;40&quot;/&gt;&#x0a;  &lt;Border DockPanel.Dock=&quot;Left&quot; Width=&quot;100&quot;/&gt;&#x0a;  &lt;Border Background=&quot;{DynamicResource SuccessBrush}&quot;/&gt;&#x0a;&lt;/DockPanel&gt;"/>
                                     </Border>
                                 </StackPanel>
                             </ScrollViewer>
@@ -788,13 +788,13 @@
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Canvas_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="Canvas.Left, Top, Right, Bottom &amp; Panel.ZIndex" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="Canvas.Left, Top, Right, Bottom &amp; Panel.ZIndex" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -804,18 +804,18 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <!-- X Slider -->
-                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Canvas_PosXLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Layout_Canvas_PosXLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <Slider Grid.Column="1" x:Name="CanvasXSlider" Minimum="10" Maximum="320" Value="{Binding CanvasX, Mode=TwoWay}" VerticalAlignment="Center"/>
                             <!-- Y Slider -->
-                            <TextBlock Grid.Column="2" Text="{DynamicResource Layout_Canvas_PosYLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,8,0"/>
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Layout_Canvas_PosYLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="14,0,8,0"/>
                             <Slider Grid.Column="3" x:Name="CanvasYSlider" Minimum="10" Maximum="160" Value="{Binding CanvasY, Mode=TwoWay}" VerticalAlignment="Center"/>
 
                             <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Layout_Canvas_CoordsPrefix}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
-                                <TextBlock Text="{Binding CanvasX, StringFormat={}{0:0}}" Foreground="{StaticResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
-                                <TextBlock Text=" px, Y=" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
-                                <TextBlock Text="{Binding CanvasY, StringFormat={}{0:0}}" Foreground="{StaticResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
-                                <TextBlock Text=" px" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                <TextBlock Text="{DynamicResource Layout_Canvas_CoordsPrefix}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                                <TextBlock Text="{Binding CanvasX, StringFormat={}{0:0}}" Foreground="{DynamicResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
+                                <TextBlock Text=" px, Y=" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                                <TextBlock Text="{Binding CanvasY, StringFormat={}{0:0}}" Foreground="{DynamicResource InfoBrush}" FontWeight="Bold" FontSize="11"/>
+                                <TextBlock Text=" px" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -835,7 +835,7 @@
                                 <TextBlock Text="{DynamicResource Layout_Canvas_PlaneHint}" Canvas.Left="10" Canvas.Top="6" Foreground="#475569" FontSize="10"/>
 
                                 <!-- Block 1: Top-Left (Primary) -->
-                                <Border Canvas.Left="15" Canvas.Top="24" Width="130" Height="50" Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
+                                <Border Canvas.Left="15" Canvas.Top="24" Width="130" Height="50" Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Canvas.Left=&quot;15&quot;" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Canvas.Top=&quot;24&quot;" Foreground="#DBEAFE" FontSize="10"/>
@@ -843,7 +843,7 @@
                                 </Border>
 
                                 <!-- Block 2: Top-Right (Info) -->
-                                <Border Canvas.Right="15" Canvas.Top="24" Width="130" Height="50" Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
+                                <Border Canvas.Right="15" Canvas.Top="24" Width="130" Height="50" Background="{DynamicResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Canvas.Right=&quot;15&quot;" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Canvas.Top=&quot;24&quot;" Foreground="#CFFAFE" FontSize="10"/>
@@ -851,7 +851,7 @@
                                 </Border>
 
                                 <!-- Block 3: Bottom-Left (Success) -->
-                                <Border Canvas.Left="15" Canvas.Bottom="15" Width="130" Height="50" Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
+                                <Border Canvas.Left="15" Canvas.Bottom="15" Width="130" Height="50" Background="{DynamicResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Canvas.Left=&quot;15&quot;" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Canvas.Bottom=&quot;15&quot;" Foreground="#D1FAE5" FontSize="10"/>
@@ -859,7 +859,7 @@
                                 </Border>
 
                                 <!-- Block 4: Bottom-Right (Error) -->
-                                <Border Canvas.Right="15" Canvas.Bottom="15" Width="130" Height="50" Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
+                                <Border Canvas.Right="15" Canvas.Bottom="15" Width="130" Height="50" Background="{DynamicResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Padding="8">
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="Canvas.Right=&quot;15&quot;" Foreground="White" FontWeight="Bold" FontSize="11"/>
                                         <TextBlock Text="Canvas.Bottom=&quot;15&quot;" Foreground="#FEE2E2" FontSize="10"/>
@@ -867,7 +867,7 @@
                                 </Border>
 
                                 <!-- Block 5: Interactive Floating Accent Block with high ZIndex -->
-                                <Border x:Name="InteractiveCanvasBlock" Canvas.Left="{Binding CanvasX}" Canvas.Top="{Binding CanvasY}" Panel.ZIndex="10" Width="150" Height="65" Background="{StaticResource AccentBrush}" CornerRadius="8" BorderThickness="2" BorderBrush="#FFFFFF" Padding="8">
+                                <Border x:Name="InteractiveCanvasBlock" Canvas.Left="{Binding CanvasX}" Canvas.Top="{Binding CanvasY}" Panel.ZIndex="10" Width="150" Height="65" Background="{DynamicResource AccentBrush}" CornerRadius="8" BorderThickness="2" BorderBrush="#FFFFFF" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Canvas_ControlledTitle}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="{DynamicResource Layout_Canvas_ControlledZIndex}" Foreground="#EDE9FE" FontSize="10" HorizontalAlignment="Center"/>
@@ -878,7 +878,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>
@@ -922,24 +922,24 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Background="#1E1B4B" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
+                            <Border Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,10,0">
                                 <TextBlock Text="06" Foreground="#C7D2FE" FontWeight="Bold" FontSize="12"/>
                             </Border>
                             <TextBlock Text="{DynamicResource Layout_Uniform_Title}" Style="{StaticResource CardHeaderTitle}"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
-                            <TextBlock Text="{DynamicResource Layout_Uniform_Badge}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                        <Border Grid.Column="1" Style="{StaticResource BadgeBorder}" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
+                            <TextBlock Text="{DynamicResource Layout_Uniform_Badge}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </Border>
                     </Grid>
 
                     <!-- Interactive Controls Toolbar -->
-                    <Border Grid.Row="1" Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
+                    <Border Grid.Row="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,0,0,14">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Layout_Uniform_ColumnsLabel}" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <RadioButton x:Name="RbUniCols2" Content="{DynamicResource Layout_Uniform_Cols2}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=2}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols3" Content="{DynamicResource Layout_Uniform_Cols3}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=3}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols4" Content="{DynamicResource Layout_Uniform_Cols4}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=4}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <RadioButton x:Name="RbUniCols6" Content="{DynamicResource Layout_Uniform_Cols6}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=6}" GroupName="UniCols" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Layout_Uniform_ColumnsLabel}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                            <RadioButton x:Name="RbUniCols2" Content="{DynamicResource Layout_Uniform_Cols2}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=2}" GroupName="UniCols" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols3" Content="{DynamicResource Layout_Uniform_Cols3}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=3}" GroupName="UniCols" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols4" Content="{DynamicResource Layout_Uniform_Cols4}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=4}" GroupName="UniCols" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <RadioButton x:Name="RbUniCols6" Content="{DynamicResource Layout_Uniform_Cols6}" IsChecked="{Binding UniformGridColumns, Mode=TwoWay, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=6}" GroupName="UniCols" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                         </WrapPanel>
                     </Border>
 
@@ -956,42 +956,42 @@
                             <!-- UniformGrid with 3 columns by default -->
                             <UniformGrid x:Name="DemoUniformGrid" Columns="{Binding UniformGridColumns}">
                                 <!-- Cell 1 Primary -->
-                                <Border Background="{StaticResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource PrimaryBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell01}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Primary #3B82F6" Foreground="#DBEAFE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 2 Accent -->
-                                <Border Background="{StaticResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource AccentBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell02}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Accent #8B5CF6" Foreground="#EDE9FE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 3 Success -->
-                                <Border Background="{StaticResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource SuccessBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell03}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Success #10B981" Foreground="#D1FAE5" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 4 Info -->
-                                <Border Background="{StaticResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource InfoBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell04}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Info #06B6D4" Foreground="#CFFAFE" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 5 Error -->
-                                <Border Background="{StaticResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource ErrorBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell05}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Error #EF4444" Foreground="#FEE2E2" FontSize="10" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <!-- Cell 6 Primary Hover -->
-                                <Border Background="{StaticResource PrimaryHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
+                                <Border Background="{DynamicResource PrimaryHoverBrush}" Style="{StaticResource DemoBlockBase}" Margin="3" Padding="8">
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="{DynamicResource Layout_Uniform_Cell06}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
                                         <TextBlock Text="Primary Dark" Foreground="#BFDBFE" FontSize="10" HorizontalAlignment="Center"/>
@@ -1001,7 +1001,7 @@
                         </Border>
 
                         <!-- Right: Theoretical Description -->
-                        <Border Grid.Column="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                        <Border Grid.Column="2" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="8" Padding="14">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource Layout_Theory_HowItWorks}" Style="{StaticResource TheorySubHeader}" Margin="0,0,0,3"/>

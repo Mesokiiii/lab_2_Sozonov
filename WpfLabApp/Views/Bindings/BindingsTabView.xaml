@@ -10,8 +10,8 @@
         <SolidColorBrush x:Key="WarningBrushLocal" Color="#F59E0B"/>
 
         <Style x:Key="SectionCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource BgCardBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="20"/>
@@ -19,8 +19,8 @@
         </Style>
 
         <Style x:Key="DemoRowCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="#0B1120"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgSubtleBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="Padding" Value="14"/>
@@ -48,16 +48,16 @@
                     <StackPanel>
                         <TextBlock Text="{DynamicResource Bindings_HeaderTitle}"
                                    FontSize="20" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
                         <TextBlock Text="{DynamicResource Bindings_HeaderSubtitle}"
                                    FontSize="13" Margin="0,4,0,0"
-                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
-                    <Border Grid.Column="1" Background="#0F172A" BorderBrush="{StaticResource InfoBrush}"
+                    <Border Grid.Column="1" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource InfoBrush}"
                             BorderThickness="1" CornerRadius="6" Padding="12,8" VerticalAlignment="Center">
                         <TextBlock Text="{Binding LastUpdatedInfo}"
                                    FontSize="12" FontFamily="Consolas, Cascadia Code, Courier New"
-                                   Foreground="{StaticResource InfoBrush}"/>
+                                   Foreground="{DynamicResource InfoBrush}"/>
                     </Border>
                 </Grid>
             </Border>
@@ -67,13 +67,13 @@
                 <StackPanel>
                     <TextBlock Text="{DynamicResource Bindings_Section1Title}"
                                FontSize="17" FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
                     <TextBlock Text="{DynamicResource Bindings_Section1Description}"
                                FontSize="12.5" Margin="0,4,0,14" TextWrapping="Wrap"
-                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
 
                     <!-- Панель управления источником ViewModel -->
-                    <Border Background="#162032" BorderBrush="{StaticResource PrimaryBrush}"
+                    <Border Background="{DynamicResource BgHeaderBrush}" BorderBrush="{DynamicResource PrimaryBrush}"
                             BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,16">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -84,7 +84,7 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="{DynamicResource Bindings_SourceLabel}"
                                        VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0"
-                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
                             <TextBox Grid.Column="1"
                                      Text="{Binding ModeSourceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      VerticalAlignment="Center" Margin="0,0,12,0"/>
@@ -105,14 +105,14 @@
                                 <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#1E3A8A">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgePrimaryBrush}">
                                 <TextBlock Text="Mode=OneWay" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                           Foreground="{DynamicResource PrimaryBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding ModeSourceText, Mode=OneWay}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
-                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5"
                                        Text="{DynamicResource Bindings_OneWayDescription}"/>
                         </Grid>
                     </Border>
@@ -125,14 +125,14 @@
                                 <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#064E3B">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeSuccessBrush}">
                                 <TextBlock Text="Mode=TwoWay" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource SuccessBrush}"/>
+                                           Foreground="{DynamicResource SuccessBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding ModeSourceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
-                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5"
                                        Text="{DynamicResource Bindings_TwoWayDescription}"/>
                         </Grid>
                     </Border>
@@ -145,14 +145,14 @@
                                 <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#3B0764">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeAccentBrush}">
                                 <TextBlock Text="Mode=OneTime" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource AccentBrush}"/>
+                                           Foreground="{DynamicResource AccentBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0" IsReadOnly="True"
                                      Text="{Binding ModeSourceText, Mode=OneTime}"/>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
-                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5"
                                        Text="{DynamicResource Bindings_OneTimeDescription}"/>
                         </Grid>
                     </Border>
@@ -165,17 +165,17 @@
                                 <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#451A03">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeWarningBrush}">
                                 <TextBlock Text="Mode=OneWayToSource" FontWeight="SemiBold" FontSize="12"
                                            Foreground="{StaticResource WarningBrushLocal}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding OneWayToSourceTargetText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
+                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5"
                                            Text="{DynamicResource Bindings_OneWayToSourceDescription}"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <TextBlock Text="{DynamicResource Bindings_ValueInViewModelLabel}" FontSize="12" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_ValueInViewModelLabel}" FontSize="12" Margin="0,0,5,0" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding OneWayToSourceTargetText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource WarningBrushLocal}"/>
                                 </StackPanel>
@@ -191,19 +191,19 @@
                                 <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#083344">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeInfoBrush}">
                                 <TextBlock Text="Mode=Default" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource InfoBrush}"/>
+                                           Foreground="{DynamicResource InfoBrush}"/>
                             </Border>
                             <StackPanel Grid.Column="1" Margin="0,0,16,0">
                                 <TextBox Text="{Binding ModeSourceText, Mode=Default}" Margin="0,0,0,6"/>
-                                <Border Background="#0F172A" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="8,4">
+                                <Border Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="4" Padding="8,4">
                                     <TextBlock Text="{Binding ModeSourceText, Mode=Default}"
-                                               Foreground="{StaticResource InfoBrush}" FontSize="12.5"/>
+                                               Foreground="{DynamicResource InfoBrush}" FontSize="12.5"/>
                                 </Border>
                             </StackPanel>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap"
-                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5"
                                        Text="{DynamicResource Bindings_DefaultModeDescription}"/>
                         </Grid>
                     </Border>
@@ -215,10 +215,10 @@
                 <StackPanel>
                     <TextBlock Text="{DynamicResource Bindings_Section2Title}"
                                FontSize="17" FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
                     <TextBlock Text="{DynamicResource Bindings_Section2Description}"
                                FontSize="12.5" Margin="0,4,0,14" TextWrapping="Wrap"
-                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
 
                     <!-- PropertyChanged -->
                     <Border Style="{StaticResource DemoRowCardStyle}">
@@ -228,20 +228,20 @@
                                 <ColumnDefinition Width="260"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#064E3B">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeSuccessBrush}">
                                 <TextBlock Text="PropertyChanged" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource SuccessBrush}"/>
+                                           Foreground="{DynamicResource SuccessBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding PropertyChangedText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding PropertyChangedText}" FontSize="12.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource SuccessBrush}"/>
+                                               Foreground="{DynamicResource SuccessBrush}"/>
                                 </StackPanel>
                                 <TextBlock Text="{DynamicResource Bindings_PropertyChangedDescription}"
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -254,20 +254,20 @@
                                 <ColumnDefinition Width="260"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#1E3A8A">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgePrimaryBrush}">
                                 <TextBlock Text="LostFocus" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                           Foreground="{DynamicResource PrimaryBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding LostFocusText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding LostFocusText}" FontSize="12.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource PrimaryBrush}"/>
+                                               Foreground="{DynamicResource PrimaryBrush}"/>
                                 </StackPanel>
                                 <TextBlock Text="{DynamicResource Bindings_LostFocusDescription}"
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -281,7 +281,7 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#451A03">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeWarningBrush}">
                                 <TextBlock Text="Explicit" FontWeight="SemiBold" FontSize="12"
                                            Foreground="{StaticResource WarningBrushLocal}"/>
                             </Border>
@@ -292,12 +292,12 @@
                                     Margin="0,0,16,0"/>
                             <StackPanel Grid.Column="3" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding ExplicitText}" FontSize="12.5" FontWeight="SemiBold"
                                                Foreground="{StaticResource WarningBrushLocal}"/>
                                 </StackPanel>
                                 <TextBlock Text="{DynamicResource Bindings_ExplicitDescription}"
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -310,20 +310,20 @@
                                 <ColumnDefinition Width="260"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="#083344">
+                            <Border Grid.Column="0" Style="{StaticResource ModeBadgeStyle}" Background="{DynamicResource BgBadgeInfoBrush}">
                                 <TextBlock Text="Default" FontWeight="SemiBold" FontSize="12"
-                                           Foreground="{StaticResource InfoBrush}"/>
+                                           Foreground="{DynamicResource InfoBrush}"/>
                             </Border>
                             <TextBox Grid.Column="1" Margin="0,0,16,0"
                                      Text="{Binding DefaultTriggerText, Mode=TwoWay, UpdateSourceTrigger=Default}"/>
                             <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{StaticResource TextMutedBrush}"/>
+                                    <TextBlock Text="{DynamicResource Bindings_InViewModelLabel}" FontSize="12.5" Margin="0,0,5,0" Foreground="{DynamicResource TextMutedBrush}"/>
                                     <TextBlock Text="{Binding DefaultTriggerText}" FontSize="12.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource InfoBrush}"/>
+                                               Foreground="{DynamicResource InfoBrush}"/>
                                 </StackPanel>
                                 <TextBlock Text="{DynamicResource Bindings_DefaultTriggerDescription}"
-                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>

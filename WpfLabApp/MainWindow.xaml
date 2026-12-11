@@ -10,7 +10,8 @@
         Height="850" Width="1200"
         MinHeight="650" MinWidth="950"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BgBrush}">
+        FontFamily="{Binding CurrentFontFamily}"
+        Background="{DynamicResource BgBrush}">
 
     <Window.DataContext>
         <vm:MainWindowViewModel />
@@ -24,25 +25,52 @@
         </Grid.RowDefinitions>
 
         <!-- Top Header Banner -->
-        <Border Grid.Row="0" Background="{StaticResource BgCardBrush}" Padding="20,14" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1">
+        <Border Grid.Row="0" Background="{DynamicResource BgCardBrush}" Padding="20,14" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Vertical">
-                    <TextBlock Text="{DynamicResource Common_HeaderTitle}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                    <TextBlock Text="{DynamicResource Common_HeaderSubtitle}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{DynamicResource Common_HeaderTitle}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource Common_HeaderSubtitle}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Quick Theme Switcher -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="🎨" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="{DynamicResource Common_ThemeLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="HeaderThemeComboBox"
+                                  ItemsSource="{Binding AvailableThemes}"
+                                  SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                                  MinWidth="165"
+                                  MinHeight="32"
+                                  Padding="8,4"
+                                  VerticalAlignment="Center">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="12" Height="12" CornerRadius="6"
+                                                Background="{Binding PreviewColorHex}"
+                                                BorderBrush="{Binding PreviewBorderHex}"
+                                                BorderThickness="2"
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
                     <!-- Quick Language Switcher -->
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
                         <TextBlock Text="🌐" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock Text="{DynamicResource Common_LanguageLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource Common_LanguageLabel}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <ComboBox x:Name="HeaderLanguageComboBox"
                                   ItemsSource="{Binding AvailableLanguages}"
                                   SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                                  MinWidth="170"
+                                  MinWidth="160"
                                   MinHeight="32"
                                   Padding="8,4"
                                   VerticalAlignment="Center">
@@ -57,8 +85,8 @@
                         </ComboBox>
                     </StackPanel>
 
-                    <Border Background="#1E1B4B" CornerRadius="6" Padding="10,6" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" VerticalAlignment="Center">
-                        <TextBlock Text="WPF • MVVM • .NET 8" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" FontSize="12"/>
+                    <Border Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="6" Padding="10,6" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" VerticalAlignment="Center">
+                        <TextBlock Text="WPF • MVVM • .NET 8" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" FontSize="12"/>
                     </Border>
                 </StackPanel>
             </Grid>
@@ -71,9 +99,9 @@
                     <Setter Property="FontSize" Value="14"/>
                     <Setter Property="FontWeight" Value="SemiBold"/>
                     <Setter Property="Padding" Value="18,10"/>
-                    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
-                    <Setter Property="Background" Value="{StaticResource BgCardBrush}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                    <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
                     <Setter Property="Cursor" Value="Hand"/>
                     <Setter Property="Margin" Value="0,0,4,0"/>
                     <Setter Property="Template">
@@ -84,7 +112,7 @@
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                                        <Setter TargetName="Border" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
                                         <Setter Property="Foreground" Value="White"/>
                                     </Trigger>
                                     <MultiTrigger>
@@ -92,8 +120,8 @@
                                             <Condition Property="IsMouseOver" Value="True"/>
                                             <Condition Property="IsSelected" Value="False"/>
                                         </MultiTrigger.Conditions>
-                                        <Setter TargetName="Border" Property="Background" Value="{StaticResource BgCardHoverBrush}"/>
-                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                                        <Setter TargetName="Border" Property="Background" Value="{DynamicResource BgCardHoverBrush}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
                                     </MultiTrigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -104,45 +132,45 @@
 
             <!-- 1.1 Основное -->
             <TabItem Header="{DynamicResource Common_TabMain}">
-                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
                     <views:MainTabView />
                 </Border>
             </TabItem>
 
             <!-- 1.2 Цветовая палитра -->
             <TabItem Header="{DynamicResource Common_TabPalette}">
-                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
                     <views:ColorPaletteTabView />
                 </Border>
             </TabItem>
 
             <!-- 1.3 Элементы управления -->
             <TabItem Header="{DynamicResource Common_TabControls}">
-                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
                     <views:ControlsTabView />
                 </Border>
             </TabItem>
 
             <!-- 1.4 Контейнеры компоновки -->
             <TabItem Header="{DynamicResource Common_TabLayout}">
-                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
                     <views:LayoutContainersTabView />
                 </Border>
             </TabItem>
 
             <!-- 2.1 Привязки и режимы обновления -->
             <TabItem Header="{DynamicResource Common_TabBindings}">
-                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
+                <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="0,8,8,8" Padding="10">
                     <views:BindingsTabView />
                 </Border>
             </TabItem>
         </TabControl>
 
         <!-- Status Bar -->
-        <Border Grid.Row="2" Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,1,0,0" Padding="16,6">
+        <Border Grid.Row="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,1,0,0" Padding="16,6">
             <Grid>
-                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextMutedBrush}" FontSize="12"/>
-                <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Common_StatusRight}" Foreground="{StaticResource SuccessBrush}" FontSize="12" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextMutedBrush}" FontSize="12"/>
+                <TextBlock HorizontalAlignment="Right" Text="{DynamicResource Common_StatusRight}" Foreground="{DynamicResource SuccessBrush}" FontSize="12" FontWeight="SemiBold"/>
             </Grid>
         </Border>
     </Grid>

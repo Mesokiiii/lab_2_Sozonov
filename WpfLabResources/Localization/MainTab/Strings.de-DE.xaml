@@ -16,7 +16,7 @@
 
     <sys:String x:Key="Main_LanguageLabel">Oberflächensprache (Localization)</sys:String>
     <sys:String x:Key="Main_LanguageDescription">Wählen Sie ein regionales Sprachpaket zur Lokalisierung der Beschriftungen</sys:String>
-    <sys:String x:Key="Main_PersonalizationInfo">Die Themenauswahl demonstriert die Funktionsweise von WPF ComboBox, während der Sprachwechsel die gesamte Benutzeroberfläche dynamisch über ResourceDictionaries übersetzt.</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">Die Auswahl von Thema, Sprache und Schriftart wird über ResourceDictionaries und DynamicResource dynamisch auf die gesamte Oberfläche angewendet.</sys:String>
 
     <sys:String x:Key="Main_GroupFonts">Schrifteinstellungen</sys:String>
     <sys:String x:Key="Main_FontFamilyLabel">Schriftfamilie (Font Family)</sys:String>

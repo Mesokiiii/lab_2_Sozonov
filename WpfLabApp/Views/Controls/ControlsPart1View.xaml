@@ -28,10 +28,10 @@
         <!-- MODERN EXPANDER TEMPLATE                                                  -->
         <!-- ========================================================================= -->
         <Style x:Key="SectionExpanderStyle" TargetType="Expander">
-            <Setter Property="Background" Value="{StaticResource BgCardBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="Margin" Value="0,0,0,16"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -58,9 +58,9 @@
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
                                                     <ContentPresenter Grid.Column="0" ContentSource="Content" VerticalAlignment="Center"/>
-                                                    <Border Grid.Column="1" x:Name="ArrowBox" Background="#334155" Width="28" Height="28" CornerRadius="14" Margin="12,0,0,0">
+                                                    <Border Grid.Column="1" x:Name="ArrowBox" Background="{DynamicResource SliderTrackBrush}" Width="28" Height="28" CornerRadius="14" Margin="12,0,0,0">
                                                         <Path x:Name="Arrow" Data="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" 
-                                                              Fill="{StaticResource TextSecondaryBrush}" Stretch="Uniform" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                              Fill="{DynamicResource TextSecondaryBrush}" Stretch="Uniform" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                               RenderTransformOrigin="0.5,0.5">
                                                             <Path.RenderTransform>
                                                                 <RotateTransform Angle="0"/>
@@ -71,7 +71,7 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="HeaderBorder" Property="Background" Value="#24334A"/>
+                                                    <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource BgRowHoverBrush}"/>
                                                     <Setter TargetName="Arrow" Property="Fill" Value="White"/>
                                                 </Trigger>
                                                 <Trigger Property="IsChecked" Value="True">
@@ -80,14 +80,14 @@
                                                             <RotateTransform Angle="180"/>
                                                         </Setter.Value>
                                                     </Setter>
-                                                    <Setter TargetName="ArrowBox" Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                                                    <Setter TargetName="ArrowBox" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
                                                     <Setter TargetName="Arrow" Property="Fill" Value="White"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </ToggleButton.Template>
                                 </ToggleButton>
-                                <Border x:Name="Separator" DockPanel.Dock="Top" Height="1" Background="{StaticResource BorderBrushDefault}" Visibility="Collapsed"/>
+                                <Border x:Name="Separator" DockPanel.Dock="Top" Height="1" Background="{DynamicResource BorderBrushDefault}" Visibility="Collapsed"/>
                                 <ContentPresenter x:Name="ExpandSite" DockPanel.Dock="Bottom" ContentSource="Content" Margin="{TemplateBinding Padding}" Visibility="Collapsed"/>
                             </DockPanel>
                         </Border>
@@ -119,16 +119,16 @@
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
                     <Setter TargetName="btnBorder" Property="Opacity" Value="0.45"/>
-                    <Setter TargetName="btnBorder" Property="Background" Value="#334155"/>
-                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="#475569"/>
-                    <Setter Property="Foreground" Value="#94A3B8"/>
+                    <Setter TargetName="btnBorder" Property="Background" Value="{DynamicResource SliderTrackBrush}"/>
+                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
                 </Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
 
         <Style x:Key="BtnPrimary" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -140,23 +140,23 @@
         </Style>
 
         <Style x:Key="BtnAccent" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
 
         <Style x:Key="BtnSuccess" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="{StaticResource SuccessBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
         </Style>
 
         <Style x:Key="BtnError" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="{StaticResource ErrorBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource ErrorBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}"/>
         </Style>
 
         <Style x:Key="BtnInfo" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="{StaticResource InfoBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource InfoBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource InfoBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
         </Style>
 
         <!-- Outlined Button Template -->
@@ -174,17 +174,17 @@
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
                     <Setter TargetName="btnBorder" Property="Opacity" Value="0.4"/>
-                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="#475569"/>
-                    <Setter Property="Foreground" Value="#94A3B8"/>
+                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
                 </Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
 
         <Style x:Key="BtnOutlinedPrimary" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Padding" Value="14,8"/>
@@ -194,23 +194,23 @@
         </Style>
 
         <Style x:Key="BtnOutlinedAccent" TargetType="Button" BasedOn="{StaticResource BtnOutlinedPrimary}">
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
         </Style>
 
         <Style x:Key="BtnOutlinedSuccess" TargetType="Button" BasedOn="{StaticResource BtnOutlinedPrimary}">
-            <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
         </Style>
 
         <Style x:Key="BtnOutlinedError" TargetType="Button" BasedOn="{StaticResource BtnOutlinedPrimary}">
-            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
         </Style>
 
         <Style x:Key="BtnOutlinedInfo" TargetType="Button" BasedOn="{StaticResource BtnOutlinedPrimary}">
-            <Setter Property="BorderBrush" Value="{StaticResource InfoBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource InfoBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
         </Style>
 
         <!-- ========================================================================= -->
@@ -218,7 +218,7 @@
         <!-- ========================================================================= -->
         <ControlTemplate x:Key="ModernToggleSwitchTemplate" TargetType="ToggleButton">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border x:Name="SwitchTrack" Width="44" Height="24" CornerRadius="12" Background="#334155" BorderBrush="#475569" BorderThickness="1">
+                <Border x:Name="SwitchTrack" Width="44" Height="24" CornerRadius="12" Background="{DynamicResource SliderTrackBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                     <Grid>
                         <Ellipse x:Name="SwitchThumb" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="4,0,0,0">
                             <Ellipse.Effect>
@@ -248,24 +248,24 @@
 
         <Style x:Key="ModernToggleSwitch" TargetType="ToggleButton">
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="Template" Value="{StaticResource ModernToggleSwitchTemplate}"/>
         </Style>
 
         <Style x:Key="ModernToggleSwitchAccent" TargetType="ToggleButton" BasedOn="{StaticResource ModernToggleSwitch}">
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
 
         <Style x:Key="ModernToggleSwitchSuccess" TargetType="ToggleButton" BasedOn="{StaticResource ModernToggleSwitch}">
-            <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
         </Style>
 
         <Style x:Key="ModernToggleSwitchError" TargetType="ToggleButton" BasedOn="{StaticResource ModernToggleSwitch}">
-            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}"/>
         </Style>
 
         <Style x:Key="ModernToggleSwitchInfo" TargetType="ToggleButton" BasedOn="{StaticResource ModernToggleSwitch}">
-            <Setter Property="BorderBrush" Value="{StaticResource InfoBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
         </Style>
 
         <!-- ========================================================================= -->
@@ -273,7 +273,7 @@
         <!-- ========================================================================= -->
         <ControlTemplate x:Key="ModernCheckBoxTemplate" TargetType="CheckBox">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border x:Name="BoxBorder" Width="20" Height="20" CornerRadius="4" Background="#0F172A" BorderBrush="#475569" BorderThickness="1.5">
+                <Border x:Name="BoxBorder" Width="20" Height="20" CornerRadius="4" Background="{DynamicResource BgSubtleBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1.5">
                     <Grid>
                         <Path x:Name="CheckIcon" Data="{StaticResource GeoCheck}" Fill="White" Stretch="Uniform" Width="12" Height="12" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         <Rectangle x:Name="IndeterminateMark" Width="10" Height="2.5" Fill="White" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -302,28 +302,28 @@
         </ControlTemplate>
 
         <Style x:Key="ModernCheckBox" TargetType="CheckBox">
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Margin" Value="0,4"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="Template" Value="{StaticResource ModernCheckBoxTemplate}"/>
         </Style>
 
         <Style x:Key="ModernCheckBoxAccent" TargetType="CheckBox" BasedOn="{StaticResource ModernCheckBox}">
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
 
         <Style x:Key="ModernCheckBoxSuccess" TargetType="CheckBox" BasedOn="{StaticResource ModernCheckBox}">
-            <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
         </Style>
 
         <Style x:Key="ModernCheckBoxError" TargetType="CheckBox" BasedOn="{StaticResource ModernCheckBox}">
-            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}"/>
         </Style>
 
         <Style x:Key="ModernCheckBoxInfo" TargetType="CheckBox" BasedOn="{StaticResource ModernCheckBox}">
-            <Setter Property="BorderBrush" Value="{StaticResource InfoBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
         </Style>
 
         <!-- ========================================================================= -->
@@ -353,42 +353,42 @@
         </ControlTemplate>
 
         <Style x:Key="ModernRadioButton" TargetType="RadioButton">
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Margin" Value="0,4"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="Template" Value="{StaticResource ModernRadioButtonTemplate}"/>
         </Style>
 
         <Style x:Key="ModernRadioButtonAccent" TargetType="RadioButton" BasedOn="{StaticResource ModernRadioButton}">
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
 
         <Style x:Key="ModernRadioButtonSuccess" TargetType="RadioButton" BasedOn="{StaticResource ModernRadioButton}">
-            <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
         </Style>
 
         <Style x:Key="ModernRadioButtonError" TargetType="RadioButton" BasedOn="{StaticResource ModernRadioButton}">
-            <Setter Property="BorderBrush" Value="{StaticResource ErrorBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}"/>
         </Style>
 
         <Style x:Key="ModernRadioButtonInfo" TargetType="RadioButton" BasedOn="{StaticResource ModernRadioButton}">
-            <Setter Property="BorderBrush" Value="{StaticResource InfoBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}"/>
         </Style>
 
         <!-- ========================================================================= -->
         <!-- TEXTBOX, PASSWORDBOX, COMBOBOX, LISTBOX STYLES                            -->
         <!-- ========================================================================= -->
         <Style x:Key="ModernTextBox" TargetType="TextBox">
-            <Setter Property="Background" Value="#0F172A"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="CaretBrush" Value="White"/>
-            <Setter Property="SelectionBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="SelectionBrush" Value="{DynamicResource PrimaryBrush}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
@@ -397,18 +397,18 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="txtBorder" Property="BorderBrush" Value="#475569"/>
+                                <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
                             </Trigger>
                             <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="txtBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="txtBorder" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                 <Setter TargetName="txtBorder" Property="BorderThickness" Value="1.5"/>
                             </Trigger>
                             <Trigger Property="IsReadOnly" Value="True">
-                                <Setter TargetName="txtBorder" Property="Background" Value="#1E293B"/>
-                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                <Setter TargetName="txtBorder" Property="Background" Value="{DynamicResource BgCardBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="txtBorder" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="txtBorder" Property="Background" Value="{DynamicResource BgCardBrush}"/>
                                 <Setter TargetName="txtBorder" Property="Opacity" Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -418,9 +418,9 @@
         </Style>
 
         <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
-            <Setter Property="Background" Value="#0F172A"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
@@ -434,14 +434,14 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="pwdBorder" Property="BorderBrush" Value="#475569"/>
+                                <Setter TargetName="pwdBorder" Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
                             </Trigger>
                             <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="pwdBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="pwdBorder" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                 <Setter TargetName="pwdBorder" Property="BorderThickness" Value="1.5"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="pwdBorder" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="pwdBorder" Property="Background" Value="{DynamicResource BgCardBrush}"/>
                                 <Setter TargetName="pwdBorder" Property="Opacity" Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -451,19 +451,19 @@
         </Style>
 
         <Style x:Key="ModernComboBox" TargetType="ComboBox">
-            <Setter Property="Background" Value="#0F172A"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="FontSize" Value="13"/>
         </Style>
 
         <Style x:Key="ModernListBox" TargetType="ListBox">
-            <Setter Property="Background" Value="#0F172A"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushDefault}"/>
+            <Setter Property="Background" Value="{DynamicResource BgInputBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushDefault}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="Padding" Value="4"/>
             <Setter Property="ItemContainerStyle">
                 <Setter.Value>
@@ -478,12 +478,12 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="ItemBorder" Property="Background" Value="#24334A"/>
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource BgRowHoverBrush}"/>
                                             <Setter Property="Cursor" Value="Hand"/>
                                         </Trigger>
                                         <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="ItemBorder" Property="Background" Value="#1E3A8A"/>
-                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource BgRowSelectedBrush}"/>
+                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                             <Setter TargetName="ItemBorder" Property="BorderThickness" Value="1"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
@@ -510,22 +510,22 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" Background="#1E3A8A" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
-                        <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource PrimaryBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="0" Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
+                        <Path Data="{StaticResource GeoCheck}" Fill="{DynamicResource PrimaryBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Subtitle}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
-                    <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Badge}" FontSize="11" Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold"/>
+                    <Border Grid.Column="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp1_Badge}" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- 1. Solid Buttons across all palette colors from 1.2.2 -->
-                <TextBlock Text="{DynamicResource Controls_P1_SolidButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_SolidButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                 <WrapPanel Margin="0,0,0,16">
                     <Button Content="Primary" Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Primary_Tip}"/>
                     <Button Content="Accent" Style="{StaticResource BtnAccent}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_Btn_Accent_Tip}"/>
@@ -536,7 +536,7 @@
                 </WrapPanel>
 
                 <!-- 2. Outlined Buttons across all palette colors from 1.2.2 -->
-                <TextBlock Text="{DynamicResource Controls_P1_OutlinedButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_OutlinedButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel Margin="0,0,0,16">
                     <Button Content="Outlined Primary" Style="{StaticResource BtnOutlinedPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Primary_Tip}"/>
                     <Button Content="Outlined Accent" Style="{StaticResource BtnOutlinedAccent}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_BtnOut_Accent_Tip}"/>
@@ -547,7 +547,7 @@
                 </WrapPanel>
 
                 <!-- 3. Icon Buttons (Pictograms) -->
-                <TextBlock Text="{DynamicResource Controls_P1_IconButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_IconButtons_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel Margin="0,0,0,12">
                     <!-- Сохранить -->
                     <Button Style="{StaticResource BtnPrimary}" Margin="0,0,10,8" ToolTip="{DynamicResource Controls_P1_IconBtn_Save_Tip}">
@@ -591,7 +591,7 @@
                 </WrapPanel>
 
                 <!-- Icon-Only Quick Action Buttons across all 5 colors -->
-                <TextBlock Text="{DynamicResource Controls_P1_QuickActions_Header}" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
+                <TextBlock Text="{DynamicResource Controls_P1_QuickActions_Header}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
                     <Button Style="{StaticResource BtnPrimary}" Width="36" Height="36" Padding="0" Margin="0,0,8,0" ToolTip="{DynamicResource Controls_P1_Quick_Save_Tip}">
                         <Path Data="{StaticResource GeoSave}" Fill="White" Width="16" Height="16" Stretch="Uniform"/>
@@ -611,8 +611,8 @@
                 </StackPanel>
 
                 <!-- 4. Switches & Toggles in all states and colors -->
-                <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,16"/>
-                <TextBlock Text="{DynamicResource Controls_P1_Toggles_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,6,0,16"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Toggles_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
                 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -622,35 +622,35 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- Column 1: Modern ToggleSwitches (States & Palette Colors) -->
-                    <Border Grid.Column="0" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_On}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" Content="{DynamicResource Controls_P1_Toggle_Off}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOn}" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOff}" Foreground="{StaticResource TextMutedBrush}" Margin="0,3"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_On}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" Content="{DynamicResource Controls_P1_Toggle_Off}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="True" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOn}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitch}" IsChecked="False" IsEnabled="False" Content="{DynamicResource Controls_P1_Toggle_DisabledOff}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3"/>
                             
-                            <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,6"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColorsHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchAccent}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Accent}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchSuccess}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Success}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchError}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Error}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
-                            <ToggleButton Style="{StaticResource ModernToggleSwitchInfo}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Info}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3"/>
+                            <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,6,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Toggle_ColorsHeader}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchAccent}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Accent}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchSuccess}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Success}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchError}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Error}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3"/>
+                            <ToggleButton Style="{StaticResource ModernToggleSwitchInfo}" IsChecked="True" Content="{DynamicResource Controls_P1_Toggle_Info}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Column 2: CheckBoxes (All States & Colors) -->
-                    <Border Grid.Column="1" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
                             <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Checked}"/>
                             <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" Content="{DynamicResource Controls_P1_Check_Unchecked}"/>
                             <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="{x:Null}" IsThreeState="True" Content="{DynamicResource Controls_P1_Check_Indeterminate}"/>
                             <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="True" IsEnabled="False" Content="{DynamicResource Controls_P1_Check_DisabledChecked}"/>
                             <CheckBox Style="{StaticResource ModernCheckBox}" IsChecked="False" IsEnabled="False" Content="{DynamicResource Controls_P1_Check_DisabledUnchecked}"/>
                             
-                            <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,6,0,6"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColorsHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,6,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Check_ColorsHeader}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
                             <CheckBox Style="{StaticResource ModernCheckBoxAccent}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Accent}"/>
                             <CheckBox Style="{StaticResource ModernCheckBoxSuccess}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Success}"/>
                             <CheckBox Style="{StaticResource ModernCheckBoxError}" IsChecked="True" Content="{DynamicResource Controls_P1_Check_Error}"/>
@@ -659,9 +659,9 @@
                     </Border>
 
                     <!-- Column 3: RadioButtons (Grouped & Colored) -->
-                    <Border Grid.Column="2" Background="#162032" CornerRadius="6" Padding="12" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="2" Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Radio_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Radio_ColTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
                             <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsChecked="True" Content="{DynamicResource Controls_P1_Radio_Primary}"/>
                             <RadioButton Style="{StaticResource ModernRadioButtonAccent}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Accent}"/>
                             <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Success}"/>
@@ -669,8 +669,8 @@
                             <RadioButton Style="{StaticResource ModernRadioButtonInfo}" GroupName="OptionGroup1" Content="{DynamicResource Controls_P1_Radio_Info}"/>
                             <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup1" IsEnabled="False" Content="{DynamicResource Controls_P1_Radio_Disabled}"/>
 
-                            <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,8,0,6"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Radio_SubgroupHeader}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,8,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Radio_SubgroupHeader}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
                             <RadioButton Style="{StaticResource ModernRadioButtonSuccess}" GroupName="OptionGroup2" IsChecked="True" Content="{DynamicResource Controls_P1_Radio_ActiveStatus}"/>
                             <RadioButton Style="{StaticResource ModernRadioButton}" GroupName="OptionGroup2" Content="{DynamicResource Controls_P1_Radio_SleepStatus}"/>
                         </StackPanel>
@@ -690,22 +690,22 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" Background="#311B92" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
-                        <Path Data="{StaticResource GeoSearch}" Fill="{StaticResource AccentBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
+                        <Path Data="{StaticResource GeoSearch}" Fill="{DynamicResource AccentBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Subtitle}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
-                    <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Badge}" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+                    <Border Grid.Column="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp2_Badge}" FontSize="11" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- Row 1: TextBoxes & PasswordBox -->
-                <TextBlock Text="{DynamicResource Controls_P1_Inputs_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Inputs_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
                 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -715,13 +715,13 @@
 
                     <!-- Left Column: Standard, Placeholder, ReadOnly, Success -->
                     <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_NormalLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_NormalLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox Style="{StaticResource ModernTextBox}" Text="{DynamicResource Controls_P1_Input_NormalSample}" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <TextBox x:Name="SearchInputBox" Style="{StaticResource ModernTextBox}"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderHint}" Foreground="{StaticResource TextMutedBrush}"
+                            <TextBlock Text="{DynamicResource Controls_P1_Input_PlaceholderHint}" Foreground="{DynamicResource TextMutedBrush}"
                                        Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" FontSize="13">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
@@ -736,41 +736,41 @@
                             </TextBlock>
                         </Grid>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_ReadOnlyLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_ReadOnlyLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox Style="{StaticResource ModernTextBox}" IsReadOnly="True" Text="SYS-RECORD-#904128-READONLY" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_SuccessLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_SuccessLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
-                            <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1.5" Foreground="{StaticResource SuccessBrush}" Text="admin.profile@corp.local"/>
-                            <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1.5" Foreground="{DynamicResource SuccessBrush}" Text="admin.profile@corp.local"/>
+                            <Path Data="{StaticResource GeoCheck}" Fill="{DynamicResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                         </Grid>
                     </StackPanel>
 
                     <!-- Right Column: Disabled, PasswordBox (Enabled/Disabled), Validated Error -->
                     <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <TextBox Style="{StaticResource ModernTextBox}" IsEnabled="False" Text="{DynamicResource Controls_P1_Input_DisabledSample}" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_PasswordLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_PasswordLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
                             <PasswordBox Style="{StaticResource ModernPasswordBox}" Password="SuperSecretMasterKey2026!"/>
-                            <Path Data="{StaticResource GeoLock}" Fill="{StaticResource TextMutedBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <Path Data="{StaticResource GeoLock}" Fill="{DynamicResource TextMutedBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                         </Grid>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledPasswordLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_DisabledPasswordLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <PasswordBox Style="{StaticResource ModernPasswordBox}" IsEnabled="False" Password="InactiveSecureVaultPin" Margin="0,0,0,12"/>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Input_ErrorLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Input_ErrorLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,12">
-                            <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1.5" Foreground="{StaticResource ErrorBrush}" Text="invalid_user_format@@domain"/>
-                            <Path Data="{StaticResource GeoAlertCircle}" Fill="{StaticResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <TextBox Style="{StaticResource ModernTextBox}" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1.5" Foreground="{DynamicResource ErrorBrush}" Text="invalid_user_format@@domain"/>
+                            <Path Data="{StaticResource GeoAlertCircle}" Fill="{DynamicResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                         </Grid>
                     </StackPanel>
                 </Grid>
 
                 <!-- Row 2: ComboBox & ListBox -->
-                <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,4,0,16"/>
-                <TextBlock Text="{DynamicResource Controls_P1_Lists_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+                <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,4,0,16"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Lists_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -780,7 +780,7 @@
 
                     <!-- Left: ComboBox Examples -->
                     <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                        <TextBlock Text="{DynamicResource Controls_P1_Combo_StatusLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_StatusLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="0" Margin="0,0,0,14">
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusPrimary}"/>
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusAccent}"/>
@@ -789,7 +789,7 @@
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_StatusInfo}"/>
                         </ComboBox>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Combo_RoleLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_RoleLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="1" Margin="0,0,0,14">
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleAdmin}"/>
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleDev}"/>
@@ -797,22 +797,22 @@
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_RoleGuest}"/>
                         </ComboBox>
 
-                        <TextBlock Text="{DynamicResource Controls_P1_Combo_DisabledLabel}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Combo_DisabledLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ComboBox Style="{StaticResource ModernComboBox}" IsEnabled="False" SelectedIndex="0" Margin="0,0,0,14">
                             <ComboBoxItem Content="{DynamicResource Controls_P1_Combo_DisabledItem}"/>
                         </ComboBox>
 
-                        <Border Background="#162032" CornerRadius="6" Padding="12" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                        <Border Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,4"/>
-                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Combo_InfoDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
                     <!-- Right: Rich ListBox with 5 Theme Badges -->
                     <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Label}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Label}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <ListBox Style="{StaticResource ModernListBox}" SelectedIndex="0" Height="250">
                             <!-- Item 1: Primary -->
                             <ListBoxItem>
@@ -822,15 +822,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#1E3A8A" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
-                                        <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource PrimaryBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="0" Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource GeoCheck}" Fill="{DynamicResource PrimaryBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="AuthController.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item1Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="AuthController.cs" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item1Desc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
-                                    <Border Grid.Column="2" Background="#1E3A8A" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="Primary" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock Text="Primary" FontSize="10" Foreground="{DynamicResource PrimaryBrush}" FontWeight="Bold"/>
                                     </Border>
                                 </Grid>
                             </ListBoxItem>
@@ -843,15 +843,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#311B92" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
-                                        <Path Data="{StaticResource GeoSettings}" Fill="{StaticResource AccentBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource GeoSettings}" Fill="{DynamicResource AccentBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="ThemeManager.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item2Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="ThemeManager.cs" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item2Desc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
-                                    <Border Grid.Column="2" Background="#311B92" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="Accent" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock Text="Accent" FontSize="10" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold"/>
                                     </Border>
                                 </Grid>
                             </ListBoxItem>
@@ -864,15 +864,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#064E3B" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
-                                        <Path Data="{StaticResource GeoPlay}" Fill="{StaticResource SuccessBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeSuccessBrush}" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource GeoPlay}" Fill="{DynamicResource SuccessBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="NetworkService.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item3Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="NetworkService.cs" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item3Desc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
-                                    <Border Grid.Column="2" Background="#064E3B" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="Success" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgBadgeSuccessBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock Text="Success" FontSize="10" Foreground="{DynamicResource SuccessBrush}" FontWeight="Bold"/>
                                     </Border>
                                 </Grid>
                             </ListBoxItem>
@@ -885,15 +885,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#450A0A" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
-                                        <Path Data="{StaticResource GeoAlertCircle}" Fill="{StaticResource ErrorBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeErrorBrush}" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource GeoAlertCircle}" Fill="{DynamicResource ErrorBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="CrashDiagnostics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item4Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="CrashDiagnostics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item4Desc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
-                                    <Border Grid.Column="2" Background="#450A0A" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="Error" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgBadgeErrorBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock Text="Error" FontSize="10" Foreground="{DynamicResource ErrorBrush}" FontWeight="Bold"/>
                                     </Border>
                                 </Grid>
                             </ListBoxItem>
@@ -906,15 +906,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="#083344" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
-                                        <Path Data="{StaticResource GeoInfoCircle}" Fill="{StaticResource InfoBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeInfoBrush}" CornerRadius="4" Width="28" Height="28" Margin="0,0,10,0">
+                                        <Path Data="{StaticResource GeoInfoCircle}" Fill="{DynamicResource InfoBrush}" Width="12" Height="12" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="TelemetryMetrics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item5Desc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="TelemetryMetrics.cs" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{DynamicResource Controls_P1_ListBox_Item5Desc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     </StackPanel>
-                                    <Border Grid.Column="2" Background="#083344" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="Info" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgBadgeInfoBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock Text="Info" FontSize="10" Foreground="{DynamicResource InfoBrush}" FontWeight="Bold"/>
                                     </Border>
                                 </Grid>
                             </ListBoxItem>
@@ -923,18 +923,18 @@
                 </Grid>
 
                 <!-- Row 3: RichTextBox with FlowDocument -->
-                <Border Height="1" Background="{StaticResource BorderBrushDefault}" Margin="0,4,0,16"/>
-                <TextBlock Text="{DynamicResource Controls_P1_Rtb_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"/>
+                <Border Height="1" Background="{DynamicResource BorderBrushDefault}" Margin="0,4,0,16"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Rtb_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10"/>
                 
-                <RichTextBox Background="#0F172A" Foreground="{StaticResource TextPrimaryBrush}"
-                             BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1"
+                <RichTextBox Background="{DynamicResource BgSubtleBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                             BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1"
                              Padding="14" FontSize="13" FontFamily="Segoe UI" IsReadOnly="False"
                              MinHeight="160">
                     <FlowDocument PagePadding="0">
-                        <Paragraph Margin="0,0,0,8" FontSize="15" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}">
+                        <Paragraph Margin="0,0,0,8" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}">
                             <Run Text="{DynamicResource Controls_P1_Rtb_Title}"/>
                         </Paragraph>
-                        <Paragraph Margin="0,0,0,8" LineHeight="20" Foreground="{StaticResource TextPrimaryBrush}">
+                        <Paragraph Margin="0,0,0,8" LineHeight="20" Foreground="{DynamicResource TextPrimaryBrush}">
                             <Run Text="{DynamicResource Controls_P1_Rtb_P1_Part1}"/> <Bold>RichTextBox</Bold> <Run Text="{DynamicResource Controls_P1_Rtb_P1_Part2}"/>
                             <Bold><Run Text="{DynamicResource Controls_P1_Rtb_P1_Bold}"/></Bold>,
                             <Italic><Run Text="{DynamicResource Controls_P1_Rtb_P1_Italic}"/></Italic><Run Text="{DynamicResource Controls_P1_Rtb_P1_And}"/>
@@ -942,24 +942,24 @@
                         </Paragraph>
                         <Paragraph Margin="0,0,0,8">
                             <Run Text="{DynamicResource Controls_P1_Rtb_P2_Prefix}"/>
-                            <Span Foreground="{StaticResource PrimaryBrush}" FontWeight="SemiBold"> [Primary: #3B82F6] </Span>
-                            <Span Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"> [Accent: #8B5CF6] </Span>
-                            <Span Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"> [Success: #10B981] </Span>
-                            <Span Foreground="{StaticResource ErrorBrush}" FontWeight="SemiBold"> [Error: #EF4444] </Span>
-                            <Span Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold"> [Info: #06B6D4] </Span>
+                            <Span Foreground="{DynamicResource PrimaryBrush}" FontWeight="SemiBold"> [Primary: #3B82F6] </Span>
+                            <Span Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"> [Accent: #8B5CF6] </Span>
+                            <Span Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold"> [Success: #10B981] </Span>
+                            <Span Foreground="{DynamicResource ErrorBrush}" FontWeight="SemiBold"> [Error: #EF4444] </Span>
+                            <Span Foreground="{DynamicResource InfoBrush}" FontWeight="SemiBold"> [Info: #06B6D4] </Span>
                         </Paragraph>
-                        <Paragraph Margin="0,0,0,4" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}">
+                        <Paragraph Margin="0,0,0,4" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}">
                             <Run Text="{DynamicResource Controls_P1_Rtb_ListTitle}"/>
                         </Paragraph>
                         <List MarkerStyle="Disc" Margin="16,0,0,0">
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem1}"/></Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{DynamicResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem1}"/></Paragraph>
                             </ListItem>
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem2}"/></Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{DynamicResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem2}"/></Paragraph>
                             </ListItem>
                             <ListItem>
-                                <Paragraph Margin="0,2" Foreground="{StaticResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem3}"/></Paragraph>
+                                <Paragraph Margin="0,2" Foreground="{DynamicResource TextPrimaryBrush}"><Run Text="{DynamicResource Controls_P1_Rtb_ListItem3}"/></Paragraph>
                             </ListItem>
                         </List>
                     </FlowDocument>
@@ -978,22 +978,22 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" Background="#065F46" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
-                        <TextBlock Text="Tt" Foreground="{StaticResource SuccessBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeSuccessBrush}" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
+                        <TextBlock Text="Tt" Foreground="{DynamicResource SuccessBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Subtitle}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
-                    <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Badge}" FontSize="11" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"/>
+                    <Border Grid.Column="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp3_Badge}" FontSize="11" Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
                 <!-- Part A: Comparison Grid - TextBlock vs Label Typography Hierarchy -->
-                <TextBlock Text="{DynamicResource Controls_P1_Typo_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_Header}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -1002,102 +1002,102 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- TextBlock Column -->
-                    <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <Border Background="#1E3A8A" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
-                                <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockColTitle}" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <Border Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockColTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource PrimaryBrush}"/>
                             </Border>
 
                             <!-- Heading 1 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="TextBlock: 24 pt • Bold" FontSize="11" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="TextBlock: 24 pt • Bold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Heading 2 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="TextBlock: 20 pt • SemiBold" FontSize="11" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="TextBlock: 20 pt • SemiBold" FontSize="11" Foreground="{DynamicResource AccentBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Heading 3 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="TextBlock: 16 pt • Medium" FontSize="11" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="TextBlock: 16 pt • Medium" FontSize="11" Foreground="{DynamicResource SuccessBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Body Text -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockBodyNote}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_TextBlockBodyNote}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Caption -->
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal"/>
-                                <TextBlock Text="TextBlock: 11 pt • Muted" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{DynamicResource TextMutedBrush}" FontWeight="Normal"/>
+                                <TextBlock Text="TextBlock: 11 pt • Muted" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
 
                     <!-- Label Column -->
-                    <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <Border Background="#311B92" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
-                                <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelColTitle}" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                            <Border Background="{DynamicResource BgBadgeAccentBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,0,12" HorizontalAlignment="Left">
+                                <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelColTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
                             </Border>
 
                             <!-- Label Heading 1 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
-                                    <TextBlock Text="Label: 24 pt • Bold" FontSize="11" Foreground="{StaticResource PrimaryBrush}" Margin="0,2,0,0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H1}" FontSize="24pt" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Padding="0"/>
+                                    <TextBlock Text="Label: 24 pt • Bold" FontSize="11" Foreground="{DynamicResource PrimaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Label Heading 2 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
-                                    <TextBlock Text="Label: 20 pt • SemiBold" FontSize="11" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H2}" FontSize="20pt" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Padding="0"/>
+                                    <TextBlock Text="Label: 20 pt • SemiBold" FontSize="11" Foreground="{DynamicResource AccentBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Label Heading 3 -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
-                                    <TextBlock Text="Label: 16 pt • Medium" FontSize="11" Foreground="{StaticResource SuccessBrush}" Margin="0,2,0,0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_H3}" FontSize="16pt" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" Padding="0"/>
+                                    <TextBlock Text="Label: 16 pt • Medium" FontSize="11" Foreground="{DynamicResource SuccessBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Label Body Text -->
-                            <Border BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
+                            <Border BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Label Content="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{StaticResource TextPrimaryBrush}" Padding="0"/>
-                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelBodyNote}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                    <Label Content="{DynamicResource Controls_P1_Typo_Body}" FontSize="14pt" FontWeight="Normal" Foreground="{DynamicResource TextPrimaryBrush}" Padding="0"/>
+                                    <TextBlock Text="{DynamicResource Controls_P1_Typo_LabelBodyNote}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Label Caption -->
                             <StackPanel>
-                                <Label Content="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{StaticResource TextMutedBrush}" FontWeight="Normal" Padding="0"/>
-                                <TextBlock Text="Label: 11 pt • Muted" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                <Label Content="{DynamicResource Controls_P1_Typo_Caption}" FontSize="11pt" Foreground="{DynamicResource TextMutedBrush}" FontWeight="Normal" Padding="0"/>
+                                <TextBlock Text="Label: 11 pt • Muted" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>
 
                 <!-- Part B: Labels with AccessKey (Alt+Hotkey) and Target -->
-                <TextBlock Text="{DynamicResource Controls_P1_Typo_AccessKeyHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_AccessKeyHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -1105,42 +1105,42 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Background="#162032" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" Margin="0,0,8,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <!-- Label pointing to Target TextBox -->
-                            <Label Content="{DynamicResource Controls_P1_Typo_UsernameLabel}" Target="{Binding ElementName=DemoUsernameBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                            <Label Content="{DynamicResource Controls_P1_Typo_UsernameLabel}" Target="{Binding ElementName=DemoUsernameBox}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
                             <TextBox x:Name="DemoUsernameBox" Style="{StaticResource ModernTextBox}" Text="alexander.sozontov" Margin="0,0,0,8"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Typo_UsernameHint}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Typo_UsernameHint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Column="1" Background="#162032" CornerRadius="6" Padding="12" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" CornerRadius="6" Padding="12" Margin="8,0,0,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <!-- Label pointing to Target PasswordBox -->
-                            <Label Content="{DynamicResource Controls_P1_Typo_PasswordLabel}" Target="{Binding ElementName=DemoTargetPwdBox}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
+                            <Label Content="{DynamicResource Controls_P1_Typo_PasswordLabel}" Target="{Binding ElementName=DemoTargetPwdBox}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" Padding="0,0,0,4"/>
                             <PasswordBox x:Name="DemoTargetPwdBox" Style="{StaticResource ModernPasswordBox}" Password="UserSecurePass123" Margin="0,0,0,8"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Typo_PasswordHint}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Typo_PasswordHint}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </Grid>
 
                 <!-- Part C: Label Badges across all 5 Theme Colors from 1.2.2 -->
-                <TextBlock Text="{DynamicResource Controls_P1_Typo_BadgesHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Typo_BadgesHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 <WrapPanel>
-                    <Border Background="#1E3A8A" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="{DynamicResource Controls_P1_Typo_BadgePrimary}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                    <Border Background="{DynamicResource BgBadgePrimaryBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgePrimary}" Foreground="{DynamicResource PrimaryBrush}" FontWeight="SemiBold" Padding="0"/>
                     </Border>
-                    <Border Background="#311B92" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeAccent}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                    <Border Background="{DynamicResource BgBadgeAccentBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeAccent}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" Padding="0"/>
                     </Border>
-                    <Border Background="#064E3B" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeSuccess}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                    <Border Background="{DynamicResource BgBadgeSuccessBrush}" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeSuccess}" Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold" Padding="0"/>
                     </Border>
-                    <Border Background="#450A0A" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeError}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                    <Border Background="{DynamicResource BgBadgeErrorBrush}" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeError}" Foreground="{DynamicResource ErrorBrush}" FontWeight="SemiBold" Padding="0"/>
                     </Border>
-                    <Border Background="#083344" BorderBrush="{StaticResource InfoBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
-                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeInfo}" Foreground="White" FontWeight="SemiBold" Padding="0"/>
+                    <Border Background="{DynamicResource BgBadgeInfoBrush}" BorderBrush="{DynamicResource InfoBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,0,10,8">
+                        <Label Content="{DynamicResource Controls_P1_Typo_BadgeInfo}" Foreground="{DynamicResource InfoBrush}" FontWeight="SemiBold" Padding="0"/>
                     </Border>
                 </WrapPanel>
             </StackPanel>
@@ -1157,21 +1157,21 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" Background="#083344" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
-                        <Path Data="{StaticResource GeoInfoCircle}" Fill="{StaticResource InfoBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="0" Background="{DynamicResource BgBadgeInfoBrush}" CornerRadius="6" Width="36" Height="36" Margin="0,0,12,0">
+                        <Path Data="{StaticResource GeoInfoCircle}" Fill="{DynamicResource InfoBrush}" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Subtitle}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Subtitle}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
-                    <Border Grid.Column="2" Background="#1E293B" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Badge}" FontSize="11" Foreground="{StaticResource InfoBrush}" FontWeight="SemiBold"/>
+                    <Border Grid.Column="2" Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1" CornerRadius="12" Padding="8,3" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Controls_P1_Exp4_Badge}" FontSize="11" Foreground="{DynamicResource InfoBrush}" FontWeight="SemiBold"/>
                     </Border>
                 </Grid>
             </Expander.Header>
 
             <StackPanel Margin="4,8">
-                <TextBlock Text="{DynamicResource Controls_P1_Tip_Intro}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Tip_Intro}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
 
                 <!-- Row 1: Simple & Rich Custom ToolTips -->
                 <Grid Margin="0,0,0,14">
@@ -1181,10 +1181,10 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- ToolTip 1: Simple String -->
-                    <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="14" Margin="0,0,8,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleTitle}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleTitle}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SimpleDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                             
                             <Button Style="{StaticResource BtnOutlinedPrimary}" Content="{DynamicResource Controls_P1_Tip_SimpleBtn}" Padding="12,8"
                                     ToolTip="{DynamicResource Controls_P1_Tip_SimplePopup}"/>
@@ -1192,25 +1192,25 @@
                     </Border>
 
                     <!-- ToolTip 2: Custom Rich ToolTip -->
-                    <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="14" Margin="8,0,0,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomTitle}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomDesc}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomTitle}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomDesc}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                             
                             <Button Style="{StaticResource BtnPrimary}" Content="{DynamicResource Controls_P1_Tip_CustomBtn}">
                                 <Button.ToolTip>
-                                    <ToolTip Background="#1E293B" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1.5" Padding="12">
+                                    <ToolTip Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1.5" Padding="12">
                                         <StackPanel MaxWidth="300">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                                <Border Background="#1E3A8A" CornerRadius="4" Width="26" Height="26" Margin="0,0,8,0">
-                                                    <Path Data="{StaticResource GeoCloud}" Fill="{StaticResource PrimaryBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <Border Background="{DynamicResource BgBadgePrimaryBrush}" CornerRadius="4" Width="26" Height="26" Margin="0,0,8,0">
+                                                    <Path Data="{StaticResource GeoCloud}" Fill="{DynamicResource PrimaryBrush}" Width="14" Height="14" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
                                                 <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupTitle}" FontWeight="Bold" FontSize="13" Foreground="White" VerticalAlignment="Center"/>
                                             </StackPanel>
                                             <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupDesc}" 
-                                                       TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,8"/>
-                                            <Border Background="#0F172A" CornerRadius="4" Padding="6,3" HorizontalAlignment="Left">
-                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupHotkey}" Foreground="{StaticResource TextMutedBrush}" FontSize="10"/>
+                                                       TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,0,0,8"/>
+                                            <Border Background="{DynamicResource BgSubtleBrush}" CornerRadius="4" Padding="6,3" HorizontalAlignment="Left">
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_CustomPopupHotkey}" Foreground="{DynamicResource TextMutedBrush}" FontSize="10"/>
                                             </Border>
                                         </StackPanel>
                                     </ToolTip>
@@ -1221,7 +1221,7 @@
                 </Grid>
 
                 <!-- Row 2: Status-Based ToolTips (Success, Info, Warning, Error) -->
-                <TextBlock Text="{DynamicResource Controls_P1_Tip_StatusHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,10"/>
+                <TextBlock Text="{DynamicResource Controls_P1_Tip_StatusHeader}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,10"/>
                 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -1232,18 +1232,18 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- Success ToolTip -->
-                    <Border Grid.Column="0" Background="#162032" CornerRadius="8" Padding="12" Margin="0,0,6,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="0" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="12" Margin="0,0,6,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessCard}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,0,8"/>
                             <Button Style="{StaticResource BtnSuccess}" Content="{DynamicResource Controls_P1_Tip_SuccessBtn}" Padding="10,8">
                                 <Button.ToolTip>
-                                    <ToolTip Background="#1E293B" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="1.5" Padding="10">
+                                    <ToolTip Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                                <Path Data="{StaticResource GeoCheck}" Fill="{StaticResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                                                <Path Data="{StaticResource GeoCheck}" Fill="{DynamicResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_SuccessDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1252,18 +1252,18 @@
                     </Border>
 
                     <!-- Info ToolTip -->
-                    <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="1" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoCard}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource InfoBrush}" Margin="0,0,0,8"/>
                             <Button Style="{StaticResource BtnInfo}" Content="{DynamicResource Controls_P1_Tip_InfoBtn}" Padding="10,8">
                                 <Button.ToolTip>
-                                    <ToolTip Background="#1E293B" BorderBrush="{StaticResource InfoBrush}" BorderThickness="1.5" Padding="10">
+                                    <ToolTip Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource InfoBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                                <Path Data="{StaticResource GeoInfoCircle}" Fill="{StaticResource InfoBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource InfoBrush}" VerticalAlignment="Center"/>
+                                                <Path Data="{StaticResource GeoInfoCircle}" Fill="{DynamicResource InfoBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_InfoDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1272,18 +1272,18 @@
                     </Border>
 
                     <!-- Warning ToolTip -->
-                    <Border Grid.Column="2" Background="#162032" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="2" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="12" Margin="3,0,3,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
                             <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,8"/>
                             <Button Style="{StaticResource BtnOutlinedInfo}" BorderBrush="{StaticResource WarningBrush}" Foreground="{StaticResource WarningBrush}" Content="{DynamicResource Controls_P1_Tip_WarningBtn}" Padding="10,8">
                                 <Button.ToolTip>
-                                    <ToolTip Background="#1E293B" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1.5" Padding="10">
+                                    <ToolTip Background="{DynamicResource BgCardBrush}" BorderBrush="{StaticResource WarningBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                                 <Path Data="{StaticResource GeoAlertTriangle}" Fill="{StaticResource WarningBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                                 <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource WarningBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_WarningDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -1292,18 +1292,18 @@
                     </Border>
 
                     <!-- Error ToolTip -->
-                    <Border Grid.Column="3" Background="#162032" CornerRadius="8" Padding="12" Margin="6,0,0,0" BorderBrush="{StaticResource BorderBrushDefault}" BorderThickness="1">
+                    <Border Grid.Column="3" Background="{DynamicResource BgHeaderBrush}" CornerRadius="8" Padding="12" Margin="6,0,0,0" BorderBrush="{DynamicResource BorderBrushDefault}" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorCard}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorCard}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource ErrorBrush}" Margin="0,0,0,8"/>
                             <Button Style="{StaticResource BtnError}" Content="{DynamicResource Controls_P1_Tip_ErrorBtn}" Padding="10,8">
                                 <Button.ToolTip>
-                                    <ToolTip Background="#1E293B" BorderBrush="{StaticResource ErrorBrush}" BorderThickness="1.5" Padding="10">
+                                    <ToolTip Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1.5" Padding="10">
                                         <StackPanel MaxWidth="240">
                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                                <Path Data="{StaticResource GeoAlertCircle}" Fill="{StaticResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorTitle}" FontWeight="Bold" FontSize="12" Foreground="{StaticResource ErrorBrush}" VerticalAlignment="Center"/>
+                                                <Path Data="{StaticResource GeoAlertCircle}" Fill="{DynamicResource ErrorBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorTitle}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource ErrorBrush}" VerticalAlignment="Center"/>
                                             </StackPanel>
-                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorDesc}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                            <TextBlock Text="{DynamicResource Controls_P1_Tip_ErrorDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>

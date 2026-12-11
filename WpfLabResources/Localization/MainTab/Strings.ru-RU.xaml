@@ -16,7 +16,7 @@
 
     <sys:String x:Key="Main_LanguageLabel">Язык интерфейса (Localization)</sys:String>
     <sys:String x:Key="Main_LanguageDescription">Выберите региональный языковой пакет для локализации надписей</sys:String>
-    <sys:String x:Key="Main_PersonalizationInfo">Выбор темы демонстрирует работу WPF ComboBox, а переключение языка динамически переводит весь интерфейс приложения на лету через ResourceDictionary.</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">Выбор темы, языка и шрифта динамически применяется ко всему интерфейсу приложения на лету через ResourceDictionary и DynamicResource.</sys:String>
 
     <sys:String x:Key="Main_GroupFonts">Настройки шрифтов</sys:String>
     <sys:String x:Key="Main_FontFamilyLabel">Семейство шрифтов (Font Family)</sys:String>

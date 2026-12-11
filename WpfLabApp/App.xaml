@@ -5,9 +5,11 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Theme/Theme.DarkSlate.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Styles/AppStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/WpfLabResources;component/Localization/Lang.ru-RU.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="AppFontFamily">Segoe UI</FontFamily>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

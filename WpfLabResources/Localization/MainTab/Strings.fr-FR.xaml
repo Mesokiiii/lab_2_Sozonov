@@ -16,7 +16,7 @@
 
     <sys:String x:Key="Main_LanguageLabel">Langue de l'interface (Localization)</sys:String>
     <sys:String x:Key="Main_LanguageDescription">Choisissez un pack linguistique régional pour localiser les libellés</sys:String>
-    <sys:String x:Key="Main_PersonalizationInfo">La sélection de thème illustre le fonctionnement de WPF ComboBox, tandis que le changement de langue traduit dynamiquement toute l'interface de l'application à la volée via ResourceDictionaries.</sys:String>
+    <sys:String x:Key="Main_PersonalizationInfo">La sélection du thème, de la langue et de la police s'applique dynamiquement à toute l'interface de l'application à la volée via ResourceDictionaries et DynamicResource.</sys:String>
 
     <sys:String x:Key="Main_GroupFonts">Paramètres de police</sys:String>
     <sys:String x:Key="Main_FontFamilyLabel">Famille de polices (Font Family)</sys:String>

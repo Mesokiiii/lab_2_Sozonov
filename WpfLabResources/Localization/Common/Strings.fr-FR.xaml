@@ -4,6 +4,7 @@
     <sys:String x:Key="Common_WindowTitle">Travaux pratiques n° 2 - WPF, MVVM, Liaisons et Commandes</sys:String>
     <sys:String x:Key="Common_HeaderTitle">Travaux pratiques n° 2</sys:String>
     <sys:String x:Key="Common_HeaderSubtitle">WPF • Bibliothèque de ressources • Liaisons (Binding), Commandes (ICommand) et modèle MVVM</sys:String>
+    <sys:String x:Key="Common_ThemeLabel">Thème :</sys:String>
     <sys:String x:Key="Common_LanguageLabel">Langue :</sys:String>
     <sys:String x:Key="Common_TabMain">1.1. Général</sys:String>
     <sys:String x:Key="Common_TabPalette">1.2. Palette de couleurs</sys:String>
@@ -13,6 +14,7 @@
     <sys:String x:Key="Common_StatusReady">Prêt • Sélectionnez un onglet pour explorer les composants du laboratoire</sys:String>
     <sys:String x:Key="Common_StatusRight">Statut : MVVM + WpfLabResources actifs</sys:String>
     <sys:String x:Key="Common_StatusLanguageChanged">Langue de l'interface modifiée : {0}</sys:String>
+    <sys:String x:Key="Common_StatusThemeChanged">Thème de l'application modifié : {0}</sys:String>
     <sys:String x:Key="Common_ClipboardCopied">Copié dans le presse-papiers : {0} ({1})</sys:String>
     <sys:String x:Key="Common_ClipboardError">Impossible de copier {0} : {1}</sys:String>
 </ResourceDictionary>
